@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "record-parameter-projections",
+        "strength": "SHOULD",
+        "statement": "整条借用记录作为只读实参或整体返回时，所有字段都应有效。具名解构仅重借用选中的字段。各返回分支按输出字段合并参数来源。同类型记录的 from p 仅表示逐字段同名来源。缺少可验证的持有与逃逸约束时，泛型存储不得接纳借用记录。",
+        "module_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+module scale
+pub trait Ranked { rank: U64 }
+pub struct Score { points: U64 }
+impl Ranked for Score { rank = points }
+fn advance(self: edit Score, delta: U64) { self.points = self.points + delta }
+fn readRank<T: Ranked>(item: read T) -> U64 { return item.rank() }
+pub fn encode(raw: U64) -> U64 {
+ var s = Score(raw)
+ edit s.advance(5)
+ return readRank(s)
+}

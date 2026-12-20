@@ -1,0 +1,3 @@
+module inc
+import model
+pub fn advance(self: edit Score, delta: U64) { self.points = self.points + delta }

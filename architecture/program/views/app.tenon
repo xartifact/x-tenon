@@ -1,0 +1,14 @@
+module app
+import sections
+
+pub fn main() -> U64 {
+    var data = "abcdef"
+    var aux = "uvw"
+    val part = sections.window(data, aux, 5)
+    touch(edit aux)
+    val first = byte(part, 0)
+    touch(edit data)
+    release(take data)
+    release(take aux)
+    return first
+}

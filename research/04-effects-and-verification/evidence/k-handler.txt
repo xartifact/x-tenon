@@ -1,0 +1,2 @@
+bool kk_window_fixed(kk_integer_t pos, kk_integer_t len, kk_context_t* _ctx) { /* (pos : int, len : int) -> bool */ 
+  _x_x216 = kk_window_size_fs__handle(_x_x218, kk_window_new_fixed_fun222(_ctx), kk_window_new_fixed_fun223(pos, _ctx), _ctx); /*154*/

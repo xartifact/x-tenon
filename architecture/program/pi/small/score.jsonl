@@ -1,0 +1,12 @@
+{"id":"write/explicit/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":1269,"cacheRead":0,"cacheWrite":0,"output":414},"strictJSON":true}
+{"id":"write/default-read/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":517,"cacheRead":753,"cacheWrite":0,"output":263},"strictJSON":true}
+{"id":"write/default-read/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":1246,"cacheRead":436,"cacheWrite":0,"output":311},"strictJSON":true}
+{"id":"write/explicit/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":515,"cacheRead":1166,"cacheWrite":0,"output":395},"strictJSON":true}
+{"id":"review/default-read/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":568,"cacheRead":754,"cacheWrite":0,"output":540},"strictJSON":true}
+{"id":"review/explicit/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":521,"cacheRead":806,"cacheWrite":0,"output":461},"strictJSON":true}
+{"id":"review/explicit/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":573,"cacheRead":1166,"cacheWrite":0,"output":564},"strictJSON":true}
+{"id":"review/default-read/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":511,"cacheRead":1223,"cacheWrite":0,"output":682},"strictJSON":true}
+{"id":"project/explicit/spec","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":648,"cacheRead":811,"cacheWrite":0,"output":1308},"strictJSON":false}
+{"id":"project/default-read/spec","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":4,"cacheRead":1454,"cacheWrite":0,"output":1580},"strictJSON":false}
+{"id":"project/default-read/skill","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":647,"cacheRead":1223,"cacheWrite":0,"output":2582},"strictJSON":true}
+{"id":"project/explicit/skill","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":517,"cacheRead":1354,"cacheWrite":0,"output":1236},"strictJSON":true}

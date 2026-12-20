@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "missing": false,
+      "broken": false,
+      "result": "ok(98)",
+      "stats": {
+        "slices": 2,
+        "owners": 3,
+        "calls": 2,
+        "events": [
+          "take b",
+          "take backup",
+          "take a"
+        ],
+        "fallbacks": 0
+      }
+    },
+    {
+      "missing": false,
+      "broken": true,
+      "result": "err(Issue.Bad)",
+      "stats": {
+        "slices": 0,
+        "owners": 3,
+        "calls": 2,
+        "events": [
+          "drop backup",
+          "drop b",
+          "drop a"
+        ],
+        "fallbacks": 0
+      }
+    },
+    {
+      "missing": true,
+      "broken": false,
+      "result": "ok(76)",
+      "stats": {
+        "slices": 1,
+        "owners": 3,
+        "calls": 2,
+        "events": [
+          "take b",
+          "take backup",
+          "take a"
+        ],
+        "fallbacks": 1
+      }
+    },
+    {
+      "missing": true,
+      "broken": true,
+      "result": "err(Issue.Bad)",
+      "stats": {
+        "slices": 0,
+        "owners": 3,
+        "calls": 2,
+        "events": [
+          "drop backup",
+          "drop b",
+          "drop a"
+        ],
+        "fallbacks": 0
+      }
+    }
+  ],
+  "matrix": {
+    "accepted": 34,
+    "conflict": 16,
+    "ended": 4
+  },
+  "before": [
+    {
+      "module": "app",
+      "at": 176,
+      "code": "unsafe_projection",
+      "line": 9,
+      "column": 15,
+      "message": "use ?. on p"
+    },
+    {
+      "module": "app",
+      "at": 133,
+      "code": "arity",
+      "line": 7,
+      "column": 10,
+      "message": "lib.lookup"
+    },
+    {
+      "module": "lib",
+      "at": 295,
+      "code": "local_escape",
+      "line": 8,
+      "column": 2,
+      "message": "tail from tmp"
+    }
+  ],
+  "summaries": [
+    {
+      "fn": "lib.lookup",
+      "slots": [
+        "x",
+        "y",
+        "missing",
+        "broken"
+      ],
+      "earlyOps": [
+        "let x input",
+        "let y input",
+        "exit"
+      ],
+      "guards": [
+        [
+          "let x input",
+          "let y input",
+          "exit"
+        ],
+        [
+          "let x input",
+          "let y input",
+          "exit"
+        ]
+      ],
+      "params": [
+        "Bytes",
+        "Bytes",
+        "Bool",
+        "Bool"
+      ],
+      "result": "Result<Pair?, Issue>",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "x",
+        "y"
+      ],
+      "actual": [
+        "x",
+        "y"
+      ],
+      "fields": {
+        "head": [
+          0
+        ],
+        "tail": [
+          1
+        ]
+      },
+      "mode": "declared",
+      "calls": [],
+      "ops": [
+        "let x input",
+        "let y input",
+        "read x",
+        "read y",
+        "exit"
+      ]
+    },
+    {
+      "fn": "app.run",
+      "slots": [
+        "missing",
+        "broken"
+      ],
+      "guards": [],
+      "params": [
+        "Bool",
+        "Bool"
+      ],
+      "result": "Result<U64, Issue>",
+      "sources": [],
+      "origins": [],
+      "actual": [],
+      "mode": "scalar",
+      "calls": [
+        "lib.lookup"
+      ],
+      "ops": [
+        "let a resource",
+        "let b resource",
+        "let backup resource",
+        "read b",
+        "read a",
+        "loan p.head read b",
+        "loan p.tail read a",
+        "drop b",
+        "use p.tail",
+        "read backup",
+        "loan chosen read a|backup",
+        "use chosen",
+        "drop backup",
+        "drop a",
+        "exit"
+      ]
+    }
+  ]
+}

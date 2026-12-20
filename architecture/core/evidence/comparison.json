@@ -1,0 +1,332 @@
+{
+  "ts": "5.9.3",
+  "scores": [
+    {
+      "k": "ts",
+      "missed": [
+        "changing-getter",
+        "alias-write"
+      ],
+      "rejectedSafe": []
+    },
+    {
+      "k": "extra",
+      "missed": [
+        "alias-write"
+      ],
+      "rejectedSafe": [
+        "pure-getter"
+      ]
+    },
+    {
+      "k": "augmented",
+      "missed": [],
+      "rejectedSafe": [
+        "pure-getter"
+      ]
+    },
+    {
+      "k": "core",
+      "missed": [],
+      "rejectedSafe": [
+        "pure-getter"
+      ]
+    }
+  ],
+  "before": {
+    "source": "export function forward(id:number){return api.findUser(id)}",
+    "result": "User",
+    "downstream": []
+  },
+  "after": {
+    "source": "export function forward(id:number){return api.findUser(id)}",
+    "result": "User | undefined",
+    "downstream": [
+      2532
+    ]
+  },
+  "results": [
+    {
+      "name": "stable",
+      "body": "if(u)return u.name; return undefined",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [
+            "unwrap u"
+          ],
+          "no": []
+        }
+      ],
+      "safe": true,
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": true,
+      "ts": true,
+      "extra": true,
+      "core": true
+    },
+    {
+      "name": "changing-getter",
+      "body": "let n=0; const s={get user():U|undefined{return n++===0?u:undefined}};if(s.user)return s.user.name;return undefined",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [
+            "let next option",
+            "unwrap next"
+          ],
+          "no": []
+        }
+      ],
+      "safe": false,
+      "outcomes": [
+        "pass",
+        "throws",
+        "throws"
+      ],
+      "diagnostics": [],
+      "warnings": [
+        "s.user"
+      ],
+      "aliasWarnings": [],
+      "augmented": false,
+      "ts": true,
+      "extra": false,
+      "core": false
+    },
+    {
+      "name": "saved-getter",
+      "body": "let n=0; const s={get user():U|undefined{return n++===0?u:undefined}};const a=s.user;if(a)return a.name;return undefined",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [
+            "unwrap u"
+          ],
+          "no": []
+        }
+      ],
+      "safe": true,
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": true,
+      "ts": true,
+      "extra": true,
+      "core": true
+    },
+    {
+      "name": "pure-getter",
+      "body": "const s={get user():U|undefined{return u}};if(s.user)return s.user.name;return undefined",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [
+            "let next option",
+            "unwrap next"
+          ],
+          "no": []
+        }
+      ],
+      "safe": true,
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [],
+      "warnings": [
+        "s.user"
+      ],
+      "aliasWarnings": [],
+      "augmented": false,
+      "ts": true,
+      "extra": false,
+      "core": false
+    },
+    {
+      "name": "optional-chain",
+      "body": "let n=0; const s={get user():U|undefined{return n++===0?u:undefined}};return s.user?.name",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [
+            "unwrap u"
+          ],
+          "no": []
+        }
+      ],
+      "safe": true,
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": true,
+      "ts": true,
+      "extra": true,
+      "core": true
+    },
+    {
+      "name": "partial-guard",
+      "body": "if(u){void u.name}return u.name",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [
+            "unwrap u"
+          ],
+          "no": []
+        },
+        "unwrap u"
+      ],
+      "safe": false,
+      "outcomes": [
+        "throws",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [
+        18048
+      ],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": false,
+      "ts": false,
+      "extra": false,
+      "core": false
+    },
+    {
+      "name": "early-exit",
+      "body": "if(!u)return undefined;return u.name",
+      "ir": [
+        "let u option",
+        {
+          "present": "u",
+          "yes": [],
+          "no": [
+            "exit"
+          ]
+        },
+        "unwrap u"
+      ],
+      "safe": true,
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": true,
+      "ts": true,
+      "extra": true,
+      "core": true
+    },
+    {
+      "name": "alias-write",
+      "body": "const s:{user?:U}={user:u}; const alias=s;if(s.user){alias.user=undefined;return s.user.name}return undefined",
+      "ir": [
+        "var u option",
+        {
+          "present": "u",
+          "yes": [
+            "loan v edit u",
+            "mutate v",
+            "unwrap u"
+          ],
+          "no": []
+        }
+      ],
+      "safe": false,
+      "outcomes": [
+        "pass",
+        "throws",
+        "throws"
+      ],
+      "diagnostics": [],
+      "warnings": [],
+      "aliasWarnings": [
+        "s.user.name"
+      ],
+      "augmented": false,
+      "ts": true,
+      "extra": true,
+      "core": false
+    },
+    {
+      "name": "alias-local",
+      "body": "const s:{user?:U}={user:u}; const alias=s;const a=s.user;if(a){alias.user=undefined;return a.name}return undefined",
+      "ir": [
+        "var u option",
+        "let a option",
+        {
+          "present": "a",
+          "yes": [
+            "write u",
+            "unwrap a"
+          ],
+          "no": []
+        }
+      ],
+      "safe": true,
+      "outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": true,
+      "ts": true,
+      "extra": true,
+      "core": true
+    },
+    {
+      "name": "unguarded",
+      "body": "return u.name",
+      "ir": [
+        "let u option",
+        "unwrap u"
+      ],
+      "safe": false,
+      "outcomes": [
+        "throws",
+        "pass",
+        "pass"
+      ],
+      "diagnostics": [
+        18048
+      ],
+      "warnings": [],
+      "aliasWarnings": [],
+      "augmented": false,
+      "ts": false,
+      "extra": false,
+      "core": false
+    }
+  ]
+}

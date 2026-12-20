@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "borrowed-record-fields",
+        "strength": "SHOULD",
+        "statement": "只读借用结构体应按字段记录所有可能的参数来源。公开多输入接口显式声明映射，单输入和私有函数可推导。访问字段只保护其依赖的根，失效的字段及含失效字段的整值不得再读取或转移。禁止局部、临时与自引用字段逸出。",
+        "module_ids": []
+      }
+    ]
+  }
+}

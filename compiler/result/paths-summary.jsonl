@@ -1,0 +1,12 @@
+{"id":"tenon","input":"ABC","ms":0.979,"p95":1.229,"rssMiB":1.656}
+{"id":"go","input":"ABC","ms":1.583,"p95":1.971,"rssMiB":3.984}
+{"id":"rustc","input":"ABC","ms":1.175,"p95":1.637,"rssMiB":1.797}
+{"id":"cargo","input":"ABC","ms":1.171,"p95":1.649,"rssMiB":1.797}
+{"id":"tenon","input":"ZBC","ms":0.99,"p95":1.531,"rssMiB":1.656}
+{"id":"go","input":"ZBC","ms":1.632,"p95":2.124,"rssMiB":3.984}
+{"id":"rustc","input":"ZBC","ms":1.196,"p95":1.633,"rssMiB":1.813}
+{"id":"cargo","input":"ZBC","ms":1.193,"p95":1.596,"rssMiB":1.813}
+{"id":"tenon","input":"@BC","ms":0.99,"p95":1.375,"rssMiB":1.656}
+{"id":"go","input":"@BC","ms":1.579,"p95":2.161,"rssMiB":3.984}
+{"id":"rustc","input":"@BC","ms":1.201,"p95":1.655,"rssMiB":1.828}
+{"id":"cargo","input":"@BC","ms":1.189,"p95":1.643,"rssMiB":1.844}

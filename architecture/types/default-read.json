@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "receiver-binding",
+        "strength": "SHOULD",
+        "statement": "点调用应能静态还原到唯一的函数或声明的能力要求。省略接收者模式仅表示 read。edit 和 take 必须显式，不能用权限筛选重载。接收者与普通参数共用借用和转移检查。新增同名候选不得靠优先级静默替换目标，工具应报告绑定变化并区分源码拼写和有效权限。",
+        "module_ids": []
+      }
+    ]
+  }
+}

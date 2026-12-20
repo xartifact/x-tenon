@@ -1,0 +1,8 @@
+subscript local(x: Int) let -> Int {
+  var y = 42
+  yield y
+}
+public fun main() {
+  let v = local[0]
+  precondition(v == 42)
+}

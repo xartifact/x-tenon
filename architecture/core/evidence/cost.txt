@@ -1,0 +1,12 @@
+a=0 b=0 mode=origin result=None allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=0 b=0 mode=scoped result=None allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=0 b=0 mode=owned result=None allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=1 b=4096 mode=origin result=Some(9) allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=1 b=4096 mode=scoped result=Some(9) allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=1 b=4096 mode=owned result=Some(9) allocations=1 allocated_bytes=4096 explicit_payload_bytes=4096
+a=4096 b=1 mode=origin result=Some(9) allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=4096 b=1 mode=scoped result=Some(9) allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=4096 b=1 mode=owned result=Some(9) allocations=1 allocated_bytes=4096 explicit_payload_bytes=4096
+a=1 b=1 mode=origin result=Some(7) allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=1 b=1 mode=scoped result=Some(7) allocations=0 allocated_bytes=0 explicit_payload_bytes=0
+a=1 b=1 mode=owned result=Some(7) allocations=1 allocated_bytes=1 explicit_payload_bytes=1

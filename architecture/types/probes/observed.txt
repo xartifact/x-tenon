@@ -1,0 +1,23 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+Rust handle_bytes=8 same_session=true stale_handle=rejected
+Rust concrete-helper=2 generic-helper=1 generic-requirement=2
+Rust assignment=move clone=independent-field shared-session=true row=7 issue=13
+error[E0004]: non-exhaustive patterns: `&Issue::Offline` not covered
+error[E0382]: borrow of moved value: `a`
+swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.2.0
+Swift assignment=independent-field shared-session=true row=7 issue=13
+Swift concrete-helper=2 generic-helper=1 generic-requirement=2
+new.swift:20:9: error: switch must be exhaustive
+info: kotlinc-jvm 2.5.0 (JRE 21.0.2+13-LTS)
+Kotlin concrete-helper=2 generic-helper=1 generic-requirement=2
+Kotlin assignment=alias copy=independent-field shared-session=true row=8 issue=13
+New.kt:9:31: error: 'when' expression must be exhaustive. Add the 'Offline' branch or an 'else' branch.
+Rust shared trait=1, explicit mutable method=2, consumed=3
+error[E0382]: borrow of moved value: `b`
+Swift mutating extension then borrowing=2
+immutable.swift:7:3: error: cannot use mutating member on immutable value: 'b' is a 'let' constant
+Methods.kt:2:12: warning: this extension is shadowed by a member: 'fun size(): Int' defined in 'Buffer'.
+fun Buffer.size() = 2
+           ^^^^
+Kotlin member=1, val after extension=2

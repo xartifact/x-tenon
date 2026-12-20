@@ -1,0 +1,11 @@
+module worker
+import buffer
+pub fn step(src: read Bytes, dst: edit Bytes, change: Bool) -> U64 {
+    var scratch = "A"
+    val prior = buffer.head(scratch)
+    if change {
+        buffer.put(edit scratch, buffer.head(src))
+    }
+    buffer.put(edit dst, buffer.head(scratch))
+    return prior
+}

@@ -1,0 +1,23 @@
+module services
+
+pub enum ConfigError { Missing, Invalid }
+pub enum DatabaseError { Offline, Timeout }
+pub enum NetworkError { Unreachable, Timeout }
+
+pub fn config(mode: U64) -> Result<U64, ConfigError> {
+    if mode == 1 { return err(ConfigError.Missing) }
+    if mode == 2 { return err(ConfigError.Invalid) }
+    return ok(10)
+}
+
+pub fn database(mode: U64) -> Result<U64, DatabaseError> {
+    if mode == 3 { return err(DatabaseError.Offline) }
+    if mode == 4 { return err(DatabaseError.Timeout) }
+    return ok(20)
+}
+
+pub fn network(mode: U64) -> Result<U64, NetworkError> {
+    if mode == 5 { return err(NetworkError.Unreachable) }
+    if mode == 6 { return err(NetworkError.Timeout) }
+    return ok(30)
+}

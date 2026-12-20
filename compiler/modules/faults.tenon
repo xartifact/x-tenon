@@ -1,0 +1,2 @@
+module faults
+pub enum Issue { Bad, Offline }

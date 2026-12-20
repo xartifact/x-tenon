@@ -1,0 +1,23 @@
+struct User {
+    id: U64,
+    name: String
+}
+
+enum LookupError {
+    PermissionDenied,
+    Unavailable
+}
+
+opaque Database
+
+fn lookup(db: read Database, id: U64) -> Result<User?, LookupError>
+fn find_user(db: read Database, id: U64) -> Result<User?, LookupError> { lookup(read db, id) }
+
+fn user_id(user: read User) -> U64 { user.id }
+fn user_name(user: read User) -> view String from user { user.name }
+fn rename(user: edit User, name: take String) { user.name = name }
+
+fn choose(a: read Bytes, b: read Bytes) -> view Bytes from a | b
+fn checksum(bytes: read Bytes) -> U64
+fn enqueue(bytes: take Bytes)
+fn identity<T: Copy>(x: T) -> T { x }

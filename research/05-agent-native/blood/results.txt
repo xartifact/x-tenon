@@ -1,0 +1,79 @@
+bjq-0.1.1-macos-arm64.tar.gz: OK
+27.2.1
+Darwin arm64
+jq-1.7.1-apple
+bjq 0.1.1
+{"id":1,"user":{"name":"Ada"}}
+{"id":2,"user":null}
+{"id":3}
+{"id":4,"user":{"name":null}}
+{"id":5,"user":{"name":""}}
+filter=.user.name
+jq exit=0
+"Ada"
+null
+null
+null
+""
+run_bjq exit=0
+"Ada"
+null
+null
+null
+""
+stdout=same
+filter=[.id,has("user"),.user.name]
+jq exit=0
+[1,true,"Ada"]
+[2,true,null]
+[3,false,null]
+[4,true,null]
+[5,true,""]
+run_bjq exit=0
+[1,true,"Ada"]
+[2,true,null]
+[3,false,null]
+[4,true,null]
+[5,true,""]
+stdout=same
+filter=select(.user != null) | .user.name
+jq exit=0
+"Ada"
+null
+""
+run_bjq exit=0
+"Ada"
+null
+""
+stdout=same
+filter=.user.name // "unknown"
+jq exit=0
+"Ada"
+"unknown"
+"unknown"
+"unknown"
+""
+run_bjq exit=0
+"Ada"
+"unknown"
+"unknown"
+"unknown"
+""
+stdout=same
+filter=paths
+jq exit=0
+["id"]
+["user"]
+["user","name"]
+["id"]
+["user"]
+["id"]
+["id"]
+["user"]
+["user","name"]
+["id"]
+["user"]
+["user","name"]
+run_bjq exit=3
+bjq: compile error: a name that is not a builtin
+stdout=different

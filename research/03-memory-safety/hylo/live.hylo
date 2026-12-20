@@ -1,0 +1,8 @@
+fun touch(x: inout Int) { &x = 43 }
+fun read(x: Int) {}
+public fun main() {
+  var x = 42
+  let view = x
+  read(view)
+  touch(&x)
+}

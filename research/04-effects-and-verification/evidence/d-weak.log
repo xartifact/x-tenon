@@ -1,0 +1,7 @@
+Weak.dfy(29,23): Error: assertion might not hold
+   |
+29 |   assert !ok ==> c.pos == before;
+   |                        ^^
+
+
+Dafny program verifier finished with 5 verified, 1 error

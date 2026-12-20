@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "typed-recoverable-errors",
+        "strength": "MUST",
+        "statement": "Tenon 原生可恢复失败统一由 Result<T, E> 的类型化错误表达。局部恢复与向外传播须可追踪到同一错误值和处理边界，不为同一 API 引入独立的隐式可恢复异常出口。正常缺失保持独立。",
+        "module_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+Vale Compiler, version 0.2.0.27
+http://vale.dev/
+    Default is assist.
+=== live default ===
+Region override: resilient-v3
+exit=0
+43
+=== live resilient-v3 ===
+Region override: resilient-v3
+exit=0
+43
+=== live assist ===
+Region override: assist
+exit=0
+43
+=== stale default ===
+Region override: resilient-v3
+  %isLive = icmp eq i32 %gen19, %actualGeni
+exit=14
+before drop
+after drop
+common.cpp:1412 Tried dereferencing dangling reference! Exiting!
+
+=== stale resilient-v3 ===
+Region override: resilient-v3
+  %isLive = icmp eq i32 %gen19, %actualGeni
+exit=14
+before drop
+after drop
+common.cpp:1412 Tried dereferencing dangling reference! Exiting!
+
+=== stale assist ===
+Region override: assist
+exit=1
+before drop
+Error: Dangling pointers detected!
+=== moved default ===
+Can't use local that was already moved:item
+=== moved resilient-v3 ===
+Can't use local that was already moved:item
+=== moved assist ===
+Can't use local that was already moved:item
+=== escape default ===
+Region override: resilient-v3
+exit=14
+after return
+common.cpp:1412 Tried dereferencing dangling reference! Exiting!
+
+=== escape resilient-v3 ===
+Region override: resilient-v3
+exit=14
+after return
+common.cpp:1412 Tried dereferencing dangling reference! Exiting!
+
+=== escape assist ===
+Region override: assist
+exit=1
+Error: Dangling pointers detected!

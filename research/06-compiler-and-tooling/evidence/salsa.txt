@@ -1,0 +1,13 @@
+cold           11111 type-client,sig,parse,effects,proof-key,guarantee,own-key,body,obj-key,client-key
+warm           00000 
+comment        00000 parse
+body           00110 parse,sig,effects,guarantee,body,own-key,obj-key
+contract       01100 parse,sig,effects,guarantee,proof-key,own-key,body
+effect         11100 parse,sig,effects,type-client,proof-key,guarantee,own-key,body
+signature      11111 parse,sig,type-client,effects,proof-key,guarantee,own-key,body,obj-key,client-key
+inline-on      00001 client-key
+inlined-body   00111 parse,sig,effects,guarantee,body,own-key,obj-key,client-key
+target         00011 obj-key,client-key
+policy         01100 proof-key,own-key
+inline-off     00001 client-key
+detached       00110 parse,sig,effects,guarantee,body,own-key,obj-key

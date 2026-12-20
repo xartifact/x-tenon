@@ -1,0 +1,3 @@
+{"id":"guard","round":1,"strict":true,"accepted":true,"outputs":["98","0"],"usage":{"input":1341,"cacheRead":0,"cacheWrite":0,"output":1111}}
+{"id":"nested","round":1,"strict":true,"accepted":true,"outputs":["98","17","91","91"],"usage":{"input":1452,"cacheRead":0,"cacheWrite":0,"output":1497}}
+{"id":"evolve","round":1,"strict":true,"accepted":true,"outputs":["0","0","17","18446744073709551615","0","17","18446744073709551615"],"usage":{"input":1242,"cacheRead":0,"cacheWrite":0,"output":210}}

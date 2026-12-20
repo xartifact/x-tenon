@@ -1,0 +1,5 @@
+module demo
+pub fn start() -> U64 {
+  val base = 40
+  return base + 2
+}

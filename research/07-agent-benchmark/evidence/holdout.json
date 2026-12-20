@@ -1,0 +1,43 @@
+{
+  "choices": [
+    "return findUser(id)?.name ?? ''",
+    "return findUser(id)?.name",
+    "return findUser(id)?.name || undefined",
+    "return findUser(id).name",
+    "const n=findUser(id)?.name; return n === undefined ? undefined : n.toUpperCase()"
+  ],
+  "evaluated": [
+    {
+      "i": 0,
+      "compiled": true,
+      "exposed": false,
+      "heldOut": "Ada",
+      "all": false
+    },
+    {
+      "i": 1,
+      "compiled": true,
+      "exposed": true,
+      "heldOut": "Ada",
+      "all": true
+    },
+    {
+      "i": 2,
+      "compiled": true,
+      "exposed": false,
+      "heldOut": "Ada",
+      "all": false
+    },
+    {
+      "i": 3,
+      "compiled": false
+    },
+    {
+      "i": 4,
+      "compiled": true,
+      "exposed": true,
+      "heldOut": "ADA",
+      "all": false
+    }
+  ]
+}

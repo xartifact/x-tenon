@@ -1,0 +1,4 @@
+https://static.rust-lang.org/dist/2026-12-16/rust-analyzer-nightly-aarch64-apple-darwin.tar.xz 2472884197011f9447db307c1b4dc306b0f99c3a8a7a79fb20589dbf9fc265ba
+https://static.rust-lang.org/dist/2026-12-16/rust-std-nightly-aarch64-apple-darwin.tar.xz 7bc8dd4c0435a025b98d407550b8472897384536b9ad310b9bab55f9aa754568
+https://static.rust-lang.org/dist/2026-12-16/rustc-nightly-aarch64-apple-darwin.tar.xz 673e27ede3a22b017dfeb3b3e8927aebce6095d82cc525ff3f5cfe5d30ca4064
+https://static.rust-lang.org/dist/2026-12-16/rustc-codegen-cranelift-nightly-aarch64-apple-darwin.tar.xz ef46bdd81a5b0d31f8f4c802a45be13578f5cc298ae92a26a5f12c157fc7ed73

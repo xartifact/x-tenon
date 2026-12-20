@@ -1,0 +1,8 @@
+module lib
+pub view struct Pair { head: Bytes, tail: Bytes }
+pub enum Issue { Bad }
+pub fn lookup(x: read Bytes, y: read Bytes, missing: Bool, broken: Bool) -> Result<Pair?, Issue> from (head: x, tail: y) {
+ if broken { return err(Issue.Bad) }
+ if missing { return ok(none) }
+ return ok(some(Pair(slice(x, 0, 2), slice(y, 1, 4))))
+}

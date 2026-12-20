@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "declaration-linking",
+        "strength": "SHOULD",
+        "statement": "跨模块调用应按导入、可见性和声明身份解析。分支检查应复用已解析的结果形状和字段来源，内部展开槽不可改变公开签名。跨语义子集只传递双方均能验证的值，无法验证的组合显式报告 unsupported。",
+        "module_ids": []
+      }
+    ]
+  }
+}

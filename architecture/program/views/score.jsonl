@@ -1,0 +1,3 @@
+{"id":"compose","round":1,"strict":true,"main":["99"],"probes":8,"origins":["data"],"usage":{"input":1444,"cacheRead":0,"cacheWrite":0,"output":1362}}
+{"id":"union","round":1,"strict":true,"main":["99","119"],"probes":8,"origins":["a","b"],"usage":{"input":1482,"cacheRead":0,"cacheWrite":0,"output":3428}}
+{"id":"upgrade","round":1,"strict":true,"main":["51","99"],"origins":["first","second"],"usage":{"input":1589,"cacheRead":0,"cacheWrite":0,"output":1501}}

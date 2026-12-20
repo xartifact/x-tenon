@@ -1,0 +1,59 @@
+module model
+
+pub protocol Located { line: U64 }
+
+pub struct Row { index: U64 }
+impl Located for Row { line = index }
+
+pub enum Change { Insert(line: U64), Reset }
+impl Located for Change { line = { Insert => line, Reset => 0 } }
+
+pub error Issue { Invalid(line: U64) = "ROW001" }
+impl Located for Issue { line = line }
+
+pub enum Status { Offline, Busy }
+impl Error for Status {
+    code = { Offline => "NET001", Busy => "NET002" }
+}
+
+pub fn position<T: Located>(x: read T) -> U64 {
+    return Located.line(read x)
+}
+
+pub fn identify<T: Error>(x: read T) -> Code {
+    return Error.code(read x)
+}
+
+fn rejected() -> Result<U64, Issue> {
+    return err(Issue.Invalid(13))
+}
+
+fn unavailable() -> Result<U64, Status> {
+    return err(Status.Offline)
+}
+
+fn issue_code() -> Code {
+    match rejected() {
+        ok(n) => {
+            val fallback = Status.Busy
+            return identify(read fallback)
+        }
+        err(e) => { return identify(read e) }
+    }
+}
+
+fn main() -> U64 {
+    val row = Row(7)
+    val change = Change.Insert(11)
+    val index = position(read row)
+    val delta = position(read change)
+    val problem = try { rejected()? } catch (e: Issue) { position(read e) }
+    return index + delta + problem
+}
+
+fn unpack() -> U64 {
+    match Change.Insert(11) {
+        Insert(n) => { return n }
+        Reset => { return 0 }
+    }
+}

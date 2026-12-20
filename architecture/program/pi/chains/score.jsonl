@@ -1,0 +1,4 @@
+{"id":"pipeline","round":1,"strict":true,"outputs":["7","9","45","2055","2000007"],"usage":{"input":1982,"cacheRead":0,"cacheWrite":0,"output":647}}
+{"id":"handoff","round":1,"strict":false,"error":{"file":"app","code":"unknown","line":8,"column":38,"message":"lib.Meter"},"usage":{"input":1981,"cacheRead":0,"cacheWrite":0,"output":1600}}
+{"id":"handoff","round":2,"strict":true,"outputs":["6","7","25","1030","1000006"],"usage":{"input":2023,"cacheRead":0,"cacheWrite":0,"output":3106}}
+{"id":"failure","round":1,"strict":true,"outputs":[{"tag":"err","value":"Issue.Bad"},{"tag":"ok","value":"5"},{"tag":"ok","value":"23"},{"tag":"ok","value":"1028"},{"tag":"ok","value":"1000004"}],"usage":{"input":2003,"cacheRead":0,"cacheWrite":0,"output":655}}

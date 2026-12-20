@@ -1,0 +1,20 @@
+    public static bool Fits(uint p, uint n)
+    {
+      return ((p) <= (n)) && ((32U) <= ((n) - (p)));
+    }
+    public static void Caller(Cursor c)
+    {
+      bool _0_ok;
+      bool _out0;
+      _out0 = (c).Advance();
+      _0_ok = _out0;
+    }
+    public bool Advance()
+    {
+      bool ok = false;
+      ok = __default.Fits(this.pos, this.size);
+      if (ok) {
+        (this).pos = (this.pos) + (32U);
+      }
+      return ok;
+    }

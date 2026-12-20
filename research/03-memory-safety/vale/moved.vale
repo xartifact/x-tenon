@@ -1,0 +1,6 @@
+struct Item { n int; }
+exported func main() {
+  item = Item(42);
+  drop(item);
+  println(item.n);
+}

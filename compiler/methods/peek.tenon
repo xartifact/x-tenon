@@ -1,0 +1,3 @@
+module peek
+import model
+pub fn advance(self: read Score, delta: U64) -> U64 { return self.id + delta }

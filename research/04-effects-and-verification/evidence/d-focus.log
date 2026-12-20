@@ -1,0 +1,25 @@
+
+Dafny program verifier finished with 2 assertions verified, 0 errors
+
+Results for Caller (correctness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0311326
+  Overall resource count: 17562
+  Maximum assertion batch time: 00:00:00.0268027
+  Maximum assertion batch resource count: 9589
+
+  Assertion batch 5:
+    Outcome: Valid
+    Duration: 00:00:00.0268027
+    Resource count: 9589
+
+    Assertions:
+      Window.dfy(30,24): assertion always holds
+
+  Assertion batch 6:
+    Outcome: Valid
+    Duration: 00:00:00.0043299
+    Resource count: 7973
+
+    Assertions:
+      Window.dfy(30,20): target object is never null

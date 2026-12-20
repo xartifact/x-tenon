@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "safeBoth": 8,
+    "onlyFields": 16,
+    "unsafeBoth": 48
+  },
+  "demo": {
+    "lib": "module lib\npub view struct Pair { head: Bytes, tail: Bytes }\npub fn make(x: read Bytes, y: read Bytes) -> view Pair from (head: x, tail: y) {\n return Pair(slice(x, 0, 2), slice(y, 1, 4))\n}",
+    "app": "module app\nimport lib\npub fn run() -> U64 {\n val a = \"abcd\"\n val b = \"wxyz\"\n val p = lib.make(b, a)\n release(take b)\n val child = slice(p.tail, 1, 3)\n val n = byte(child, 0)\n release(take a)\n return n\n}"
+  },
+  "fields": [
+    {
+      "fn": "lib.make",
+      "params": [
+        "Bytes",
+        "Bytes"
+      ],
+      "result": "view Pair",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "x",
+        "y"
+      ],
+      "actual": [
+        "x",
+        "y"
+      ],
+      "fields": {
+        "head": [
+          0
+        ],
+        "tail": [
+          1
+        ]
+      },
+      "mode": "declared",
+      "calls": [],
+      "ops": [
+        "let x input",
+        "let y input",
+        "read x",
+        "read y",
+        "exit"
+      ]
+    },
+    {
+      "fn": "app.run",
+      "params": [],
+      "result": "U64",
+      "sources": [],
+      "origins": [],
+      "actual": [],
+      "mode": "scalar",
+      "calls": [
+        "lib.make"
+      ],
+      "ops": [
+        "let a resource",
+        "let b resource",
+        "read b",
+        "read a",
+        "loan p.head read b",
+        "loan p.tail read a",
+        "drop b",
+        "use p.tail",
+        "loan child read a",
+        "use child",
+        "drop a",
+        "exit"
+      ]
+    }
+  ],
+  "whole": {
+    "module": "app",
+    "at": 101,
+    "code": "conflict",
+    "line": 7,
+    "column": 2,
+    "message": "drop b {\"branch\":[],\"ok\":false,\"code\":\"conflict\",\"at\":7,\"operation\":\"drop b\",\"place\":\"b\",\"access\":\"consume\",\"view\":\"p.tail\",\"mode\":\"read\",\"origins\":[\"a\",\"b\"],\"borrowAt\":6,\"lastUse\":8,\"later\":\"use p.tail\"}"
+  },
+  "initial": [
+    {
+      "module": "lib",
+      "at": 65,
+      "code": "public_origins",
+      "line": 3,
+      "column": 5,
+      "message": "declare public result origins with from"
+    },
+    {
+      "module": "lib",
+      "at": 173,
+      "code": "local_escape",
+      "line": 5,
+      "column": 2,
+      "message": "tail from tmp"
+    },
+    {
+      "module": "app",
+      "at": 150,
+      "code": "conflict",
+      "line": 8,
+      "column": 2,
+      "message": "drop b {\"branch\":[],\"ok\":false,\"code\":\"conflict\",\"at\":9,\"operation\":\"drop b\",\"place\":\"b\",\"access\":\"consume\",\"view\":\"child\",\"mode\":\"read\",\"origins\":[\"a\",\"b\"],\"borrowAt\":8,\"lastUse\":10,\"later\":\"use child\"}"
+    }
+  ]
+}

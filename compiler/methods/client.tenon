@@ -1,0 +1,11 @@
+module client
+import model
+import inc
+import peek
+use inc.advance
+use peek.advance
+pub fn start() -> U64 {
+    var s = Score(11, 37)
+    inc.advance(edit s, 5)
+    return model.readRank(s)
+}

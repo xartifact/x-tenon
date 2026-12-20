@@ -1,0 +1,12 @@
+module reader
+import packet
+import faults
+pub fn start() -> Result<U64, Issue> {
+    val header = "xy"
+    val backup = "K"
+    val item = packet.lookup()?
+    release(take header)
+    val n = item ?: byte(backup, 0)
+    release(take backup)
+    return ok(n)
+}

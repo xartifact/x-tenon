@@ -1,0 +1,260 @@
+
+Dafny program verifier finished with 27 verified, 0 errors
+
+Results for U32 (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0257552
+  Overall resource count: 5977
+  Maximum assertion batch time: 00:00:00.0224771
+  Maximum assertion batch resource count: 3022
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0224771
+    Resource count: 2955
+
+    Assertions:
+      Window.dfy(1,9): type is inhabited
+
+  Assertion batch 2:
+    Outcome: Valid
+    Duration: 00:00:00.0032781
+    Resource count: 3022
+
+    Assertions:
+      Window.dfy(1,9): type is inhabited
+
+Results for Fits (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0205698
+  Overall resource count: 23157
+  Maximum assertion batch time: 00:00:00.0042590
+  Maximum assertion batch resource count: 5735
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0042590
+    Resource count: 3213
+
+    Assertions:
+      Window.dfy(4,15): decreases expression at index 0 is bounded below by 0
+
+  Assertion batch 2:
+    Outcome: Valid
+    Duration: 00:00:00.0031410
+    Resource count: 3229
+
+    Assertions:
+      Window.dfy(4,15): decreases expression at index 1 is bounded below by 0
+
+  Assertion batch 3:
+    Outcome: Valid
+    Duration: 00:00:00.0031283
+    Resource count: 3245
+
+    Assertions:
+      Window.dfy(4,15): loop or recursion terminates
+
+  Assertion batch 4:
+    Outcome: Valid
+    Duration: 00:00:00.0031513
+    Resource count: 3673
+
+    Assertions:
+      Window.dfy(6,13): result of operation never violates newtype constraints for 'U32'
+
+  Assertion batch 5:
+    Outcome: Valid
+    Duration: 00:00:00.0030747
+    Resource count: 4062
+
+    Assertions:
+      Window.dfy(6,21): result of operation never violates newtype constraints for 'U32'
+
+  Assertion batch 6:
+    Outcome: Valid
+    Duration: 00:00:00.0038155
+    Resource count: 5735
+
+    Assertions:
+      Window.dfy(4,21): this postcondition holds
+
+Results for Cursor.Advance (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0184325
+  Overall resource count: 27590
+  Maximum assertion batch time: 00:00:00.0070255
+  Maximum assertion batch resource count: 7725
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0037774
+    Resource count: 5634
+
+    Assertions:
+      Window.dfy(14,19): frame expression does not dereference null
+
+  Assertion batch 2:
+    Outcome: Valid
+    Duration: 00:00:00.0037573
+    Resource count: 6645
+
+    Assertions:
+      Window.dfy(15,26): receiver is always allocated in the state in which its fields are accessed
+
+  Assertion batch 3:
+    Outcome: Valid
+    Duration: 00:00:00.0070255
+    Resource count: 7725
+
+    Assertions:
+      Window.dfy(17,32): receiver is always allocated in the state in which its fields are accessed
+
+  Assertion batch 4:
+    Outcome: Valid
+    Duration: 00:00:00.0038723
+    Resource count: 7586
+
+    Assertions:
+      Window.dfy(16,41): receiver is always allocated in the state in which its fields are accessed
+
+Results for Cursor.Advance (correctness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0258750
+  Overall resource count: 61099
+  Maximum assertion batch time: 00:00:00.0047051
+  Maximum assertion batch resource count: 12284
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0047051
+    Resource count: 12284
+
+    Assertions:
+      Window.dfy(15,16): this postcondition holds
+
+  Assertion batch 2:
+    Outcome: Valid
+    Duration: 00:00:00.0044662
+    Resource count: 11572
+
+    Assertions:
+      Window.dfy(16,33): this postcondition holds
+
+  Assertion batch 3:
+    Outcome: Valid
+    Duration: 00:00:00.0044235
+    Resource count: 9806
+
+    Assertions:
+      Window.dfy(17,25): this postcondition holds
+
+  Assertion batch 4:
+    Outcome: Valid
+    Duration: 00:00:00.0039985
+    Resource count: 8647
+
+    Assertions:
+      Window.dfy(20,13): an object is in the enclosing context's modifies clause
+
+  Assertion batch 5:
+    Outcome: Valid
+    Duration: 00:00:00.0040285
+    Resource count: 9232
+
+    Assertions:
+      Window.dfy(20,26): result of operation never violates newtype constraints for 'U32'
+
+  Assertion batch 6:
+    Outcome: Valid
+    Duration: 00:00:00.0042532
+    Resource count: 9558
+
+    Assertions:
+      Window.dfy(20,24): result of operation never violates newtype constraints for 'U32'
+
+Results for Caller (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0035399
+  Overall resource count: 5898
+  Maximum assertion batch time: 00:00:00.0035399
+  Maximum assertion batch resource count: 5898
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0035399
+    Resource count: 5898
+
+    Assertions:
+      Window.dfy(25,14): frame expression does not dereference null
+
+Results for Caller (correctness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0580958
+  Overall resource count: 61141
+  Maximum assertion batch time: 00:00:00.0241402
+  Maximum assertion batch resource count: 9589
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0036098
+    Resource count: 6052
+
+    Assertions:
+      Window.dfy(27,25): target object is never null
+
+  Assertion batch 2:
+    Outcome: Valid
+    Duration: 00:00:00.0035629
+    Resource count: 5739
+
+    Assertions:
+      Window.dfy(28,13): target object is never null
+
+  Assertion batch 3:
+    Outcome: Valid
+    Duration: 00:00:00.0090592
+    Resource count: 6800
+
+    Assertions:
+      Window.dfy(28,22): call is allowed by context's modifies clause
+
+  Assertion batch 4:
+    Outcome: Valid
+    Duration: 00:00:00.0041607
+    Resource count: 9444
+
+    Assertions:
+      Window.dfy(29,23): assertion always holds
+
+  Assertion batch 5:
+    Outcome: Valid
+    Duration: 00:00:00.0241402
+    Resource count: 9589
+
+    Assertions:
+      Window.dfy(30,24): assertion always holds
+
+  Assertion batch 6:
+    Outcome: Valid
+    Duration: 00:00:00.0046066
+    Resource count: 7973
+
+    Assertions:
+      Window.dfy(30,20): target object is never null
+
+  Assertion batch 7:
+    Outcome: Valid
+    Duration: 00:00:00.0045211
+    Resource count: 7772
+
+    Assertions:
+      Window.dfy(29,19): target object is never null
+
+  Assertion batch 8:
+    Outcome: Valid
+    Duration: 00:00:00.0044353
+    Resource count: 7772
+
+    Assertions:
+      Window.dfy(29,28): target object is never null

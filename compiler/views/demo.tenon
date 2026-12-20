@@ -1,0 +1,9 @@
+module packet
+pub fn start() -> U64 {
+    val data = "榫ABC"
+    val tail = slice(data, 3, 6)
+    val field = slice(tail, 1, 3)
+    val n = byte(field, 0)
+    release(take data)
+    return n
+}

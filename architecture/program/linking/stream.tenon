@@ -1,0 +1,8 @@
+module stream
+pub view struct Frame { meta: Bytes, body: Bytes }
+pub enum Fault { Malformed, Offline }
+pub fn decode(x: read Bytes, y: read Bytes, empty: Bool, failed: Bool) -> Result<Frame?, Fault> from (meta: x, body: y) {
+ if failed { return err(Fault.Malformed) }
+ if empty { return ok(none) }
+ return ok(some(Frame(slice(x, 0, 2), slice(y, 1, 4))))
+}

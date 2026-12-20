@@ -1,0 +1,1252 @@
+[
+  {
+    "name": "scalar",
+    "steps": [
+      "let x scalar",
+      "copy x y",
+      "read x",
+      "read y"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [
+          "x->y"
+        ],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "deep-copy",
+    "steps": [
+      "let x resource",
+      "copy x y"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "not_copyable",
+        "at": 2,
+        "operation": "copy x y",
+        "place": "x"
+      }
+    ]
+  },
+  {
+    "name": "default-immutable",
+    "steps": [
+      "let x scalar",
+      "write x"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "immutable",
+        "at": 2,
+        "operation": "write x",
+        "place": "x"
+      }
+    ]
+  },
+  {
+    "name": "mutable",
+    "steps": [
+      "var x scalar",
+      "write x",
+      "read x"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "move",
+    "steps": [
+      "let x resource",
+      "take x y",
+      "read y"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [
+          "x"
+        ],
+        "copies": [],
+        "moves": [
+          "x->y"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "moved",
+    "steps": [
+      "let x resource",
+      "take x y",
+      "read x"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "ended",
+        "at": 3,
+        "operation": "read x",
+        "place": "x",
+        "endedAt": 2
+      }
+    ]
+  },
+  {
+    "name": "double-drop",
+    "steps": [
+      "let x resource",
+      "drop x",
+      "drop x"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "ended",
+        "at": 3,
+        "operation": "drop x",
+        "place": "x",
+        "endedAt": 2
+      }
+    ]
+  },
+  {
+    "name": "input-consume",
+    "steps": [
+      "let a input",
+      "take a x"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "not_owned",
+        "at": 2,
+        "operation": "take a x",
+        "place": "a"
+      }
+    ]
+  },
+  {
+    "name": "partial-move",
+    "steps": [
+      "let p record",
+      "take p.l x"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "not_owned",
+        "at": 2,
+        "operation": "take p.l x",
+        "place": "p.l"
+      }
+    ]
+  },
+  {
+    "name": "cleanup",
+    "steps": [
+      "let a resource",
+      "let b resource",
+      "let flag option",
+      {
+        "present": "flag",
+        "yes": [
+          "take a c",
+          "exit"
+        ],
+        "no": [
+          "drop a"
+        ]
+      }
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "flag=yes"
+        ],
+        "ok": true,
+        "drops": [
+          "a",
+          "b"
+        ],
+        "copies": [],
+        "moves": [
+          "a->c"
+        ]
+      },
+      {
+        "branch": [
+          "flag=no"
+        ],
+        "ok": true,
+        "drops": [
+          "a",
+          "b"
+        ],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "reverse",
+    "steps": [
+      "let a resource",
+      "let b resource"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [
+          "b",
+          "a"
+        ],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "maybe-moved",
+    "steps": [
+      "let a resource",
+      "let flag option",
+      {
+        "present": "flag",
+        "yes": [
+          "take a c"
+        ],
+        "no": []
+      },
+      "read a"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [
+          "flag=yes"
+        ],
+        "ok": false,
+        "code": "ended",
+        "at": 5,
+        "operation": "read a",
+        "place": "a",
+        "endedAt": 4
+      },
+      {
+        "branch": [
+          "flag=no"
+        ],
+        "ok": true,
+        "drops": [
+          "a"
+        ],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "move-one-exit",
+    "steps": [
+      "let a resource",
+      "let flag option",
+      {
+        "present": "flag",
+        "yes": [
+          "take a c",
+          "exit"
+        ],
+        "no": []
+      },
+      "read a"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "flag=yes"
+        ],
+        "ok": true,
+        "drops": [
+          "a"
+        ],
+        "copies": [],
+        "moves": [
+          "a->c"
+        ]
+      },
+      {
+        "branch": [
+          "flag=no"
+        ],
+        "ok": true,
+        "drops": [
+          "a"
+        ],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "read-many",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "loan w read a",
+      "use v",
+      "use w"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [
+          "a"
+        ],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "read-then-write",
+    "steps": [
+      "var a record",
+      "loan v read a",
+      "use v",
+      "write a"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "write-during-read",
+    "steps": [
+      "var a record",
+      "loan v read a",
+      "write a",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "write a",
+        "place": "a",
+        "access": "edit",
+        "view": "v",
+        "mode": "read",
+        "origins": [
+          "a"
+        ],
+        "borrowAt": 2,
+        "lastUse": 4,
+        "later": "use v"
+      }
+    ]
+  },
+  {
+    "name": "drop-during-read",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "drop a",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "drop a",
+        "place": "a",
+        "access": "consume",
+        "view": "v",
+        "mode": "read",
+        "origins": [
+          "a"
+        ],
+        "borrowAt": 2,
+        "lastUse": 4,
+        "later": "use v"
+      }
+    ]
+  },
+  {
+    "name": "move-during-read",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "take a b",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "take a b",
+        "place": "a",
+        "access": "consume",
+        "view": "v",
+        "mode": "read",
+        "origins": [
+          "a"
+        ],
+        "borrowAt": 2,
+        "lastUse": 4,
+        "later": "use v"
+      }
+    ]
+  },
+  {
+    "name": "edit-read",
+    "steps": [
+      "var a record",
+      "loan v edit a",
+      "read a",
+      "mutate v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "read a",
+        "place": "a",
+        "access": "read",
+        "view": "v",
+        "mode": "edit",
+        "origins": [
+          "a"
+        ],
+        "borrowAt": 2,
+        "lastUse": 4,
+        "later": "mutate v"
+      }
+    ]
+  },
+  {
+    "name": "edit-edit",
+    "steps": [
+      "var a record",
+      "loan v edit a",
+      "loan w edit a",
+      "use w",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "loan w edit a",
+        "place": "a",
+        "access": "edit",
+        "view": "v",
+        "mode": "edit",
+        "origins": [
+          "a"
+        ],
+        "borrowAt": 2,
+        "lastUse": 5,
+        "later": "use v"
+      }
+    ]
+  },
+  {
+    "name": "edit-through-read",
+    "steps": [
+      "var a record",
+      "loan v read a",
+      "mutate v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "read_only",
+        "at": 3,
+        "operation": "mutate v",
+        "view": "v"
+      }
+    ]
+  },
+  {
+    "name": "split",
+    "steps": [
+      "var p record",
+      "loan v edit p.left",
+      "loan w edit p.right",
+      "mutate v",
+      "mutate w"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "parent",
+    "steps": [
+      "var p record",
+      "loan v edit p.left",
+      "read p",
+      "mutate v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "read p",
+        "place": "p",
+        "access": "read",
+        "view": "v",
+        "mode": "edit",
+        "origins": [
+          "p.left"
+        ],
+        "borrowAt": 2,
+        "lastUse": 4,
+        "later": "mutate v"
+      }
+    ]
+  },
+  {
+    "name": "unknown-index",
+    "steps": [
+      "var p record",
+      "loan v edit p.*",
+      "write p.known",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 3,
+        "operation": "write p.known",
+        "place": "p.known",
+        "access": "edit",
+        "view": "v",
+        "mode": "edit",
+        "origins": [
+          "p.*"
+        ],
+        "borrowAt": 2,
+        "lastUse": 4,
+        "later": "use v"
+      }
+    ]
+  },
+  {
+    "name": "local-escape",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "escape v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "local_escape",
+        "at": 3,
+        "operation": "escape v",
+        "view": "v",
+        "origins": [
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "return-local",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "return v a"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "origin",
+        "at": 3,
+        "operation": "return v a",
+        "origins": [
+          "a"
+        ],
+        "allowed": [
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "return-input",
+    "steps": [
+      "let a input",
+      "loan v read a",
+      "return v a"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "return-union",
+    "steps": [
+      "let a input",
+      "let b input",
+      "loan v read a|b",
+      "return v a|b"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "undeclared-origin",
+    "steps": [
+      "let a input",
+      "let b input",
+      "loan v read b",
+      "return v a"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "origin",
+        "at": 4,
+        "operation": "return v a",
+        "origins": [
+          "b"
+        ],
+        "allowed": [
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "original-summary",
+    "steps": [
+      "let a record",
+      "var b record",
+      "loan v read a",
+      "write b",
+      "use v"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "widened-summary",
+    "steps": [
+      "let a record",
+      "var b record",
+      "loan v read a|b",
+      "write b",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "conflict",
+        "at": 4,
+        "operation": "write b",
+        "place": "b",
+        "access": "edit",
+        "view": "v",
+        "mode": "read",
+        "origins": [
+          "a",
+          "b"
+        ],
+        "borrowAt": 3,
+        "lastUse": 5,
+        "later": "use v"
+      }
+    ]
+  },
+  {
+    "name": "widened-last-use",
+    "steps": [
+      "let a record",
+      "var b record",
+      "loan v read a|b",
+      "use v",
+      "write b"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "suspend",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "suspend",
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [],
+        "ok": false,
+        "code": "cross_suspend",
+        "at": 3,
+        "operation": "suspend",
+        "view": "v",
+        "lastUse": 4
+      }
+    ]
+  },
+  {
+    "name": "finished-before-suspend",
+    "steps": [
+      "let a resource",
+      "loan v read a",
+      "use v",
+      "suspend"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [],
+        "ok": true,
+        "drops": [
+          "a"
+        ],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "stable",
+    "steps": [
+      "let u option",
+      {
+        "present": "u",
+        "yes": [
+          "unwrap u"
+        ],
+        "no": []
+      }
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "second-getter",
+    "steps": [
+      "let u option",
+      {
+        "present": "u",
+        "yes": [
+          "let next option",
+          "unwrap next"
+        ],
+        "no": []
+      }
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": false,
+        "code": "missing_fact",
+        "at": 4,
+        "operation": "unwrap next",
+        "place": "next"
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "recheck-getter",
+    "steps": [
+      "let u option",
+      {
+        "present": "u",
+        "yes": [
+          "let next option",
+          {
+            "present": "next",
+            "yes": [
+              "unwrap next"
+            ],
+            "no": []
+          }
+        ],
+        "no": []
+      }
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "u=yes",
+          "next=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=yes",
+          "next=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "merge",
+    "steps": [
+      "let u option",
+      {
+        "present": "u",
+        "yes": [
+          "unwrap u"
+        ],
+        "no": []
+      },
+      "unwrap u"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": false,
+        "code": "missing_fact",
+        "at": 3,
+        "operation": "unwrap u",
+        "place": "u"
+      }
+    ]
+  },
+  {
+    "name": "guard-exit",
+    "steps": [
+      "let u option",
+      {
+        "present": "u",
+        "yes": [],
+        "no": [
+          "exit"
+        ]
+      },
+      "unwrap u"
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "changed",
+    "steps": [
+      "var u option",
+      {
+        "present": "u",
+        "yes": [
+          "write u",
+          "unwrap u"
+        ],
+        "no": []
+      }
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": false,
+        "code": "missing_fact",
+        "at": 4,
+        "operation": "unwrap u",
+        "place": "u"
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "alias-change",
+    "steps": [
+      "var u option",
+      {
+        "present": "u",
+        "yes": [
+          "loan v edit u",
+          "mutate v",
+          "unwrap u"
+        ],
+        "no": []
+      }
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": false,
+        "code": "missing_fact",
+        "at": 5,
+        "operation": "unwrap u",
+        "place": "u"
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "unrelated-write",
+    "steps": [
+      "let u option",
+      "var x record",
+      {
+        "present": "u",
+        "yes": [
+          "write x",
+          "unwrap u"
+        ],
+        "no": []
+      }
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "owned-after-suspend",
+    "steps": [
+      "let u option",
+      {
+        "present": "u",
+        "yes": [
+          "suspend",
+          "unwrap u"
+        ],
+        "no": []
+      }
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "u=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "u=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "branch-last-use",
+    "steps": [
+      "let f option",
+      "var p record",
+      "loan v read p",
+      {
+        "present": "f",
+        "yes": [
+          "write p"
+        ],
+        "no": [
+          "use v"
+        ]
+      }
+    ],
+    "accepted": true,
+    "traces": [
+      {
+        "branch": [
+          "f=yes"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      },
+      {
+        "branch": [
+          "f=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  },
+  {
+    "name": "branch-live",
+    "steps": [
+      "let f option",
+      "var p record",
+      "loan v read p",
+      {
+        "present": "f",
+        "yes": [
+          "write p"
+        ],
+        "no": []
+      },
+      "use v"
+    ],
+    "accepted": false,
+    "traces": [
+      {
+        "branch": [
+          "f=yes"
+        ],
+        "ok": false,
+        "code": "conflict",
+        "at": 5,
+        "operation": "write p",
+        "place": "p",
+        "access": "edit",
+        "view": "v",
+        "mode": "read",
+        "origins": [
+          "p"
+        ],
+        "borrowAt": 3,
+        "lastUse": 6,
+        "later": "use v"
+      },
+      {
+        "branch": [
+          "f=no"
+        ],
+        "ok": true,
+        "drops": [],
+        "copies": [],
+        "moves": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+module reader
+import stream
+import scale
+pub fn inspect(empty: Bool, failed: Bool) -> U64 {
+ val data = "frame"
+ val prefix = "xy"
+ val r = stream.decode(prefix, data, empty, failed)
+ match r {
+  err(e) => { return 91 }
+  ok(item) => {
+   release(take prefix)
+   if item == none { return 37 }
+   val { body } = item
+   val raw = byte(body, 1)
+   release(take data)
+   return scale.encode(raw)
+  }
+ }
+}

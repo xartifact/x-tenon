@@ -1,0 +1,7 @@
+fun take(x: sink Int) {}
+fun read(x: Int) {}
+public fun main() {
+  var x = 42
+  take(x)
+  read(x)
+}

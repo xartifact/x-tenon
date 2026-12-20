@@ -1,0 +1,14 @@
+module reader
+import stream
+import relay
+pub fn start() -> U64 {
+    val prefix = "xy"
+    val data = "frame"
+    val frame = stream.decode(prefix, data)
+    val item = relay.forward(frame)
+    release(take prefix)
+    val { body } = item
+    val n = byte(body, 1)
+    release(take data)
+    return n
+}

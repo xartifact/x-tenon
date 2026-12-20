@@ -1,0 +1,115 @@
+
+Dafny program verifier finished with 6 verified, 0 errors
+
+Results for U32 (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0217380
+  Overall resource count: 3430
+  Maximum assertion batch time: 00:00:00.0217380
+  Maximum assertion batch resource count: 3430
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0217380
+    Resource count: 3430
+
+    Assertions:
+      Window.dfy(1,9): type is inhabited
+      Window.dfy(1,9): type is inhabited
+
+Results for Fits (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0040834
+  Overall resource count: 7261
+  Maximum assertion batch time: 00:00:00.0040834
+  Maximum assertion batch resource count: 7261
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0040834
+    Resource count: 7261
+
+    Assertions:
+      Window.dfy(4,21): this postcondition holds
+      Window.dfy(6,13): result of operation never violates newtype constraints for 'U32'
+      Window.dfy(6,21): result of operation never violates newtype constraints for 'U32'
+      Window.dfy(4,15): decreases expression at index 0 is bounded below by 0
+      Window.dfy(4,15): decreases expression at index 1 is bounded below by 0
+      Window.dfy(4,15): loop or recursion terminates
+
+Results for Cursor.Advance (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0041433
+  Overall resource count: 7738
+  Maximum assertion batch time: 00:00:00.0041433
+  Maximum assertion batch resource count: 7738
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0041433
+    Resource count: 7738
+
+    Assertions:
+      Window.dfy(14,19): frame expression does not dereference null
+      Window.dfy(15,26): receiver is always allocated in the state in which its fields are accessed
+      Window.dfy(17,32): receiver is always allocated in the state in which its fields are accessed
+      Window.dfy(16,41): receiver is always allocated in the state in which its fields are accessed
+
+Results for Cursor.Advance (correctness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0067674
+  Overall resource count: 13542
+  Maximum assertion batch time: 00:00:00.0067674
+  Maximum assertion batch resource count: 13542
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0067674
+    Resource count: 13542
+
+    Assertions:
+      Window.dfy(20,8): variable 'ok', which is subject to definite-assignment rules, is always initialized here
+      Window.dfy(21,3): out-parameter 'ok', which is subject to definite-assignment rules, is always initialized at this return point
+      Window.dfy(15,16): this postcondition holds
+      Window.dfy(16,33): this postcondition holds
+      Window.dfy(17,25): this postcondition holds
+      Window.dfy(20,13): an object is in the enclosing context's modifies clause
+      Window.dfy(20,26): result of operation never violates newtype constraints for 'U32'
+      Window.dfy(20,24): result of operation never violates newtype constraints for 'U32'
+
+Results for Caller (well-formedness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0037923
+  Overall resource count: 6628
+  Maximum assertion batch time: 00:00:00.0037923
+  Maximum assertion batch resource count: 6628
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0037923
+    Resource count: 6628
+
+    Assertions:
+      Window.dfy(25,14): frame expression does not dereference null
+
+Results for Caller (correctness)
+  Overall outcome: Correct
+  Overall time: 00:00:00.0046415
+  Overall resource count: 11842
+  Maximum assertion batch time: 00:00:00.0046415
+  Maximum assertion batch resource count: 11842
+
+  Assertion batch 1:
+    Outcome: Valid
+    Duration: 00:00:00.0046415
+    Resource count: 11842
+
+    Assertions:
+      Window.dfy(27,25): target object is never null
+      Window.dfy(28,13): target object is never null
+      Window.dfy(28,22): call is allowed by context's modifies clause
+      Window.dfy(29,23): assertion always holds
+      Window.dfy(30,24): assertion always holds
+      Window.dfy(30,20): target object is never null
+      Window.dfy(29,19): target object is never null
+      Window.dfy(29,28): target object is never null

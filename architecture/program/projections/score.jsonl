@@ -1,0 +1,5 @@
+{"id":"call","round":1,"strict":true,"accepted":true,"outputs":[99,99],"probes":8,"usage":{"input":1377,"cacheRead":0,"cacheWrite":0,"output":2999}}
+{"id":"join","round":1,"strict":false,"accepted":true,"outputs":[98,98],"probes":8,"usage":{"input":1422,"cacheRead":0,"cacheWrite":0,"output":1048}}
+{"id":"join","round":2,"strict":true,"accepted":true,"outputs":[98,98],"probes":8,"usage":{"input":1679,"cacheRead":0,"cacheWrite":0,"output":445}}
+{"id":"evolve","round":1,"strict":true,"accepted":false,"error":{"module":"app","at":180,"code":"mode","line":10,"column":2,"message":"release"},"usage":{"input":1415,"cacheRead":0,"cacheWrite":0,"output":1128}}
+{"id":"evolve","round":2,"strict":true,"accepted":true,"outputs":[98,119],"probes":8,"usage":{"input":1562,"cacheRead":0,"cacheWrite":0,"output":940}}

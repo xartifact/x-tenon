@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "spec-conformance",
+        "strength": "SHOULD",
+        "statement": "语言核心应使用可定位条款描述，工作流 Skill 引用同一版规范。实验支持范围、草案规则和未决问题应分列。规则修订保留原始输入、诊断、行为断言和重验依据。模型通过率不能替代规范符合性检查。",
+        "module_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{"trial":1,"first":"ok","usage":{"input":5462,"cacheRead":0,"cacheWrite":0,"output":6495},"results":[{"provider":"points","delta":5,"expected":42},{"provider":"points","delta":29,"expected":66},{"provider":"id","delta":5,"expected":11}],"conflict":"ambiguous_method"}
+{"trial":2,"first":"ok","usage":{"input":5461,"cacheRead":0,"cacheWrite":0,"output":752},"results":[{"provider":"points","delta":5,"expected":42},{"provider":"points","delta":29,"expected":66},{"provider":"id","delta":5,"expected":11}],"conflict":"ambiguous_method"}
+{"trial":3,"first":"invalid","usage":{"input":5461,"cacheRead":0,"cacheWrite":0,"output":8081},"retry":{"input":5667,"cacheRead":0,"cacheWrite":0,"output":1554},"results":[{"provider":"points","delta":5,"expected":42},{"provider":"points","delta":29,"expected":66},{"provider":"id","delta":5,"expected":11}],"conflict":"ambiguous_method"}
+{"empty":false,"failed":false,"exit":102,"events":["take prefix","take data"]}
+{"empty":false,"failed":true,"exit":91,"events":["drop prefix","drop data"]}
+{"empty":true,"failed":false,"exit":37,"events":["take prefix","drop data"]}
+{"empty":true,"failed":true,"exit":91,"events":["drop prefix","drop data"]}

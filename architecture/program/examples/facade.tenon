@@ -1,0 +1,19 @@
+module facade
+import startup
+
+pub enum PublicError { Configuration, Storage, Connection }
+
+map StartupError -> PublicError {
+    ConfigError.Missing => Configuration,
+    ConfigError.Invalid => Configuration,
+    DatabaseError.Offline => Storage,
+    DatabaseError.Timeout => Storage,
+    NetworkError.Unreachable => Connection,
+    NetworkError.Timeout => Connection
+}
+
+pub fn start(mode: U64) -> Result<U64, PublicError> {
+    return ok(startup.detailed(mode)?)
+}
+
+fn main() -> Result<U64, PublicError> { return start(6) }

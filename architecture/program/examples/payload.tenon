@@ -1,0 +1,37 @@
+module payload
+
+pub error FileError {
+    InvalidFormat(path: take String, line: U64, column: U64) = "CFG001"
+}
+pub enum ConfigProblem { BadInput }
+pub enum StartupProblem { Configuration }
+
+map FileError -> ConfigProblem { InvalidFormat => BadInput }
+map ConfigProblem -> StartupProblem { BadInput => Configuration }
+
+fn parse(line: U64) -> Result<U64, FileError> {
+    if line == 0 { return ok(42) }
+    val path = "PRIVATE_PATH"
+    return err(FileError.InvalidFormat(take path, line, 3))
+}
+
+fn config() -> Result<U64, ConfigProblem> {
+    return ok(parse(17)?)
+}
+
+fn main() -> Result<U64, StartupProblem> {
+    return ok(config()?)
+}
+
+fn direct() -> Result<U64, FileError> {
+    val pending = parse(17)
+    return ok(pending?)
+}
+
+fn recover() -> U64 {
+    return try { parse(17)? } catch (error: FileError) { error.line }
+}
+
+fn success() -> Result<U64, FileError> {
+    return ok(parse(0)?)
+}

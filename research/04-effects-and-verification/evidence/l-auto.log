@@ -1,0 +1,8 @@
+AutoOnly.lean:4:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ -31
+where
+ a := ↑p.toNat
+ b := ↑n.toNat

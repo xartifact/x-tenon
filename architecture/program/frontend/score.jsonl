@@ -1,0 +1,5 @@
+{"id":"submit","round":1,"outputs":["Issue.Invalid","14","20","1012","1000013"],"usage":{"input":5446,"cacheRead":0,"cacheWrite":0,"output":2220}}
+{"id":"route","round":1,"outputs":["108","Issue.Bad","89","Issue.Bad","99","Issue.Bad","122","Issue.Bad"],"usage":{"input":5543,"cacheRead":0,"cacheWrite":0,"output":11509}}
+{"id":"classify","round":1,"outputs":["114","81","37","81","117","81","37","81","51","81","37","81"],"usage":{"input":5447,"cacheRead":0,"cacheWrite":0,"output":768}}
+{"id":"project","round":1,"outputs":["110","Issue.Bad","88","Issue.Bad","57","Issue.Bad","75","Issue.Bad"],"error":{"file":"lib","code":"redundant_view","fn":"lib.make","replacement":"-> Pair"},"usage":{"input":5513,"cacheRead":0,"cacheWrite":0,"output":1765}}
+{"id":"project","round":2,"outputs":["110","Issue.Bad","88","Issue.Bad","57","Issue.Bad","75","Issue.Bad"],"usage":{"input":5818,"cacheRead":0,"cacheWrite":0,"output":1585}}

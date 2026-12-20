@@ -1,0 +1,14 @@
+module app
+import lib
+pub fn run(missing: Bool, broken: Bool) -> Result<U64, Issue> {
+ val left = "tango"
+ val right = "up"
+ val spare = "X"
+ val p = lib.lookup(left, right, missing, broken)?
+ release(take right)
+ val selected = p?.tail ?: spare
+ val n = byte(selected, 0)
+ release(take spare)
+ release(take left)
+ return ok(n)
+}

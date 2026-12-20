@@ -1,0 +1,233 @@
+[
+  {
+    "file": "model",
+    "style": "prefix",
+    "reference": 159,
+    "first": 7,
+    "final": 7,
+    "input": 2749,
+    "output": 246,
+    "total": 2995,
+    "namingOnly": 0,
+    "failures": [
+      {
+        "name": "reset",
+        "issues": [
+          "syntax"
+        ]
+      },
+      {
+        "name": "enqueue",
+        "issues": [
+          "syntax"
+        ]
+      },
+      {
+        "name": "search",
+        "issues": [
+          "mode",
+          "out"
+        ]
+      },
+      {
+        "name": "get_user",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "longer",
+        "issues": [
+          "syntax"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "model",
+    "style": "typed",
+    "reference": 158,
+    "first": 8,
+    "final": 8,
+    "input": 2582,
+    "output": 239,
+    "total": 2821,
+    "namingOnly": 1,
+    "failures": [
+      {
+        "name": "length",
+        "issues": [
+          "paramName"
+        ]
+      },
+      {
+        "name": "search",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "get_user",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "longer",
+        "issues": [
+          "syntax"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "model",
+    "style": "bare",
+    "reference": 147,
+    "first": 8,
+    "final": 8,
+    "input": 2481,
+    "output": 230,
+    "total": 2711,
+    "namingOnly": 1,
+    "failures": [
+      {
+        "name": "length",
+        "issues": [
+          "paramName"
+        ]
+      },
+      {
+        "name": "enqueue",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "search",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "get_user",
+        "issues": [
+          "syntax"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "repair",
+    "style": "prefix",
+    "reference": 159,
+    "first": 9,
+    "final": 9,
+    "input": 2684,
+    "output": 233,
+    "total": 2917,
+    "namingOnly": 0,
+    "failures": [
+      {
+        "name": "sum",
+        "issues": [
+          "paramType"
+        ]
+      },
+      {
+        "name": "search",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "get_user",
+        "issues": [
+          "out"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "repair",
+    "style": "typed",
+    "reference": 158,
+    "first": 8,
+    "final": 8,
+    "input": 2875,
+    "output": 244,
+    "total": 3119,
+    "namingOnly": 0,
+    "failures": [
+      {
+        "name": "sum",
+        "issues": [
+          "paramType"
+        ]
+      },
+      {
+        "name": "length",
+        "issues": [
+          "mode"
+        ]
+      },
+      {
+        "name": "search",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "get_user",
+        "issues": [
+          "out"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "repair",
+    "style": "bare",
+    "reference": 147,
+    "first": 7,
+    "final": 7,
+    "input": 2936,
+    "output": 233,
+    "total": 3169,
+    "namingOnly": 0,
+    "failures": [
+      {
+        "name": "sum",
+        "issues": [
+          "paramType"
+        ]
+      },
+      {
+        "name": "length",
+        "issues": [
+          "mode"
+        ]
+      },
+      {
+        "name": "enqueue",
+        "issues": [
+          "syntax"
+        ]
+      },
+      {
+        "name": "search",
+        "issues": [
+          "out"
+        ]
+      },
+      {
+        "name": "identity",
+        "issues": [
+          "generic",
+          "paramType",
+          "out"
+        ]
+      }
+    ]
+  }
+]

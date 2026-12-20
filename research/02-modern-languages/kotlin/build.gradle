@@ -1,0 +1,20 @@
+repositories { mavenCentral() }
+configurations { analysis; compiler }
+dependencies {
+    analysis 'org.jetbrains.kotlin:kotlin-analysis-api:2.5.0'
+    analysis 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0'
+    compiler 'org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0'
+}
+tasks.register('paths') {
+    doLast {
+        ['analysis','compiler'].each { name ->
+            file(name+'.cp').text = configurations.getByName(name).asPath
+        }
+    }
+}
+configurations.configureEach { attributes.attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL)) }
+configurations.configureEach {
+    attributes.attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+    attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+    attributes.attribute(TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE, objects.named(TargetJvmEnvironment, TargetJvmEnvironment.STANDARD_JVM))
+}

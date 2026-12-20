@@ -1,0 +1,32 @@
+Window.dfy(1,8): Error: Verification out of resource (U32)
+  |
+1 | newtype U32 = x: int | 0 <= x < 4294967296
+  |         ^^^
+
+Window.dfy(3,9): Error: Verification out of resource (Fits)
+  |
+3 | function Fits(p: U32, n: U32): bool
+  |          ^^^^
+
+Window.dfy(13,9): Error: Verification out of resource (Cursor.Advance)
+   |
+13 |   method Advance() returns (ok: bool)
+   |          ^^^^^^^
+
+Window.dfy(13,9): Error: Verification out of resource (Cursor.Advance)
+   |
+13 |   method Advance() returns (ok: bool)
+   |          ^^^^^^^
+
+Window.dfy(24,7): Error: Verification out of resource (Caller)
+   |
+24 | method Caller(c: Cursor)
+   |        ^^^^^^
+
+Window.dfy(24,7): Error: Verification out of resource (Caller)
+   |
+24 | method Caller(c: Cursor)
+   |        ^^^^^^
+
+
+Dafny program verifier finished with 0 verified, 0 errors, 6 out of resource

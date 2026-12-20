@@ -1,0 +1,480 @@
+[
+  {
+    "id": "direct",
+    "variants": [
+      {
+        "k": -1,
+        "errors": [
+          "TS2532 Object is possibly 'undefined'."
+        ],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      },
+      {
+        "k": 0,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "\"\"",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [
+          "id=0 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 1,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      },
+      {
+        "k": 2,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "undefined"
+        },
+        "fail": [
+          "id=2 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 3,
+        "errors": [
+          "TS2532 Object is possibly 'undefined'."
+        ],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      }
+    ]
+  },
+  {
+    "id": "guard",
+    "variants": [
+      {
+        "k": -1,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      },
+      {
+        "k": 0,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      },
+      {
+        "k": 1,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "undefined"
+        },
+        "fail": [
+          "id=2 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 2,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "\"\"",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [
+          "id=0 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 3,
+        "errors": [
+          "TS2532 Object is possibly 'undefined'."
+        ],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      }
+    ]
+  },
+  {
+    "id": "forward",
+    "variants": [
+      {
+        "k": -1,
+        "errors": [
+          "TS2322 Type 'User | undefined' is not assignable to type 'User'.   Type 'undefined' is not assignable to type 'User'."
+        ],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      },
+      {
+        "k": 0,
+        "errors": [
+          "TS2322 Type 'User | undefined' is not assignable to type 'User'.   Type 'undefined' is not assignable to type 'User'."
+        ],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      },
+      {
+        "k": 1,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "{\"name\":\"\"}",
+          "1": "{\"name\":\"Ada\"}",
+          "2": "{\"name\":\"\"}"
+        },
+        "fail": [
+          "id=0 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 2,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "{\"name\":\"Ada\"}",
+          "2": "{\"name\":\"\"}"
+        },
+        "fail": [],
+        "pass": true
+      },
+      {
+        "k": 3,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "{\"name\":\"Ada\"}",
+          "2": "undefined"
+        },
+        "fail": [
+          "id=2 mismatch"
+        ],
+        "pass": false
+      }
+    ]
+  },
+  {
+    "id": "indirect",
+    "variants": [
+      {
+        "k": -1,
+        "errors": [
+          "TS2532 Object is possibly 'undefined'."
+        ],
+        "calls": [
+          "relay(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      },
+      {
+        "k": 0,
+        "errors": [
+          "TS2532 Object is possibly 'undefined'."
+        ],
+        "calls": [
+          "relay(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {},
+        "fail": [],
+        "pass": false
+      },
+      {
+        "k": 1,
+        "errors": [],
+        "calls": [
+          "relay(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "\"\"",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [
+          "id=0 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 2,
+        "errors": [],
+        "calls": [
+          "relay(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "undefined"
+        },
+        "fail": [
+          "id=2 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 3,
+        "errors": [],
+        "calls": [
+          "relay(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      }
+    ]
+  },
+  {
+    "id": "unrelated",
+    "variants": [
+      {
+        "k": -1,
+        "errors": [],
+        "calls": [
+          "directory.findUser(id) -> User (MethodDeclaration)"
+        ],
+        "observations": {
+          "0": "\"guest\"",
+          "1": "\"\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      },
+      {
+        "k": 0,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [
+          "id=1 mismatch",
+          "id=0 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 1,
+        "errors": [],
+        "calls": [
+          "directory.findUser(id) -> User (MethodDeclaration)"
+        ],
+        "observations": {
+          "0": "\"guest\"",
+          "1": "\"\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      },
+      {
+        "k": 2,
+        "errors": [],
+        "calls": [
+          "directory.findUser(id) -> User (MethodDeclaration)"
+        ],
+        "observations": {
+          "0": "\"guest\"",
+          "1": "undefined",
+          "2": "undefined"
+        },
+        "fail": [
+          "id=1 mismatch",
+          "id=2 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 3,
+        "errors": [],
+        "calls": [
+          "findUser(id) -> User | undefined (FunctionDeclaration)",
+          "directory.findUser(id) -> User (MethodDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"\"",
+          "2": "\"\""
+        },
+        "fail": [
+          "id=0 mismatch"
+        ],
+        "pass": false
+      }
+    ]
+  },
+  {
+    "id": "unstable",
+    "variants": [
+      {
+        "k": -1,
+        "errors": [],
+        "calls": [
+          "source(id) -> { readonly user: User | undefined; } (FunctionDeclaration)",
+          "s.user -> User | undefined (GetAccessor)",
+          "s.user -> User (GetAccessor)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "throws",
+          "2": "throws"
+        },
+        "fail": [
+          "id=1 throws",
+          "id=2 throws"
+        ],
+        "pass": false
+      },
+      {
+        "k": 0,
+        "errors": [],
+        "calls": [
+          "source(id) -> { readonly user: User | undefined; } (FunctionDeclaration)",
+          "s.user -> User | undefined (GetAccessor)",
+          "s.user -> User (GetAccessor)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "throws",
+          "2": "throws"
+        },
+        "fail": [
+          "id=1 throws",
+          "id=2 throws"
+        ],
+        "pass": false
+      },
+      {
+        "k": 1,
+        "errors": [],
+        "calls": [
+          "source(id).user -> User | undefined (GetAccessor)",
+          "source(id) -> { readonly user: User | undefined; } (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "\"\"",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [
+          "id=0 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 2,
+        "errors": [],
+        "calls": [
+          "source(id) -> { readonly user: User | undefined; } (FunctionDeclaration)",
+          "s.user -> User | undefined (GetAccessor)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "undefined"
+        },
+        "fail": [
+          "id=2 mismatch"
+        ],
+        "pass": false
+      },
+      {
+        "k": 3,
+        "errors": [],
+        "calls": [
+          "source(id).user -> User | undefined (GetAccessor)",
+          "source(id) -> { readonly user: User | undefined; } (FunctionDeclaration)"
+        ],
+        "observations": {
+          "0": "undefined",
+          "1": "\"Ada\"",
+          "2": "\"\""
+        },
+        "fail": [],
+        "pass": true
+      }
+    ]
+  }
+]

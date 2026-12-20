@@ -1,0 +1,9 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+separate project
+size=32 child=[99, 100]
+separate delayed
+error[E0505]: cannot move out of `b` because it is borrowed
+shared project
+error[E0505]: cannot move out of `b` because it is borrowed
+shared delayed
+error[E0505]: cannot move out of `b` because it is borrowed

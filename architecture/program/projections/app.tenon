@@ -1,0 +1,13 @@
+module app
+import lib
+pub fn run(flag: Bool) -> U64 {
+ val a = "abcd"
+ val b = "wxyz"
+ val p = lib.make(b, a)
+ val q = lib.route(p, flag)
+ release(take b)
+ val { tail } = q
+ val n = byte(tail, 0)
+ release(take a)
+ return n
+}

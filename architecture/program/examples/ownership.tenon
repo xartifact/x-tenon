@@ -1,0 +1,13 @@
+module ownership
+
+fn inspect(a: read String, b: edit String) {}
+fn consume(s: take String) {}
+
+fn send(skip: Bool) {
+    val label = "catalog"
+    var buffer = "pending"
+    inspect(read label, edit buffer)
+    if skip { return consume(take label) }
+    val payload = take label
+    consume(take payload)
+}

@@ -1,0 +1,546 @@
+{
+  "tenon": {
+    "cold": {
+      "median": 77.267,
+      "p95": 85.988
+    },
+    "coldRSSMiB": {
+      "median": 38.969,
+      "p95": 39.125
+    },
+    "coldCPU": {
+      "median": 96.918,
+      "p95": 123.796
+    },
+    "first": {
+      "median": 130.805,
+      "p95": 170.598
+    },
+    "firstRSSMiB": {
+      "median": 1.656,
+      "p95": 1.65625
+    },
+    "firstCPU": {
+      "median": 1.672,
+      "p95": 2.717
+    },
+    "unchanged": {
+      "median": 71.501,
+      "p95": 77.366
+    },
+    "unchangedRSSMiB": {
+      "median": 39.109,
+      "p95": 39.328125
+    },
+    "unchangedCPU": {
+      "median": 91.952,
+      "p95": 106.107
+    },
+    "again": {
+      "median": 115.025,
+      "p95": 153.507
+    },
+    "againRSSMiB": {
+      "median": 1.656,
+      "p95": 1.65625
+    },
+    "againCPU": {
+      "median": 1.597,
+      "p95": 2.042
+    },
+    "edit": {
+      "median": 68.566,
+      "p95": 76.322
+    },
+    "editRSSMiB": {
+      "median": 38.969,
+      "p95": 39.25
+    },
+    "editCPU": {
+      "median": 89.569,
+      "p95": 103.146
+    },
+    "afterEdit": {
+      "median": 86.431,
+      "p95": 134.689
+    },
+    "afterEditRSSMiB": {
+      "median": 1.656,
+      "p95": 1.65625
+    },
+    "afterEditCPU": {
+      "median": 1.471,
+      "p95": 1.79
+    },
+    "repeat": {
+      "median": 1.663,
+      "p95": 2.165
+    },
+    "repeatRSSMiB": {
+      "median": 1.656,
+      "p95": 1.65625
+    },
+    "repeatCPU": {
+      "median": 1.042,
+      "p95": 1.36
+    },
+    "coldRun": {
+      "median": 210.053,
+      "p95": 250.914
+    },
+    "unchangedRun": {
+      "median": 186.631,
+      "p95": 224.083
+    },
+    "editRun": {
+      "median": 160.483,
+      "p95": 198.927
+    },
+    "bytes": {
+      "median": 33432,
+      "p95": 33432
+    },
+    "blocks": {
+      "median": 36864,
+      "p95": 36864
+    },
+    "initial": {
+      "median": 36864,
+      "p95": 36864
+    },
+    "retained": {
+      "median": 36864,
+      "p95": 36864
+    },
+    "fixed": {
+      "median": 0.978,
+      "p95": 1.226
+    },
+    "fixedRSSMiB": {
+      "median": 1.656,
+      "p95": 1.65625
+    },
+    "object": {
+      "median": 14.233,
+      "p95": 15.816
+    },
+    "link": {
+      "median": 26.432,
+      "p95": 28.558
+    }
+  },
+  "go": {
+    "cold": {
+      "median": 1323.605,
+      "p95": 1391.715
+    },
+    "coldRSSMiB": {
+      "median": 301.891,
+      "p95": 317.3125
+    },
+    "coldCPU": {
+      "median": 4744.267,
+      "p95": 4831.559
+    },
+    "first": {
+      "median": 143.824,
+      "p95": 191.506
+    },
+    "firstRSSMiB": {
+      "median": 4.063,
+      "p95": 4.1875
+    },
+    "firstCPU": {
+      "median": 3.657,
+      "p95": 5.804
+    },
+    "unchanged": {
+      "median": 39.104,
+      "p95": 47.128
+    },
+    "unchangedRSSMiB": {
+      "median": 25.484,
+      "p95": 26.0625
+    },
+    "unchangedCPU": {
+      "median": 90.654,
+      "p95": 98.981
+    },
+    "again": {
+      "median": 2.022,
+      "p95": 2.411
+    },
+    "againRSSMiB": {
+      "median": 3.992,
+      "p95": 4.0625
+    },
+    "againCPU": {
+      "median": 1.516,
+      "p95": 1.845
+    },
+    "edit": {
+      "median": 86.012,
+      "p95": 91.436
+    },
+    "editRSSMiB": {
+      "median": 60.523,
+      "p95": 62.21875
+    },
+    "editCPU": {
+      "median": 152.7,
+      "p95": 158.841
+    },
+    "afterEdit": {
+      "median": 162.669,
+      "p95": 196.343
+    },
+    "afterEditRSSMiB": {
+      "median": 4.086,
+      "p95": 4.203125
+    },
+    "afterEditCPU": {
+      "median": 4.491,
+      "p95": 6.605
+    },
+    "repeat": {
+      "median": 3.394,
+      "p95": 4.491
+    },
+    "repeatRSSMiB": {
+      "median": 4.016,
+      "p95": 4.078125
+    },
+    "repeatCPU": {
+      "median": 2.657,
+      "p95": 3.569
+    },
+    "coldRun": {
+      "median": 1484.595,
+      "p95": 1553.095
+    },
+    "unchangedRun": {
+      "median": 42.075,
+      "p95": 49.868
+    },
+    "editRun": {
+      "median": 247.891,
+      "p95": 282.957
+    },
+    "bytes": {
+      "median": 2214658,
+      "p95": 2214658
+    },
+    "blocks": {
+      "median": 2215936,
+      "p95": 2215936
+    },
+    "initial": {
+      "median": 35188736,
+      "p95": 35188736
+    },
+    "retained": {
+      "median": 35213312,
+      "p95": 35213312
+    },
+    "fixed": {
+      "median": 1.591,
+      "p95": 1.98
+    },
+    "fixedRSSMiB": {
+      "median": 4.016,
+      "p95": 4.125
+    },
+    "link": {
+      "median": 35.788,
+      "p95": 36.355
+    }
+  },
+  "rustc": {
+    "cold": {
+      "median": 67.639,
+      "p95": 75.752
+    },
+    "coldRSSMiB": {
+      "median": 77.422,
+      "p95": 77.515625
+    },
+    "coldCPU": {
+      "median": 123.146,
+      "p95": 136.048
+    },
+    "first": {
+      "median": 120.835,
+      "p95": 158.734
+    },
+    "firstRSSMiB": {
+      "median": 1.781,
+      "p95": 1.78125
+    },
+    "firstCPU": {
+      "median": 1.969,
+      "p95": 2.931
+    },
+    "unchanged": {
+      "median": 70.814,
+      "p95": 76.944
+    },
+    "unchangedRSSMiB": {
+      "median": 77.398,
+      "p95": 77.515625
+    },
+    "unchangedCPU": {
+      "median": 123.831,
+      "p95": 132.247
+    },
+    "again": {
+      "median": 93.478,
+      "p95": 167.082
+    },
+    "againRSSMiB": {
+      "median": 1.781,
+      "p95": 1.78125
+    },
+    "againCPU": {
+      "median": 1.867,
+      "p95": 3.035
+    },
+    "edit": {
+      "median": 68.906,
+      "p95": 80.94
+    },
+    "editRSSMiB": {
+      "median": 77.406,
+      "p95": 77.5625
+    },
+    "editCPU": {
+      "median": 122.552,
+      "p95": 130.682
+    },
+    "afterEdit": {
+      "median": 115.771,
+      "p95": 166.077
+    },
+    "afterEditRSSMiB": {
+      "median": 1.781,
+      "p95": 1.78125
+    },
+    "afterEditCPU": {
+      "median": 2.035,
+      "p95": 2.923
+    },
+    "repeat": {
+      "median": 2.122,
+      "p95": 2.87
+    },
+    "repeatRSSMiB": {
+      "median": 1.781,
+      "p95": 1.78125
+    },
+    "repeatCPU": {
+      "median": 1.494,
+      "p95": 1.929
+    },
+    "coldRun": {
+      "median": 188.605,
+      "p95": 226.123
+    },
+    "unchangedRun": {
+      "median": 166.514,
+      "p95": 236.548
+    },
+    "editRun": {
+      "median": 182.666,
+      "p95": 247.149
+    },
+    "bytes": {
+      "median": 468152,
+      "p95": 468152
+    },
+    "blocks": {
+      "median": 471040,
+      "p95": 471040
+    },
+    "initial": {
+      "median": 471040,
+      "p95": 471040
+    },
+    "retained": {
+      "median": 471040,
+      "p95": 471040
+    },
+    "fixed": {
+      "median": 1.2,
+      "p95": 1.496
+    },
+    "fixedRSSMiB": {
+      "median": 1.797,
+      "p95": 1.796875
+    },
+    "link": {
+      "median": 30.716,
+      "p95": 31.572
+    }
+  },
+  "cargo": {
+    "cold": {
+      "median": 177.043,
+      "p95": 187.152
+    },
+    "coldRSSMiB": {
+      "median": 92.531,
+      "p95": 93.203125
+    },
+    "coldCPU": {
+      "median": 231.287,
+      "p95": 244.847
+    },
+    "first": {
+      "median": 317.239,
+      "p95": 383.135
+    },
+    "firstRSSMiB": {
+      "median": 1.797,
+      "p95": 1.796875
+    },
+    "firstCPU": {
+      "median": 5.779,
+      "p95": 7.798
+    },
+    "unchanged": {
+      "median": 128.073,
+      "p95": 135.971
+    },
+    "unchangedRSSMiB": {
+      "median": 36.344,
+      "p95": 36.375
+    },
+    "unchangedCPU": {
+      "median": 117.998,
+      "p95": 126.577
+    },
+    "again": {
+      "median": 95.772,
+      "p95": 150.378
+    },
+    "againRSSMiB": {
+      "median": 1.797,
+      "p95": 1.796875
+    },
+    "againCPU": {
+      "median": 1.856,
+      "p95": 2.745
+    },
+    "edit": {
+      "median": 173.175,
+      "p95": 182.82
+    },
+    "editRSSMiB": {
+      "median": 84.57,
+      "p95": 84.875
+    },
+    "editCPU": {
+      "median": 221.106,
+      "p95": 235.835
+    },
+    "afterEdit": {
+      "median": 324.711,
+      "p95": 385.763
+    },
+    "afterEditRSSMiB": {
+      "median": 1.789,
+      "p95": 1.796875
+    },
+    "afterEditCPU": {
+      "median": 4.76,
+      "p95": 7.645
+    },
+    "repeat": {
+      "median": 5.45,
+      "p95": 7.852
+    },
+    "repeatRSSMiB": {
+      "median": 1.781,
+      "p95": 1.796875
+    },
+    "repeatCPU": {
+      "median": 3.66,
+      "p95": 5.317
+    },
+    "coldRun": {
+      "median": 497.472,
+      "p95": 559.3009999999999
+    },
+    "unchangedRun": {
+      "median": 223.33,
+      "p95": 281.51099999999997
+    },
+    "editRun": {
+      "median": 497.19,
+      "p95": 558.209
+    },
+    "bytes": {
+      "median": 470600,
+      "p95": 470600
+    },
+    "blocks": {
+      "median": 471040,
+      "p95": 471040
+    },
+    "initial": {
+      "median": 1146880,
+      "p95": 1146880
+    },
+    "retained": {
+      "median": 1163264,
+      "p95": 1163264
+    },
+    "fixed": {
+      "median": 1.177,
+      "p95": 1.515
+    },
+    "fixedRSSMiB": {
+      "median": 1.797,
+      "p95": 1.796875
+    }
+  },
+  "extra": {
+    "goWarm": {
+      "median": 87.081,
+      "p95": 87.774
+    },
+    "check": {
+      "median": 4.542,
+      "p95": 5.042
+    },
+    "rustMeta": {
+      "median": 34.281,
+      "p95": 36.142
+    },
+    "stdlib": {
+      "median": 32944128,
+      "p95": 32944128
+    },
+    "goGrowth": {
+      "median": 262144,
+      "p95": 471040
+    }
+  },
+  "controls": [
+    {
+      "id": "cargo-probe",
+      "fresh": true,
+      "inodeChanged": true,
+      "mtimeUnchanged": true,
+      "bytesUnchanged": true,
+      "secondFresh": true
+    },
+    {
+      "id": "go",
+      "smallBytes": 1471218
+    },
+    {
+      "id": "rust",
+      "smallBytes": 467720
+    }
+  ]
+}

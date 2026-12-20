@@ -1,0 +1,27 @@
+[
+  {
+    "id": "submit",
+    "diagnostic": {
+      "file": "app",
+      "code": "unknown",
+      "line": 7,
+      "column": 13,
+      "message": "lib.Gauge"
+    }
+  },
+  {
+    "id": "route",
+    "diagnostic": null
+  },
+  {
+    "id": "classify",
+    "diagnostic": {
+      "module": "app",
+      "at": 264,
+      "code": "identifier",
+      "line": 12,
+      "column": 6,
+      "message": "expected lowercase identifier"
+    }
+  }
+]

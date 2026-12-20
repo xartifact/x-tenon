@@ -1,0 +1,7 @@
+Frame.dfy(19,4): Error: assignment might update an object not in the enclosing context's modifies clause
+   |
+19 |     size := 0; ok := Fits(pos, size);
+   |     ^^^^
+
+
+Dafny program verifier finished with 5 verified, 1 error

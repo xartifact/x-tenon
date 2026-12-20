@@ -1,0 +1,25 @@
+module example
+
+pub struct Meter { n: U64 }
+fn shift(self: read Meter, d: U64) -> Meter { return Meter(self.n + d) }
+fn combine(a: read Meter, b: read Meter) -> U64 { return a.n + b.n }
+
+fn paper() -> String { return "paper" }
+fn inspect(label: read String, n: U64) -> U64 { return n + 1 }
+fn archive(text: take String, n: U64) -> U64 { return n + 3 }
+pub enum Issue { Bad }
+fn gate(n: U64) -> Result<U64, Issue> {
+    if n == 0 { return err(Issue.Bad) }
+    return ok(n)
+}
+
+fn dispatch(n: U64) -> Result<U64, Issue> {
+    return ok(archive(take paper(), inspect("label", gate(n)?)))
+}
+
+fn success() -> Result<U64, Issue> {
+    val base = Meter(1)
+    return dispatch(combine(base, base.shift(2).shift(3)))
+}
+
+fn failure() -> Result<U64, Issue> { return dispatch(0) }

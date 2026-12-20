@@ -1,0 +1,36 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "local-core",
+        "strength": "MUST",
+        "statement": "在工具链与声明的输入已就绪时，Tenon 的语义查询、检查与构建可在本地独立完成。模型和其他 X-Artifact 服务不得成为判定程序有效性的必要条件。"
+      },
+      {
+        "id": "observable-boundaries",
+        "strength": "MUST",
+        "statement": "公共接口的有效类型、访问与逃逸约束、外部操作及契约须能被机器查询。无法确定的事实须显式标记未知；推断引起的公开语义变化与显式修改同样参与影响分析。"
+      },
+      {
+        "id": "sound-access",
+        "strength": "MUST",
+        "statement": "安全代码中的访问必须有当前有效的依据。非空、存活与独占事实只在其成立的求值与有效区间内复用。无法建立依据时，须拒绝该访问或在访问前执行有定义的检查；不安全假设必须隔离并显式声明。"
+      },
+      {
+        "id": "visible-cost",
+        "strength": "MUST",
+        "statement": "工具链须暴露可观察的堆分配、数据复制、同步和动态检查的依据与未知项。不得为通过安全检查而静默改变接口承诺的资源成本或失败行为。"
+      },
+      {
+        "id": "scoped-evidence",
+        "strength": "MUST",
+        "statement": "类型检查、行为观测和证明分别记录适用范围、前提与结果。局部证明不得替代被依赖实现的当前证据。已知反例、未覆盖或未完成的必要义务不得标记为已验证。"
+      },
+      {
+        "id": "snapshot-isolation",
+        "strength": "MUST",
+        "statement": "诊断、证据和产物绑定输入快照。跨会话复用须验证相关输入与策略，已发布的共享结果不可变。工作树独立维护当前输出，旧请求不得覆盖新快照。"
+      }
+    ]
+  }
+}

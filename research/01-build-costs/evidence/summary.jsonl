@@ -1,0 +1,16 @@
+{"mode":"rg-clone-1","seed":2124.47,"first":2118.95,"edit":670.34,"warm":76.63,"MiB":[1637.93,1633.07,1634.65],"errors":0,"count":32,"locks":0}
+{"mode":"rg-lean-1","first":10219.4,"edit":770.69,"warm":80.95,"MiB":[692.78,690.8,691.03],"errors":0,"count":32,"locks":0}
+{"mode":"rg-local-0","first":8758.47,"next":7944.39,"edit":421.6,"warm":39.86,"MiB":[286.55,572.72,1145.75,1145.16],"errors":0,"count":11,"locks":0}
+{"mode":"rg-local-1","first":8848.42,"edit":666.07,"warm":78.79,"MiB":[1144.56,1142.22,1143.8],"errors":0,"count":32,"locks":0}
+{"mode":"rg-noinc-1","first":8240.69,"edit":1376.07,"warm":78.91,"MiB":[807.53,830.2,830.03],"errors":0,"count":32,"locks":0}
+{"mode":"rg-share-0","first":7614.3,"next":1487.37,"edit":418.83,"warm":42.64,"MiB":[286.75,321.51,391.1,410.43],"errors":0,"count":11,"locks":0}
+{"mode":"rg-share-1","first":11894.96,"edit":5070.62,"warm":4481.1,"MiB":[391.16,791.73,871.33],"errors":0,"count":32,"locks":24}
+{"mode":"rust-local-0","first":1876.57,"next":1153.98,"edit":121.23,"warm":27.13,"MiB":[18.39,36.79,73.58,73.62],"errors":0,"count":11,"locks":0}
+{"mode":"rust-local-1","first":1685.49,"edit":184.07,"warm":45.48,"MiB":[73.58,73.7,73.75],"errors":0,"count":32,"locks":0}
+{"mode":"rust-share-0","first":1124.03,"next":27.15,"edit":135.58,"warm":33.09,"MiB":[18.4,18.96,20.09,20.13],"errors":0,"count":11,"locks":0}
+{"mode":"rust-share-2","first":1262.98,"edit":176.74,"warm":50.9,"MiB":[20.09,21.21,21.77],"errors":18,"count":32,"locks":24}
+{"mode":"rust-share-3","first":1405.54,"edit":180,"warm":50.37,"MiB":[20.09,21.76,22.32],"errors":18,"count":32,"locks":24}
+{"mode":"zig-local-0","first":5556.22,"next":3420.32,"edit":1077.47,"warm":109.32,"MiB":[18.31,36.62,73.23,93.63],"errors":0,"count":11,"locks":0}
+{"mode":"zig-local-1","first":3656.16,"edit":1177.11,"warm":146.22,"MiB":[73.23,134.41,144.6],"errors":0,"count":32,"locks":0}
+{"mode":"zig-share-0","first":3374.76,"next":95.06,"edit":1073.27,"warm":102.49,"MiB":[18.31,20.22,24.05,44.44],"errors":0,"count":11,"locks":0}
+{"mode":"zig-share-1","first":3365.91,"edit":4023.44,"warm":4057.27,"MiB":[24.05,110.71,115.81],"errors":0,"count":32,"locks":0}

@@ -1,0 +1,5 @@
+module stream
+pub view struct Frame { meta: Bytes, body: Bytes }
+pub fn decode(x: read Bytes, y: read Bytes) -> Frame from (meta: x, body: y) {
+    return Frame(slice(x, 0, 2), slice(y, 1, 4))
+}

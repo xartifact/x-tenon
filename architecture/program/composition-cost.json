@@ -1,0 +1,34 @@
+[
+  {
+    "name": "manual",
+    "declarations": 10,
+    "perFunction": 135,
+    "one": 145,
+    "three": 415,
+    "ten": 1360
+  },
+  {
+    "name": "adapters",
+    "declarations": 142,
+    "perFunction": 54,
+    "one": 196,
+    "three": 304,
+    "ten": 682
+  },
+  {
+    "name": "initialize",
+    "declarations": 49,
+    "perFunction": 60,
+    "one": 109,
+    "three": 229,
+    "ten": 649
+  },
+  {
+    "name": "detailed",
+    "declarations": 9,
+    "perFunction": 60,
+    "one": 69,
+    "three": 189,
+    "ten": 609
+  }
+]

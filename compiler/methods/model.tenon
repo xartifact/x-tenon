@@ -1,0 +1,5 @@
+module model
+pub trait Ranked { rank: U64 }
+pub struct Score { id: U64, points: U64 }
+impl Ranked for Score { rank = points }
+pub fn readRank<T: Ranked>(item: read T) -> U64 { return item.rank() }

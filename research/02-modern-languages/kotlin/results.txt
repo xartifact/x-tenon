@@ -1,0 +1,86 @@
+openjdk version "21.0.2" 2024-01-16 LTS
+OpenJDK Runtime Environment Zulu21.32+17-CA (build 21.0.2+13-LTS)
+OpenJDK 64-Bit Server VM Zulu21.32+17-CA (build 21.0.2+13-LTS, mixed mode, sharing)
+info: kotlinc-jvm 2.5.0 (JRE 21.0.2+13-LTS)
+=== base ===
+call L3 api/findUser api/User nullable=false
+call L5 api/findUser api/User nullable=false
+flow L6 local nullable=true stableCast=null
+flow L6 local nullable=false stableCast=true
+call L8 api/findUser api/User nullable=false
+call L10 app/Other.findUser kotlin/String nullable=false
+flow L12 current nullable=false stableCast=null
+contract failures=[] unrelated=other
+=== apiOnly ===
+call L3 api/findUser api/User nullable=true
+call L5 api/findUser api/User nullable=true
+flow L6 local nullable=true stableCast=null
+flow L6 local nullable=false stableCast=true
+call L8 api/findUser api/User nullable=true
+call L10 app/Other.findUser kotlin/String nullable=false
+flow L12 current nullable=false stableCast=null
+ERROR Client.kt:3 UNSAFE_CALL
+ERROR Client.kt:8 RETURN_TYPE_MISMATCH
+app/Client.kt:3:48: error: [UNSAFE_CALL] Unsafe call on receiver of nullable type 'User?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+fun direct(id: Int): String? = api.findUser(id).name
+                                               ^
+app/Client.kt:8:30: error: [RETURN_TYPE_MISMATCH] Return type mismatch: expected 'User', actual 'User?'.
+fun forward(id: Int): User = api.findUser(id)
+                             ^^^^^^^^^^^^^^^^
+=== changed ===
+call L3 api/findUser api/User nullable=true
+call L5 api/findUser api/User nullable=true
+flow L6 local nullable=true stableCast=null
+flow L6 local nullable=false stableCast=true
+call L8 api/findUser api/User nullable=true
+call L10 app/Other.findUser kotlin/String nullable=false
+flow L12 current nullable=true stableCast=null
+flow L12 current nullable=true stableCast=false
+flow L14 current nullable=true stableCast=null
+flow L14 current nullable=true stableCast=false
+ERROR Client.kt:3 UNSAFE_CALL
+ERROR Client.kt:8 RETURN_TYPE_MISMATCH
+ERROR Client.kt:12 SMARTCAST_IMPOSSIBLE
+ERROR Client.kt:14 SMARTCAST_IMPOSSIBLE
+app/Client.kt:3:48: error: [UNSAFE_CALL] Unsafe call on receiver of nullable type 'User?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+fun direct(id: Int): String? = api.findUser(id).name
+                                               ^
+app/Client.kt:8:30: error: [RETURN_TYPE_MISMATCH] Return type mismatch: expected 'User', actual 'User?'.
+fun forward(id: Int): User = api.findUser(id)
+                             ^^^^^^^^^^^^^^^^
+app/Client.kt:12:55: error: [SMARTCAST_IMPOSSIBLE] Smart cast to 'User' is impossible, because 'current' is a mutable property that could be mutated concurrently.
+    fun read(): String? { return if (current != null) current.name else null }
+                                                      ^^^^^^^
+app/Client.kt:14:159: error: [SMARTCAST_IMPOSSIBLE] Smart cast to 'User' is impossible, because 'current' is a property that has an open or custom getter.
+class Changing { private var reads = 0; val current: User? get() = if (++reads == 1) User("Ada") else null; fun read(): String? { return if (current != null) current.name else null } }
+                                                                                                                                                              ^^^^^^^
+=== bad ===
+call L3 api/findUser api/User nullable=true
+call L5 api/findUser api/User nullable=true
+flow L6 local nullable=true stableCast=null
+flow L6 local nullable=false stableCast=true
+call L8 api/findUser api/User nullable=true
+call L10 app/Other.findUser kotlin/String nullable=false
+flow L12 current nullable=true stableCast=null
+flow L12 snapshot nullable=true stableCast=null
+flow L12 snapshot nullable=false stableCast=true
+flow L14 current nullable=true stableCast=null
+flow L14 snapshot nullable=true stableCast=null
+flow L14 snapshot nullable=false stableCast=true
+changing=Ada
+contract failures=[direct:0] unrelated=other
+=== fixed ===
+call L3 api/findUser api/User nullable=true
+call L5 api/findUser api/User nullable=true
+flow L6 local nullable=true stableCast=null
+flow L6 local nullable=false stableCast=true
+call L8 api/findUser api/User nullable=true
+call L10 app/Other.findUser kotlin/String nullable=false
+flow L12 current nullable=true stableCast=null
+flow L12 snapshot nullable=true stableCast=null
+flow L12 snapshot nullable=false stableCast=true
+flow L14 current nullable=true stableCast=null
+flow L14 snapshot nullable=true stableCast=null
+flow L14 snapshot nullable=false stableCast=true
+changing=Ada
+contract failures=[] unrelated=other

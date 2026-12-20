@@ -1,0 +1,725 @@
+[
+  {
+    "style": "prefix",
+    "failures": [
+      {
+        "label": "alias",
+        "code": "alias",
+        "line": 2,
+        "column": 48,
+        "message": "conflicting argument root x"
+      },
+      {
+        "label": "opaque-field",
+        "code": "field",
+        "line": 16,
+        "column": 38,
+        "message": "no field no_such_field on User"
+      },
+      {
+        "label": "view-owned",
+        "code": "source",
+        "line": 17,
+        "column": 1,
+        "message": "expected read parameter user"
+      },
+      {
+        "label": "missing-move",
+        "code": "need_mode",
+        "line": 22,
+        "column": 12,
+        "message": "choose read, edit or take for bytes"
+      },
+      {
+        "label": "wrong-return",
+        "code": "not_owned",
+        "line": 16,
+        "column": 38,
+        "message": "cannot move user from here"
+      },
+      {
+        "label": "mixed",
+        "code": "identifier",
+        "line": 16,
+        "column": 18,
+        "message": "expected identifier, got read"
+      },
+      {
+        "label": "unknown",
+        "code": "unknown_type",
+        "line": 2,
+        "column": 5,
+        "message": "unknown type Mystery"
+      },
+      {
+        "label": "missed-mode",
+        "code": "need_mode",
+        "line": 16,
+        "column": 12,
+        "message": "choose read, edit or take for user"
+      },
+      {
+        "label": "repeat-field",
+        "code": "duplicate",
+        "line": 3,
+        "column": 5,
+        "message": "duplicate id"
+      },
+      {
+        "label": "recursive",
+        "code": "recursive_layout",
+        "line": 1,
+        "column": 1,
+        "message": "User -> User"
+      },
+      {
+        "label": "missing-optional",
+        "code": "type",
+        "line": 14,
+        "column": 74,
+        "message": "expected Result<User?, LookupError>, got Result<User, LookupError>"
+      },
+      {
+        "label": "error-not-enum",
+        "code": "error_type",
+        "line": 13,
+        "column": 1,
+        "message": "error must be a declared enum"
+      },
+      {
+        "label": "missing-result-arg",
+        "code": "arity",
+        "line": 13,
+        "column": 1,
+        "message": "invalid type arguments for Result"
+      },
+      {
+        "label": "edit-read",
+        "code": "not_edit",
+        "line": 18,
+        "column": 49,
+        "message": "edit required for user.name"
+      },
+      {
+        "label": "copy-borrowed-field",
+        "code": "not_owned",
+        "line": 17,
+        "column": 43,
+        "message": "cannot move user.name from here"
+      },
+      {
+        "label": "undeclared-source",
+        "code": "source",
+        "line": 17,
+        "column": 1,
+        "message": "expected read parameter missing"
+      },
+      {
+        "label": "wrong-origin",
+        "code": "origin",
+        "line": 20,
+        "column": 64,
+        "message": "undeclared origin b"
+      },
+      {
+        "label": "duplicate-origin",
+        "code": "duplicate_source",
+        "line": 20,
+        "column": 1,
+        "message": "duplicate view origin"
+      },
+      {
+        "label": "read-temporary",
+        "code": "argument_mode",
+        "line": 14,
+        "column": 86,
+        "message": "expected read for db"
+      },
+      {
+        "label": "borrowed-name",
+        "code": "not_owned",
+        "line": 18,
+        "column": 61,
+        "message": "cannot move name from here"
+      },
+      {
+        "label": "wrong-copy-bound",
+        "code": "expected",
+        "line": 23,
+        "column": 16,
+        "message": "expected Copy, got Clone"
+      },
+      {
+        "label": "unknown-call",
+        "code": "callee",
+        "line": 14,
+        "column": 74,
+        "message": "unknown callee"
+      },
+      {
+        "label": "field-type",
+        "code": "not_owned",
+        "line": 16,
+        "column": 38,
+        "message": "cannot move user.name from here"
+      },
+      {
+        "label": "malformed",
+        "code": "expected",
+        "line": 3,
+        "column": 5,
+        "message": "expected ,, got name"
+      },
+      {
+        "label": "unmatched-body",
+        "code": "expected",
+        "line": 23,
+        "column": 37,
+        "message": "expected }, got EOF"
+      }
+    ],
+    "changed": {
+      "changed": [
+        "lookup"
+      ],
+      "recheck": [
+        "find_user"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "type",
+        "line": 14,
+        "column": 74,
+        "message": "expected Result<User?, LookupError>, got Result<User, LookupError>"
+      }
+    },
+    "wider": {
+      "changed": [
+        "choose"
+      ],
+      "recheck": [],
+      "valid": true
+    },
+    "expanded": {
+      "changed": [
+        "choose"
+      ],
+      "recheck": [
+        "use_both"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "origin",
+        "line": 25,
+        "column": 86,
+        "message": "missing forwarded source b"
+      }
+    },
+    "field": {
+      "changed": [
+        "User"
+      ],
+      "recheck": [
+        "lookup",
+        "find_user",
+        "user_id",
+        "user_name",
+        "rename"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "type",
+        "line": 16,
+        "column": 38,
+        "message": "expected U64, got U32"
+      }
+    },
+    "same": {
+      "changed": [],
+      "recheck": [],
+      "valid": true
+    }
+  },
+  {
+    "style": "typed",
+    "failures": [
+      {
+        "label": "alias",
+        "code": "alias",
+        "line": 2,
+        "column": 48,
+        "message": "conflicting argument root x"
+      },
+      {
+        "label": "opaque-field",
+        "code": "field",
+        "line": 16,
+        "column": 38,
+        "message": "no field no_such_field on User"
+      },
+      {
+        "label": "view-owned",
+        "code": "source",
+        "line": 17,
+        "column": 1,
+        "message": "expected read parameter user"
+      },
+      {
+        "label": "missing-move",
+        "code": "need_mode",
+        "line": 22,
+        "column": 12,
+        "message": "choose read, edit or take for bytes"
+      },
+      {
+        "label": "wrong-return",
+        "code": "not_owned",
+        "line": 16,
+        "column": 38,
+        "message": "cannot move user from here"
+      },
+      {
+        "label": "mixed",
+        "code": "identifier",
+        "line": 16,
+        "column": 12,
+        "message": "expected identifier, got read"
+      },
+      {
+        "label": "unknown",
+        "code": "unknown_type",
+        "line": 2,
+        "column": 5,
+        "message": "unknown type Mystery"
+      },
+      {
+        "label": "missed-mode",
+        "code": "need_mode",
+        "line": 16,
+        "column": 12,
+        "message": "choose read, edit or take for user"
+      },
+      {
+        "label": "repeat-field",
+        "code": "duplicate",
+        "line": 3,
+        "column": 5,
+        "message": "duplicate id"
+      },
+      {
+        "label": "recursive",
+        "code": "recursive_layout",
+        "line": 1,
+        "column": 1,
+        "message": "User -> User"
+      },
+      {
+        "label": "missing-optional",
+        "code": "type",
+        "line": 14,
+        "column": 74,
+        "message": "expected Result<User?, LookupError>, got Result<User, LookupError>"
+      },
+      {
+        "label": "error-not-enum",
+        "code": "error_type",
+        "line": 13,
+        "column": 1,
+        "message": "error must be a declared enum"
+      },
+      {
+        "label": "missing-result-arg",
+        "code": "arity",
+        "line": 13,
+        "column": 1,
+        "message": "invalid type arguments for Result"
+      },
+      {
+        "label": "edit-read",
+        "code": "not_edit",
+        "line": 18,
+        "column": 49,
+        "message": "edit required for user.name"
+      },
+      {
+        "label": "copy-borrowed-field",
+        "code": "not_owned",
+        "line": 17,
+        "column": 43,
+        "message": "cannot move user.name from here"
+      },
+      {
+        "label": "undeclared-source",
+        "code": "source",
+        "line": 17,
+        "column": 1,
+        "message": "expected read parameter missing"
+      },
+      {
+        "label": "wrong-origin",
+        "code": "origin",
+        "line": 20,
+        "column": 64,
+        "message": "undeclared origin b"
+      },
+      {
+        "label": "duplicate-origin",
+        "code": "duplicate_source",
+        "line": 20,
+        "column": 1,
+        "message": "duplicate view origin"
+      },
+      {
+        "label": "read-temporary",
+        "code": "argument_mode",
+        "line": 14,
+        "column": 86,
+        "message": "expected read for db"
+      },
+      {
+        "label": "borrowed-name",
+        "code": "not_owned",
+        "line": 18,
+        "column": 61,
+        "message": "cannot move name from here"
+      },
+      {
+        "label": "wrong-copy-bound",
+        "code": "expected",
+        "line": 23,
+        "column": 16,
+        "message": "expected Copy, got Clone"
+      },
+      {
+        "label": "unknown-call",
+        "code": "callee",
+        "line": 14,
+        "column": 74,
+        "message": "unknown callee"
+      },
+      {
+        "label": "field-type",
+        "code": "not_owned",
+        "line": 16,
+        "column": 38,
+        "message": "cannot move user.name from here"
+      },
+      {
+        "label": "malformed",
+        "code": "expected",
+        "line": 3,
+        "column": 5,
+        "message": "expected ,, got name"
+      },
+      {
+        "label": "unmatched-body",
+        "code": "expected",
+        "line": 23,
+        "column": 37,
+        "message": "expected }, got EOF"
+      }
+    ],
+    "changed": {
+      "changed": [
+        "lookup"
+      ],
+      "recheck": [
+        "find_user"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "type",
+        "line": 14,
+        "column": 74,
+        "message": "expected Result<User?, LookupError>, got Result<User, LookupError>"
+      }
+    },
+    "wider": {
+      "changed": [
+        "choose"
+      ],
+      "recheck": [],
+      "valid": true
+    },
+    "expanded": {
+      "changed": [
+        "choose"
+      ],
+      "recheck": [
+        "use_both"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "origin",
+        "line": 25,
+        "column": 86,
+        "message": "missing forwarded source b"
+      }
+    },
+    "field": {
+      "changed": [
+        "User"
+      ],
+      "recheck": [
+        "lookup",
+        "find_user",
+        "user_id",
+        "user_name",
+        "rename"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "type",
+        "line": 16,
+        "column": 38,
+        "message": "expected U64, got U32"
+      }
+    },
+    "same": {
+      "changed": [],
+      "recheck": [],
+      "valid": true
+    }
+  },
+  {
+    "style": "bare",
+    "failures": [
+      {
+        "label": "alias",
+        "code": "alias",
+        "line": 2,
+        "column": 45,
+        "message": "conflicting argument root x"
+      },
+      {
+        "label": "opaque-field",
+        "code": "field",
+        "line": 16,
+        "column": 35,
+        "message": "no field no_such_field on User"
+      },
+      {
+        "label": "view-owned",
+        "code": "source",
+        "line": 17,
+        "column": 1,
+        "message": "expected read parameter user"
+      },
+      {
+        "label": "missing-move",
+        "code": "need_mode",
+        "line": 22,
+        "column": 9,
+        "message": "choose read, edit or take for bytes"
+      },
+      {
+        "label": "wrong-return",
+        "code": "not_owned",
+        "line": 16,
+        "column": 35,
+        "message": "cannot move user from here"
+      },
+      {
+        "label": "mixed",
+        "code": "identifier",
+        "line": 16,
+        "column": 9,
+        "message": "expected identifier, got read"
+      },
+      {
+        "label": "unknown",
+        "code": "unknown_type",
+        "line": 2,
+        "column": 5,
+        "message": "unknown type Mystery"
+      },
+      {
+        "label": "missed-mode",
+        "code": "need_mode",
+        "line": 16,
+        "column": 9,
+        "message": "choose read, edit or take for user"
+      },
+      {
+        "label": "repeat-field",
+        "code": "duplicate",
+        "line": 3,
+        "column": 5,
+        "message": "duplicate id"
+      },
+      {
+        "label": "recursive",
+        "code": "recursive_layout",
+        "line": 1,
+        "column": 1,
+        "message": "User -> User"
+      },
+      {
+        "label": "missing-optional",
+        "code": "type",
+        "line": 14,
+        "column": 71,
+        "message": "expected Result<User?, LookupError>, got Result<User, LookupError>"
+      },
+      {
+        "label": "error-not-enum",
+        "code": "error_type",
+        "line": 13,
+        "column": 1,
+        "message": "error must be a declared enum"
+      },
+      {
+        "label": "missing-result-arg",
+        "code": "arity",
+        "line": 13,
+        "column": 1,
+        "message": "invalid type arguments for Result"
+      },
+      {
+        "label": "edit-read",
+        "code": "not_edit",
+        "line": 18,
+        "column": 46,
+        "message": "edit required for user.name"
+      },
+      {
+        "label": "copy-borrowed-field",
+        "code": "not_owned",
+        "line": 17,
+        "column": 40,
+        "message": "cannot move user.name from here"
+      },
+      {
+        "label": "undeclared-source",
+        "code": "source",
+        "line": 17,
+        "column": 1,
+        "message": "expected read parameter missing"
+      },
+      {
+        "label": "wrong-origin",
+        "code": "origin",
+        "line": 20,
+        "column": 61,
+        "message": "undeclared origin b"
+      },
+      {
+        "label": "duplicate-origin",
+        "code": "duplicate_source",
+        "line": 20,
+        "column": 1,
+        "message": "duplicate view origin"
+      },
+      {
+        "label": "read-temporary",
+        "code": "argument_mode",
+        "line": 14,
+        "column": 83,
+        "message": "expected read for db"
+      },
+      {
+        "label": "borrowed-name",
+        "code": "not_owned",
+        "line": 18,
+        "column": 58,
+        "message": "cannot move name from here"
+      },
+      {
+        "label": "wrong-copy-bound",
+        "code": "expected",
+        "line": 23,
+        "column": 13,
+        "message": "expected Copy, got Clone"
+      },
+      {
+        "label": "unknown-call",
+        "code": "callee",
+        "line": 14,
+        "column": 71,
+        "message": "unknown callee"
+      },
+      {
+        "label": "field-type",
+        "code": "not_owned",
+        "line": 16,
+        "column": 35,
+        "message": "cannot move user.name from here"
+      },
+      {
+        "label": "malformed",
+        "code": "expected",
+        "line": 3,
+        "column": 5,
+        "message": "expected ,, got name"
+      },
+      {
+        "label": "unmatched-body",
+        "code": "expected",
+        "line": 23,
+        "column": 34,
+        "message": "expected }, got EOF"
+      }
+    ],
+    "changed": {
+      "changed": [
+        "lookup"
+      ],
+      "recheck": [
+        "find_user"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "type",
+        "line": 14,
+        "column": 71,
+        "message": "expected Result<User?, LookupError>, got Result<User, LookupError>"
+      }
+    },
+    "wider": {
+      "changed": [
+        "choose"
+      ],
+      "recheck": [],
+      "valid": true
+    },
+    "expanded": {
+      "changed": [
+        "choose"
+      ],
+      "recheck": [
+        "use_both"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "origin",
+        "line": 25,
+        "column": 83,
+        "message": "missing forwarded source b"
+      }
+    },
+    "field": {
+      "changed": [
+        "User"
+      ],
+      "recheck": [
+        "lookup",
+        "find_user",
+        "user_id",
+        "user_name",
+        "rename"
+      ],
+      "valid": false,
+      "diagnostic": {
+        "code": "type",
+        "line": 16,
+        "column": 35,
+        "message": "expected U64, got U32"
+      }
+    },
+    "same": {
+      "changed": [],
+      "recheck": [],
+      "valid": true
+    }
+  }
+]

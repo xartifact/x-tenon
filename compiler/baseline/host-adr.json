@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "compiler-host-baseline",
+        "strength": "SHOULD",
+        "statement": "M1 优先使用 Rust 构建可独立分发的检查器，以 Bun 参考实现和固定规范样例交叉验证。检查无需 LLVM 或模型服务。M2 在 macOS arm64 上先用目标工具链的 clang 消费文本 LLVM IR，工具版本与目标布局单独记录。",
+        "module_ids": []
+      }
+    ]
+  }
+}

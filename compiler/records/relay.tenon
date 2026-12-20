@@ -1,0 +1,5 @@
+module relay
+import stream
+pub fn forward(p: read Frame) -> Frame from p {
+    return p
+}

@@ -1,0 +1,14 @@
+module app
+import lib
+pub fn run(missing: Bool, broken: Bool) -> Result<U64, Issue> {
+ val a = "abcd"
+ val b = "wxyz"
+ val backup = "KLMN"
+ val p = lib.lookup(b, a, missing, broken)?
+ release(take b)
+ val chosen = p?.tail ?: slice(backup, 1, 3)
+ val n = byte(chosen, 0)
+ release(take backup)
+ release(take a)
+ return ok(n)
+}

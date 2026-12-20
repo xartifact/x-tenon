@@ -1,0 +1,9 @@
+module lib
+pub view struct Pair { head: Bytes, tail: Bytes }
+pub fn make(x: read Bytes, y: read Bytes) -> view Pair from (head: x, tail: y) {
+ return Pair(slice(x, 0, 2), slice(y, 1, 4))
+}
+pub fn route(p: read Pair, flag: Bool) -> view Pair from (head: p.head | p.tail, tail: p.tail) {
+ if flag { return Pair(p.head, p.tail) }
+ return Pair(p.tail, p.tail)
+}

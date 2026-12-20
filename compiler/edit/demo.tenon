@@ -1,0 +1,13 @@
+module packet
+pub fn start() -> U64 {
+    var data = "榫ABC"
+    val tail = slice(data, 3, 6)
+    val field = slice(tail, 1, 2)
+    setByte(edit data, 3, byte(read field, 0))
+    val n = byte(field, 0)
+    setByte(edit data, 4, 0)
+    val next = moveBytes(take data)
+    val result = byte(next, 3) + byte(next, 4)
+    release(take next)
+    return result
+}

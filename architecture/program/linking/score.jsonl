@@ -1,0 +1,3 @@
+{"id":"compose","round":1,"outputs":["102","91","37","91","104","91","37","91"],"usage":{"input":5569,"cacheRead":0,"cacheWrite":0,"output":13316}}
+{"id":"widen","round":1,"outputs":["119","126","91","91","37","37","91","91","103","118","91","91","37","37","91","91"],"usage":{"input":5645,"cacheRead":0,"cacheWrite":0,"output":779}}
+{"id":"propagate","round":1,"outputs":["stream.Fault.Malformed","81","stream.Fault.Malformed","101","stream.Fault.Malformed","87","stream.Fault.Malformed","97"],"usage":{"input":5436,"cacheRead":0,"cacheWrite":0,"output":11526}}

@@ -1,0 +1,318 @@
+{
+  "runs": [
+    {
+      "empty": false,
+      "failed": false,
+      "variant": "some",
+      "value": "102",
+      "calls": 1,
+      "events": [
+        "take prefix",
+        "take data"
+      ],
+      "scalarCalls": [
+        "scale.encode"
+      ]
+    },
+    {
+      "empty": false,
+      "failed": true,
+      "variant": "err",
+      "value": "91",
+      "calls": 1,
+      "events": [
+        "drop prefix",
+        "drop data"
+      ],
+      "scalarCalls": []
+    },
+    {
+      "empty": true,
+      "failed": false,
+      "variant": "none",
+      "value": "37",
+      "calls": 1,
+      "events": [
+        "take prefix",
+        "drop data"
+      ],
+      "scalarCalls": []
+    },
+    {
+      "empty": true,
+      "failed": true,
+      "variant": "err",
+      "value": "91",
+      "calls": 1,
+      "events": [
+        "drop prefix",
+        "drop data"
+      ],
+      "scalarCalls": []
+    }
+  ],
+  "renames": [
+    {
+      "entry": "reader.inspect",
+      "orders": 6,
+      "paths": 24,
+      "invalidations": 6
+    },
+    {
+      "entry": "client.summarize",
+      "orders": 6,
+      "paths": 24,
+      "invalidations": 6
+    },
+    {
+      "entry": "ui.render",
+      "orders": 6,
+      "paths": 24,
+      "invalidations": 6
+    },
+    {
+      "entry": "app.run",
+      "orders": 6,
+      "paths": 24,
+      "invalidations": 6
+    }
+  ],
+  "upgrade": {
+    "module": "reader",
+    "at": 257,
+    "code": "conflict",
+    "line": 11,
+    "column": 4,
+    "message": "some {\"branch\":[],\"ok\":false,\"code\":\"conflict\",\"at\":5,\"operation\":\"drop prefix\",\"place\":\"prefix\",\"access\":\"consume\",\"view\":\"r.body\",\"mode\":\"read\",\"origins\":[\"prefix\",\"data\"],\"borrowAt\":4,\"lastUse\":7,\"later\":\"use r.body\"}",
+    "file": "reader"
+  },
+  "interfaces": {
+    "branches": {
+      "reader.inspect": [
+        {
+          "variant": "some",
+          "ops": [
+            "let data resource",
+            "let prefix resource",
+            "loan r.meta read prefix",
+            "loan r.body read data",
+            "drop prefix",
+            "use r.body",
+            "use r.body",
+            "drop data",
+            "exit"
+          ],
+          "events": [
+            "take prefix",
+            "take data"
+          ]
+        },
+        {
+          "variant": "none",
+          "ops": [
+            "let data resource",
+            "let prefix resource",
+            "drop prefix",
+            "exit"
+          ],
+          "events": [
+            "take prefix",
+            "drop data"
+          ]
+        },
+        {
+          "variant": "err",
+          "ops": [
+            "let data resource",
+            "let prefix resource",
+            "exit"
+          ],
+          "events": [
+            "drop prefix",
+            "drop data"
+          ]
+        }
+      ]
+    },
+    "borrowed": [
+      {
+        "fn": "stream.decode",
+        "slots": [
+          "x",
+          "y",
+          "empty",
+          "failed"
+        ],
+        "earlyOps": [
+          "let x input",
+          "let y input",
+          "exit"
+        ],
+        "guards": [
+          [
+            "let x input",
+            "let y input",
+            "exit"
+          ],
+          [
+            "let x input",
+            "let y input",
+            "exit"
+          ]
+        ],
+        "params": [
+          "Bytes",
+          "Bytes",
+          "Bool",
+          "Bool"
+        ],
+        "result": "Result<Frame?, Fault>",
+        "sources": [
+          0,
+          1
+        ],
+        "origins": [
+          "x",
+          "y"
+        ],
+        "actual": [
+          "x",
+          "y"
+        ],
+        "fields": {
+          "meta": [
+            0
+          ],
+          "body": [
+            1
+          ]
+        },
+        "mode": "declared",
+        "calls": [],
+        "ops": [
+          "let x input",
+          "let y input",
+          "read x",
+          "read y",
+          "exit"
+        ]
+      }
+    ],
+    "ordinary": [
+      {
+        "fn": "scale.advance",
+        "file": "scale",
+        "traces": [
+          {
+            "path": [],
+            "branch": [],
+            "ok": true,
+            "drops": [],
+            "copies": [],
+            "moves": []
+          }
+        ],
+        "routes": [],
+        "bindings": [],
+        "accesses": [],
+        "protocolUses": [],
+        "errorContract": null,
+        "catches": [],
+        "panicSites": [],
+        "calls": [],
+        "conversions": [],
+        "panicSources": []
+      },
+      {
+        "fn": "scale.readRank",
+        "file": "scale",
+        "traces": [
+          {
+            "path": [],
+            "branch": [],
+            "ok": true,
+            "drops": [],
+            "copies": [],
+            "moves": []
+          }
+        ],
+        "routes": [],
+        "bindings": [
+          {
+            "at": 249,
+            "implicit": true,
+            "receiver": "item",
+            "type": "T",
+            "member": "rank",
+            "mode": "read",
+            "target": "Ranked.T.rank",
+            "kind": "requirement"
+          }
+        ],
+        "accesses": [],
+        "protocolUses": [
+          "Ranked.T.rank"
+        ],
+        "errorContract": null,
+        "catches": [],
+        "panicSites": [],
+        "calls": [],
+        "conversions": [],
+        "panicSources": []
+      },
+      {
+        "fn": "scale.encode",
+        "file": "scale",
+        "traces": [
+          {
+            "path": [],
+            "branch": [],
+            "ok": true,
+            "drops": [],
+            "copies": [],
+            "moves": []
+          }
+        ],
+        "routes": [],
+        "bindings": [
+          {
+            "at": 317,
+            "implicit": false,
+            "receiver": "s",
+            "type": "Score",
+            "member": "advance",
+            "mode": "edit",
+            "target": "scale.advance",
+            "kind": "local"
+          }
+        ],
+        "accesses": [
+          {
+            "at": 352,
+            "target": "scale.readRank",
+            "index": 0,
+            "mode": "read",
+            "implicit": true,
+            "temporary": false,
+            "place": "s"
+          }
+        ],
+        "protocolUses": [
+          "Ranked.Score.rank"
+        ],
+        "errorContract": null,
+        "catches": [],
+        "panicSites": [],
+        "calls": [
+          "scale.advance",
+          "scale.readRank"
+        ],
+        "conversions": [],
+        "panicSources": []
+      }
+    ],
+    "edges": [
+      "reader.inspect -> scale.encode"
+    ]
+  }
+}

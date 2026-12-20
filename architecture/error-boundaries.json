@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "error-boundary-conversions",
+        "strength": "SHOULD",
+        "statement": "可恢复错误组合应保留成员来源。对外改变错误语义时，由目标类型所属模块显式声明可核对的直接转换，检查覆盖并报告转换变化。诊断能力与公开错误契约分离，不依赖隐式的全局转换链。",
+        "module_ids": []
+      }
+    ]
+  }
+}

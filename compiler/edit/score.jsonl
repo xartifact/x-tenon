@@ -1,0 +1,4 @@
+{"early":{"code":"conflict","column":18,"line":7,"message":"write overlaps a later view use","related":{"end":227,"start":222},"span":{"end":197,"start":193}}}
+{"trial":1,"exits":[66,89,48],"usage":{"input":5448,"cacheRead":0,"cacheWrite":0,"output":3207}}
+{"trial":2,"exits":[66,89,48],"usage":{"input":5447,"cacheRead":0,"cacheWrite":0,"output":3109}}
+{"trial":3,"exits":[66,89,48],"usage":{"input":5447,"cacheRead":0,"cacheWrite":0,"output":2793}}

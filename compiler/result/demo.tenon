@@ -1,0 +1,18 @@
+module packet
+pub enum Issue { Bad, Offline }
+fn lookup() -> Result<U64?, Issue> {
+    val input = "ABC"
+    val key = byte(input, 0)
+    if key < 65 { return err(Issue.Bad) }
+    if key == 90 { return ok(none) }
+    return ok(some(byte(input, 1)))
+}
+pub fn start() -> Result<U64, Issue> {
+    val header = "xy"
+    val backup = "K"
+    val item = lookup()?
+    release(take header)
+    val n = item ?: byte(backup, 0)
+    release(take backup)
+    return ok(n)
+}

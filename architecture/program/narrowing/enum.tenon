@@ -1,0 +1,6 @@
+module app
+pub enum Status { Hit(value: U64), Empty, Retry(delay: U64) }
+pub fn run(status: Status) -> U64 {
+ val n = match status { Hit(k) => k Empty => 0 Retry(d) => d }
+ return n
+}

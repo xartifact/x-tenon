@@ -1,0 +1,7 @@
+Overflow.dfy(6,4): Error: result of operation might violate newtype constraint for 'U32'
+  |
+6 |   p + 32 <= n
+  |     ^
+
+
+Dafny program verifier finished with 5 verified, 1 error

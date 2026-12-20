@@ -1,0 +1,23 @@
+module catalog
+
+pub struct User { id: U64 }
+pub enum LookupError { Denied, Offline }
+
+fn available(id: U64) -> U64? {
+    if id < 100 { return some(id) }
+    return none
+}
+
+fn normalize(id: U64) -> U64? {
+    val value = try available(id)
+    if value == 1 { return none }
+    return some(value)
+}
+
+pub fn lookup(id: U64) -> Result<User?, LookupError> {
+    if id == 0 { return err(LookupError.Denied) }
+    match normalize(id) {
+        some(value) => { return ok(some(User(value))) }
+        none => { return ok(none) }
+    }
+}

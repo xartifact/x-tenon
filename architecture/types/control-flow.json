@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "control-flow-borrows",
+        "strength": "SHOULD",
+        "statement": "按控制流推导借用活跃性和所有权可用性。合流仅考虑可达前驱，循环须检查回边。每条退出路径逆序清理仍拥有的资源。共享来源的活跃视图中存在独占访问时，只有已证明区间互不重叠才允许共存。",
+        "module_ids": []
+      }
+    ]
+  }
+}

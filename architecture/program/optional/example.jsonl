@@ -1,0 +1,4 @@
+{"missing":false,"broken":false,"result":"ok(98)","stats":{"slices":2,"owners":3,"calls":2,"events":["take b","take backup","take a"],"fallbacks":0}}
+{"missing":false,"broken":true,"result":"err(Issue.Bad)","stats":{"slices":0,"owners":3,"calls":2,"events":["drop backup","drop b","drop a"],"fallbacks":0}}
+{"missing":true,"broken":false,"result":"ok(76)","stats":{"slices":1,"owners":3,"calls":2,"events":["take b","take backup","take a"],"fallbacks":1}}
+{"missing":true,"broken":true,"result":"err(Issue.Bad)","stats":{"slices":0,"owners":3,"calls":2,"events":["drop backup","drop b","drop a"],"fallbacks":0}}

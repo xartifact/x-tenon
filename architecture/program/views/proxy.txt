@@ -1,0 +1,6 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+slice_descriptor_bytes=16
+bytes=5 offset=2 length=3 view_allocs=0 copy_allocs=1
+bytes=4096 offset=2 length=4094 view_allocs=0 copy_allocs=1
+bytes=1048576 offset=2 length=1048574 view_allocs=0 copy_allocs=1
+bytes=16777216 offset=2 length=16777214 view_allocs=0 copy_allocs=1

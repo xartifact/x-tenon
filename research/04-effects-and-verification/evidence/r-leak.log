@@ -1,0 +1,19 @@
+── ✗ type mismatch ─────────────────────────────────────────────── Leak.roc:5:10
+
+This expression is used in an unexpected way.
+
+query! = |pos, read!| fits(pos, read!({}))
+         ^^^^^^^^^^^^
+
+It has the type:
+
+    U32, ({} => U32) => Bool
+
+But the annotation says it should be:
+
+    U32, ({} => U32) -> Bool
+
+Hint: This function is effectful, but a pure function is expected.
+
+── 1 error and 0 warnings ───────────────────────────────────────────── Leak.roc
+

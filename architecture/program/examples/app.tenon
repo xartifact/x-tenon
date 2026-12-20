@@ -1,0 +1,25 @@
+module app
+import catalog
+
+fn identity<T: Copy>(x: T) -> T { return x }
+
+fn count(limit: U64) -> Result<U64, LookupError> {
+    var hits = 0
+    var id = 0
+    while id < limit {
+        id = id + 1
+        val found = try catalog.lookup(id)
+        match found {
+            some(user) => { if user.id == id { hits = hits + 1 } }
+            none => {}
+        }
+    }
+    return ok(identity(hits))
+}
+
+fn main() -> U64 {
+    match count(101) {
+        ok(total) => { return total }
+        err(code) => { return 400 }
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "core-front-end",
+        "strength": "SHOULD",
+        "statement": "核心源码应通过统一入口检查，语义检查共用已解析的模块。借用记录由类型声明确定借用属性，直接返回省略重复的 view，字节视图仍明确标注。旧拼写提供迁移诊断。未支持的组合与已证明的语义错误分开报告。",
+        "module_ids": []
+      }
+    ]
+  }
+}

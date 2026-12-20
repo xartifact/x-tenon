@@ -1,0 +1,9 @@
+module packet
+import faults
+pub fn lookup() -> Result<U64?, Issue> {
+    val input = "ABC"
+    val key = byte(input, 0)
+    if key < 65 { return err(Issue.Bad) }
+    if key == 90 { return ok(none) }
+    return ok(some(byte(input, 1)))
+}

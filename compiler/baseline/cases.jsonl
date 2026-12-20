@@ -1,0 +1,14 @@
+{"id":"demo","text":"module demo\npub fn start() -> U64 {\n  val base = 40\n  return base + 2\n}\n","status":"ok","reference":"ok","observed":"42"}
+{"id":"changed","text":"module demo\npub fn start() -> U64 {\n  val base = 39\n  return base + 2\n}\n","status":"ok","reference":"ok","observed":"41"}
+{"id":"left","text":"module demo\npub fn start() -> U64 {\n  return 10 - 2 - 3\n}\n","status":"ok","reference":"ok","observed":"5"}
+{"id":"bool","text":"module demo\npub fn start() -> Bool {\n  val flag = true return flag\n}\n","status":"ok","reference":"ok","observed":true}
+{"id":"max","text":"module demo\npub fn start() -> U64 {\n  return 18446744073709551615\n}\n","status":"ok","reference":"ok","observed":"18446744073709551615"}
+{"id":"underflow","text":"module demo\npub fn start() -> U64 {\n  return 0 - 1\n}\n","status":"ok","reference":"ok","observed":"overflow"}
+{"id":"overflow","text":"module demo\npub fn start() -> U64 {\n  return 18446744073709551615 + 1\n}\n","status":"ok","reference":"ok","observed":"overflow"}
+{"id":"literal","text":"module demo\npub fn start() -> U64 {\n  return 18446744073709551616\n}\n","status":"invalid","reference":"invalid","observed":"range"}
+{"id":"unknown","text":"module demo\npub fn start() -> U64 {\n  return absent\n}\n","status":"invalid","reference":"invalid","observed":"unknown"}
+{"id":"duplicate","text":"module demo\npub fn start() -> U64 {\n  val x = 1 val x = 2 return x\n}\n","status":"invalid","reference":"invalid","observed":"duplicate"}
+{"id":"type","text":"module demo\npub fn start() -> U64 {\n  return true\n}\n","status":"invalid","reference":"invalid","observed":"type"}
+{"id":"arithmetic","text":"module demo\npub fn start() -> U64 {\n  return true + 1\n}\n","status":"invalid","reference":"invalid","observed":"type"}
+{"id":"grammar","text":"module demo\npub fn start() -> U64 {\n  return (2)\n}\n","status":"invalid","reference":"invalid","observed":"grammar"}
+{"id":"mutable","text":"module demo\npub fn start() -> U64 {\n  var x = 1 return x\n}\n","status":"unsupported","reference":"ok","observed":"1"}

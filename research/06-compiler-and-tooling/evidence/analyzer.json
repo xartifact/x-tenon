@@ -1,0 +1,362 @@
+[
+  {
+    "i": 0,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.424
+  },
+  {
+    "i": 0,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 7.971
+  },
+  {
+    "i": 0,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 3.901
+  },
+  {
+    "i": 0,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 4.348
+  },
+  {
+    "i": 0,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 2.923
+  },
+  {
+    "i": 1,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.341
+  },
+  {
+    "i": 1,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 3.326
+  },
+  {
+    "i": 1,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 3.072
+  },
+  {
+    "i": 1,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 3.777
+  },
+  {
+    "i": 1,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 2.776
+  },
+  {
+    "i": 2,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.222
+  },
+  {
+    "i": 2,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.591
+  },
+  {
+    "i": 2,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.615
+  },
+  {
+    "i": 2,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.838
+  },
+  {
+    "i": 2,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.777
+  },
+  {
+    "i": 3,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.357
+  },
+  {
+    "i": 3,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 4.002
+  },
+  {
+    "i": 3,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 2.702
+  },
+  {
+    "i": 3,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.726
+  },
+  {
+    "i": 3,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.48
+  },
+  {
+    "i": 4,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.149
+  },
+  {
+    "i": 4,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.621
+  },
+  {
+    "i": 4,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.655
+  },
+  {
+    "i": 4,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.724
+  },
+  {
+    "i": 4,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.638
+  },
+  {
+    "i": 5,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.149
+  },
+  {
+    "i": 5,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.559
+  },
+  {
+    "i": 5,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.549
+  },
+  {
+    "i": 5,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.557
+  },
+  {
+    "i": 5,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.56
+  },
+  {
+    "i": 6,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.13
+  },
+  {
+    "i": 6,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.472
+  },
+  {
+    "i": 6,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.481
+  },
+  {
+    "i": 6,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.513
+  },
+  {
+    "i": 6,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.455
+  },
+  {
+    "i": 7,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.114
+  },
+  {
+    "i": 7,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.425
+  },
+  {
+    "i": 7,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.42
+  },
+  {
+    "i": 7,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.469
+  },
+  {
+    "i": 7,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.463
+  },
+  {
+    "i": 8,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.121
+  },
+  {
+    "i": 8,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.586
+  },
+  {
+    "i": 8,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.531
+  },
+  {
+    "i": 8,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.492
+  },
+  {
+    "i": 8,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.479
+  },
+  {
+    "i": 9,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.133
+  },
+  {
+    "i": 9,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.414
+  },
+  {
+    "i": 9,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.369
+  },
+  {
+    "i": 9,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.583
+  },
+  {
+    "i": 9,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.43
+  },
+  {
+    "i": 10,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.102
+  },
+  {
+    "i": 10,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.498
+  },
+  {
+    "i": 10,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.452
+  },
+  {
+    "i": 10,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.56
+  },
+  {
+    "i": 10,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.562
+  },
+  {
+    "i": 11,
+    "kind": "warm",
+    "ty": "u32",
+    "ms": 0.135
+  },
+  {
+    "i": 11,
+    "kind": "comment",
+    "ty": "u32",
+    "ms": 1.462
+  },
+  {
+    "i": 11,
+    "kind": "body",
+    "ty": "u32",
+    "ms": 1.345
+  },
+  {
+    "i": 11,
+    "kind": "signature",
+    "ty": "u64",
+    "ms": 1.4
+  },
+  {
+    "i": 11,
+    "kind": "restore",
+    "ty": "u32",
+    "ms": 1.476
+  }
+]

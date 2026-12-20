@@ -1,0 +1,417 @@
+{
+  "version": "4.11.0+fcb2042d6d043a2634f0854338c08feeaaaf4ae2",
+  "rows": [
+    {
+      "name": "initial",
+      "hit": false,
+      "key": "6a3decc02e435dc851ae061d5e4c11f6589923fb05e42263b2eddc49bb0cbcfc",
+      "local": "proved",
+      "partial": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 2 verified, 0 errors",
+        "ms": 587.59,
+        "outcomes": [
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      },
+      "full": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 6 verified, 0 errors",
+        "ms": 636.59,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Correct"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "trivia",
+      "hit": true,
+      "key": "6a3decc02e435dc851ae061d5e4c11f6589923fb05e42263b2eddc49bb0cbcfc",
+      "local": "proved",
+      "partial": null,
+      "full": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 6 verified, 0 errors",
+        "ms": 627.01,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Correct"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "equivalent",
+      "hit": true,
+      "key": "6a3decc02e435dc851ae061d5e4c11f6589923fb05e42263b2eddc49bb0cbcfc",
+      "local": "proved",
+      "partial": null,
+      "full": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 6 verified, 0 errors",
+        "ms": 635.56,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Correct"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "rollback",
+      "hit": true,
+      "key": "6a3decc02e435dc851ae061d5e4c11f6589923fb05e42263b2eddc49bb0cbcfc",
+      "local": "proved",
+      "partial": null,
+      "full": {
+        "status": "rejected",
+        "summary": "Dafny program verifier finished with 5 verified, 1 error",
+        "ms": 635.9,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Errors"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "weak",
+      "hit": false,
+      "key": "7adcbc08d90ef62df59e2701205fe69879a316d6c1a4e7a4257027d5ca5ac8e7",
+      "local": "rejected",
+      "partial": {
+        "status": "rejected",
+        "summary": "Dafny program verifier finished with 1 verified, 1 error",
+        "ms": 632.45,
+        "outcomes": [
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Errors"
+          ]
+        ]
+      },
+      "full": {
+        "status": "rejected",
+        "summary": "Dafny program verifier finished with 5 verified, 1 error",
+        "ms": 651.36,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Correct"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Errors"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "restore",
+      "hit": true,
+      "key": "6a3decc02e435dc851ae061d5e4c11f6589923fb05e42263b2eddc49bb0cbcfc",
+      "local": "proved",
+      "partial": null,
+      "full": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 6 verified, 0 errors",
+        "ms": 644.58,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Correct"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "policy",
+      "hit": false,
+      "key": "fd8097e21f842f1e1d9c22bb3517b770fee4743227182f388b86b9f222d8dfa8",
+      "local": "proved",
+      "partial": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 2 verified, 0 errors",
+        "ms": 613.24,
+        "outcomes": [
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      },
+      "full": {
+        "status": "proved",
+        "summary": "Dafny program verifier finished with 6 verified, 0 errors",
+        "ms": 612.57,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Fits (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "Correct"
+          ],
+          [
+            "Caller (well-formedness)",
+            "Correct"
+          ],
+          [
+            "Caller (correctness)",
+            "Correct"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "low-budget",
+      "hit": false,
+      "key": "da2f2c0a9382321ecd590d78f2f4d91e9b1abe0634ebadb225e42f5845e6bc98",
+      "local": "unknown",
+      "partial": {
+        "status": "unknown",
+        "summary": "Dafny program verifier finished with 0 verified, 0 errors, 2 out of resource",
+        "ms": 613.76,
+        "outcomes": [
+          [
+            "Caller (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Caller (correctness)",
+            "OutOfResource"
+          ]
+        ]
+      },
+      "full": {
+        "status": "unknown",
+        "summary": "Dafny program verifier finished with 0 verified, 0 errors, 6 out of resource",
+        "ms": 624.9,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Fits (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "OutOfResource"
+          ],
+          [
+            "Caller (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Caller (correctness)",
+            "OutOfResource"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "retry-low",
+      "hit": false,
+      "key": "da2f2c0a9382321ecd590d78f2f4d91e9b1abe0634ebadb225e42f5845e6bc98",
+      "local": "unknown",
+      "partial": {
+        "status": "unknown",
+        "summary": "Dafny program verifier finished with 0 verified, 0 errors, 2 out of resource",
+        "ms": 623.36,
+        "outcomes": [
+          [
+            "Caller (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Caller (correctness)",
+            "OutOfResource"
+          ]
+        ]
+      },
+      "full": {
+        "status": "unknown",
+        "summary": "Dafny program verifier finished with 0 verified, 0 errors, 6 out of resource",
+        "ms": 640.56,
+        "outcomes": [
+          [
+            "U32 (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Fits (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Cursor.Advance (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Cursor.Advance (correctness)",
+            "OutOfResource"
+          ],
+          [
+            "Caller (well-formedness)",
+            "OutOfResource"
+          ],
+          [
+            "Caller (correctness)",
+            "OutOfResource"
+          ]
+        ]
+      }
+    }
+  ]
+}

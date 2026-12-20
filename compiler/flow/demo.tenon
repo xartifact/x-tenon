@@ -1,0 +1,18 @@
+module packet
+pub fn start() -> U64 {
+    val input = "ABC"
+    val header = "xy"
+    val field = slice(input, 1, 2)
+    val key = byte(input, 0)
+    if key < 65 {
+        release(take input)
+        return 11
+    }
+    if key == 65 {
+        val moved = moveBytes(take header)
+        val code = byte(moved, 0)
+    }
+    val suffix = "!"
+    val marker = byte(suffix, 0)
+    return byte(field, 0)
+}

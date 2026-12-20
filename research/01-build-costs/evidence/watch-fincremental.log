@@ -1,0 +1,8 @@
+install
++- install digest-lab
+   +- compile exe digest-lab debug native failure
+error: thread 4075471 panic: TODO(MachO2): load archive
+       Cannot print stack trace: stack tracing is disabled
+       
+
+thread 4075368 panic: attempt to use null value

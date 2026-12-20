@@ -1,0 +1,10 @@
+module reader
+import buffer
+import worker
+pub fn start() -> U64 {
+    val input = "B"
+    var output = "X"
+    val a = worker.step(input, edit output, true)
+    val b = worker.step(input, edit output, false)
+    return a + b + buffer.finish(take output)
+}

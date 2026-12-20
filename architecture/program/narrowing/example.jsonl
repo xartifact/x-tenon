@@ -1,0 +1,4 @@
+{"missing":false,"broken":false,"variant":"some","value":"98","calls":1,"events":["take b","take a"]}
+{"missing":false,"broken":true,"variant":"err","value":"91","calls":1,"events":["drop b","drop a"]}
+{"missing":true,"broken":false,"variant":"none","value":"17","calls":1,"events":["take a","drop b"]}
+{"missing":true,"broken":true,"variant":"err","value":"91","calls":1,"events":["drop b","drop a"]}

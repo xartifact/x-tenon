@@ -1,0 +1,191 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+=== ok ===
+accepted
+last_use fields split elision choose scoped transfer share OK
+=== source ===
+accepted
+=== callback_escape ===
+error: lifetime may not live long enough
+ --> rust/callback_escape.rs:4:40
+  |
+4 |     let escaped = with_view(&s, |view| view);
+  |                                  ----- ^^^^ returning this value requires that `'1` must outlive `'2`
+  |                                  |   |
+  |                                  |   return type of closure is &'2 str
+  |                                  has type `&'1 str`
+
+error: aborting due to 1 previous error
+
+=== blocked ===
+error[E0506]: cannot assign to `b` because it is borrowed
+ --> rust/blocked.rs:8:5
+  |
+7 |     let v = choose(&a, &b);
+  |                        -- `b` is borrowed here
+8 |     b = 1;
+  |     ^^^^^ `b` is assigned to here but it was already borrowed
+9 |     assert_eq!(*v, 42);
+  |     ------------------ borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0506`.
+=== alias ===
+error[E0499]: cannot borrow `x` as mutable more than once at a time
+ --> rust/alias.rs:2:42
+  |
+2 | fn main() { let mut x = 42; both(&mut x, &mut x); }
+  |                             ---- ------  ^^^^^^ second mutable borrow occurs here
+  |                             |    |
+  |                             |    first mutable borrow occurs here
+  |                             first borrow later used by call
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+=== index ===
+error[E0499]: cannot borrow `a[_]` as mutable more than once at a time
+ --> rust/index.rs:2:49
+  |
+2 | fn main() { let mut a = [42,7]; both(&mut a[0], &mut a[1]); }
+  |                                 ---- ---------  ^^^^^^^^^ second mutable borrow occurs here
+  |                                 |    |
+  |                                 |    first mutable borrow occurs here
+  |                                 first borrow later used by call
+  |
+  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+=== stale ===
+error[E0502]: cannot borrow `x` as mutable because it is also borrowed as immutable
+ --> rust/stale.rs:4:16
+  |
+3 |     let view = &x;
+  |                -- immutable borrow occurs here
+4 |     let edit = &mut x;
+  |                ^^^^^^ mutable borrow occurs here
+5 |     *edit = 43;
+6 |     println!("{view}");
+  |                ---- immutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.
+=== moved ===
+error[E0382]: borrow of moved value: `x`
+ --> rust/moved.rs:4:16
+  |
+2 |     let x = String::from("Ada");
+  |         - move occurs because `x` has type `String`, which does not implement the `Copy` trait
+3 |     drop(x);
+  |          - value moved here
+4 |     println!("{x}");
+  |                ^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     drop(x.clone());
+  |           ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
+=== escape ===
+error[E0515]: cannot return reference to local variable `x`
+ --> rust/escape.rs:3:5
+  |
+3 |     &x
+  |     ^^ returns a reference to data owned by the current function
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0515`.
+=== choose ===
+error[E0106]: missing lifetime specifier
+ --> rust/choose.rs:1:32
+  |
+1 | fn choose(a: &str, b: &str) -> &str {
+  |              ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `a` or `b`
+help: consider introducing a named lifetime parameter
+  |
+1 | fn choose<'a>(a: &'a str, b: &'a str) -> &'a str {
+  |          ++++     ++          ++          ++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0106`.
+=== shared ===
+error[E0277]: `Rc<i32>` cannot be sent between threads safely
+   --> rust/shared.rs:3:24
+    |
+  3 |     std::thread::spawn(move || println!("{x}"));
+    |     ------------------ -------^^^^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `Rc<i32>` cannot be sent between threads safely
+    |     |                  within this `{closure@rust/shared.rs:3:24: 3:31}`
+    |     required by a bound introduced by this call
+    |
+    = help: within `{closure@rust/shared.rs:3:24: 3:31}`, the trait `Send` is not implemented for `Rc<i32>`
+note: required because `x` is used within this closure
+   --> rust/shared.rs:3:43
+    |
+  3 |     std::thread::spawn(move || println!("{x}"));
+    |                                           ^
+note: required by a bound in `spawn`
+   --> /Users/binzhan/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/std/src/thread/functions.rs:128:8
+    |
+125 | pub fn spawn<F, T>(f: F) -> JoinHandle<T>
+...
+128 |     F: Send + 'static,
+    |        ^^^^ required by this bound in `spawn`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+=== spawn ===
+error[E0373]: closure may outlive the current function, but it borrows `x`, which is owned by the current function
+ --> rust/spawn.rs:3:24
+  |
+3 |     std::thread::spawn(|| println!("{x}")).join().unwrap();
+  |                        ^^            - `x` is borrowed here
+  |                        |
+  |                        may outlive borrowed value `x`
+  |
+note: function requires argument type to outlive `'static`
+ --> rust/spawn.rs:3:5
+  |
+3 |     std::thread::spawn(|| println!("{x}")).join().unwrap();
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `x` (and any other referenced variables), use the `move` keyword
+  |
+3 |     std::thread::spawn(move || println!("{x}")).join().unwrap();
+  |                        ++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0373`.
+=== dropped ===
+error[E0505]: cannot move out of `x` because it is borrowed
+ --> rust/dropped.rs:4:10
+  |
+2 |     let x = String::from("Ada");
+  |         - binding `x` declared here
+3 |     let view = &x;
+  |                -- borrow of `x` occurs here
+4 |     drop(x);
+  |          ^ move out of `x` occurs here
+5 |     println!("{view}");
+  |                ---- borrow later used here
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let view = &x.clone();
+  |                  ++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0505`.

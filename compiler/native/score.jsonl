@@ -1,0 +1,17 @@
+{"id":"demo","result":"42"}
+{"id":"changed","result":"41"}
+{"id":"left","result":"5"}
+{"id":"bool","result":"entry_type"}
+{"id":"max","result":"18446744073709551615"}
+{"id":"underflow","result":"overflow"}
+{"id":"overflow","result":"overflow"}
+{"id":"literal","result":"range"}
+{"id":"unknown","result":"unknown"}
+{"id":"duplicate","result":"duplicate"}
+{"id":"type","result":"type"}
+{"id":"arithmetic","result":"type"}
+{"id":"grammar","result":"grammar"}
+{"id":"mutable","result":"profile"}
+{"trial":1,"passed":true,"entries":4,"usage":{"input":5326,"cacheRead":0,"cacheWrite":0,"output":2211}}
+{"trial":2,"passed":true,"entries":4,"usage":{"input":5326,"cacheRead":0,"cacheWrite":0,"output":1046}}
+{"trial":3,"passed":true,"entries":4,"usage":{"input":5326,"cacheRead":0,"cacheWrite":0,"output":736}}

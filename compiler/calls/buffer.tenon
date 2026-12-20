@@ -1,0 +1,10 @@
+module buffer
+pub fn head(src: read Bytes) -> U64 {
+    return byte(src, 0)
+}
+pub fn put(dst: edit Bytes, n: U64) {
+    setByte(edit dst, 0, n)
+}
+pub fn finish(payload: take Bytes) -> U64 {
+    return head(payload)
+}

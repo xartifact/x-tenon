@@ -1,0 +1,11 @@
+subscript choose(x: Int, y: Int) let -> Int {
+  if x > y { yield x } else { yield y }
+}
+fun touch(x: inout Int) { &x = 1 }
+public fun main() {
+  var a = 42
+  var b = 7
+  let v = choose[a, b]
+  precondition(v == 42)
+  touch(&b)
+}

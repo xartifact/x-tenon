@@ -1,0 +1,33 @@
+0.0.11
+=== live ===
+accepted
+run=0
+=== disjoint ===
+accepted
+run=0
+=== yield ===
+accepted
+run=0
+=== choose ===
+accepted
+run=0
+=== blocked ===
+hylo/blocked.hylo:9.3-12: error: illegal 'inout' access
+  touch(&b)
+  ~~~~~~~~~
+
+=== stale ===
+hylo/stale.hylo:6.3-12: error: illegal 'inout' access
+  touch(&x)
+  ~~~~~~~~~
+
+=== alias ===
+hylo/alias.hylo:4.3-15: error: illegal 'inout' access
+  both(&x, &x)
+  ~~~~~~~~~~~~
+
+=== moved ===
+hylo/moved.hylo:6.3-10: error: use of consumed object
+  read(x)
+  ~~~~~~~
+

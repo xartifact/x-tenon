@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "receiver-binding",
+        "strength": "SHOULD",
+        "statement": "点调用应能静态还原到唯一的函数或声明的能力要求。接收者访问权限须显式且与普通参数遵守同一套借用和转移检查。新增同名候选不得靠优先级静默替换目标，工具应能报告绑定变化。",
+        "module_ids": []
+      }
+    ]
+  }
+}

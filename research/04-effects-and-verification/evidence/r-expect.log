@@ -1,0 +1,12 @@
+── ✗ effectful expect ─────────────────────────────────────── EffectTest.roc:7:1
+
+This expect performs an effect while evaluating its condition.
+
+expect echo!("audit") == {}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Keep expect conditions pure, and test effectful behavior from a function body
+instead.
+
+── 1 error and 0 warnings ─────────────────────────────────────── EffectTest.roc
+

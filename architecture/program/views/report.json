@@ -1,0 +1,184 @@
+{
+  "summaries": [
+    {
+      "fn": "sections.trim",
+      "params": [
+        "Bytes",
+        "U64"
+      ],
+      "result": "view Bytes",
+      "sources": [
+        0
+      ],
+      "origins": [
+        "data"
+      ],
+      "actual": [
+        "data"
+      ],
+      "mode": "inferred",
+      "calls": [],
+      "ops": [
+        "let data input",
+        "read data",
+        "exit"
+      ]
+    },
+    {
+      "fn": "sections.crop",
+      "params": [
+        "Bytes",
+        "Bytes",
+        "U64"
+      ],
+      "result": "view Bytes",
+      "sources": [
+        0
+      ],
+      "origins": [
+        "data"
+      ],
+      "actual": [
+        "data"
+      ],
+      "mode": "inferred",
+      "calls": [
+        "sections.trim"
+      ],
+      "ops": [
+        "let data input",
+        "let aux input",
+        "read data",
+        "loan part read data",
+        "use part",
+        "use part",
+        "exit"
+      ]
+    },
+    {
+      "fn": "sections.window",
+      "params": [
+        "Bytes",
+        "Bytes",
+        "U64"
+      ],
+      "result": "view Bytes",
+      "sources": [
+        0
+      ],
+      "origins": [
+        "data"
+      ],
+      "actual": [
+        "data"
+      ],
+      "mode": "declared",
+      "calls": [
+        "sections.crop"
+      ],
+      "ops": [
+        "let data input",
+        "let aux input",
+        "read data",
+        "read aux",
+        "exit"
+      ]
+    },
+    {
+      "fn": "app.main",
+      "params": [],
+      "result": "U64",
+      "sources": [],
+      "origins": [],
+      "actual": [],
+      "mode": "scalar",
+      "calls": [
+        "sections.window"
+      ],
+      "ops": [
+        "var data resource",
+        "var aux resource",
+        "read data",
+        "read aux",
+        "loan part read data",
+        "write aux",
+        "use part",
+        "write data",
+        "drop data",
+        "drop aux",
+        "exit"
+      ]
+    },
+    {
+      "fn": "sections.choose",
+      "params": [
+        "Bytes",
+        "Bytes",
+        "Bool"
+      ],
+      "result": "view Bytes",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "a",
+        "b"
+      ],
+      "actual": [
+        "a",
+        "b"
+      ],
+      "mode": "declared",
+      "calls": [
+        "sections.trim"
+      ],
+      "ops": [
+        "let a input",
+        "let b input",
+        "read a",
+        "read b",
+        "exit"
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "length": 5,
+      "viewLength": 3,
+      "offset": 2,
+      "sameBuffer": true,
+      "slices": 2,
+      "owners": 0,
+      "calls": 3
+    },
+    {
+      "length": 4096,
+      "viewLength": 4094,
+      "offset": 2,
+      "sameBuffer": true,
+      "slices": 2,
+      "owners": 0,
+      "calls": 3
+    },
+    {
+      "length": 1048576,
+      "viewLength": 1048574,
+      "offset": 2,
+      "sameBuffer": true,
+      "slices": 2,
+      "owners": 0,
+      "calls": 3
+    },
+    {
+      "length": 16777216,
+      "viewLength": 16777214,
+      "offset": 2,
+      "sameBuffer": true,
+      "slices": 2,
+      "owners": 0,
+      "calls": 3
+    }
+  ],
+  "result": "99"
+}

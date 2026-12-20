@@ -1,0 +1,17 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+bytes=4 missing=false broken=false result=Ok(98) fallbacks=0 drops=231 allocations=0
+bytes=4 missing=false broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=4 missing=true broken=false result=Ok(76) fallbacks=1 drops=231 allocations=0
+bytes=4 missing=true broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=4096 missing=false broken=false result=Ok(98) fallbacks=0 drops=231 allocations=0
+bytes=4096 missing=false broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=4096 missing=true broken=false result=Ok(76) fallbacks=1 drops=231 allocations=0
+bytes=4096 missing=true broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=1048576 missing=false broken=false result=Ok(98) fallbacks=0 drops=231 allocations=0
+bytes=1048576 missing=false broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=1048576 missing=true broken=false result=Ok(76) fallbacks=1 drops=231 allocations=0
+bytes=1048576 missing=true broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=16777216 missing=false broken=false result=Ok(98) fallbacks=0 drops=231 allocations=0
+bytes=16777216 missing=false broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0
+bytes=16777216 missing=true broken=false result=Ok(76) fallbacks=1 drops=231 allocations=0
+bytes=16777216 missing=true broken=true result=Err(Bad) fallbacks=0 drops=321 allocations=0

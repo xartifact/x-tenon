@@ -1,0 +1,10 @@
+struct Item { n int; }
+func local() &Item {
+  item = Item(42);
+  return &item;
+}
+exported func main() {
+  view = local();
+  println("after return");
+  println(view.n);
+}

@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "owned-error-diagnostics",
+        "strength": "SHOULD",
+        "statement": "跨边界传播的错误载荷应具有可验证的所有权。诊断按需提取，使用可追踪的错误码、显式选择的字段和有界原因记录。正常传播不应依赖预先格式化文本、完整栈回溯或自动深拷贝。",
+        "module_ids": []
+      }
+    ]
+  }
+}

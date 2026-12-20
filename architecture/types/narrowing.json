@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "stable-narrowing",
+        "strength": "SHOULD",
+        "statement": "类型收窄只依赖同一次稳定求值，并且必须在所有继续执行的路径上成立。闭合类型的 match 应穷尽且不得重复，绑定仅在对应分支内有效。借用与退出清理按实际可达路径检查，匹配借用载荷不隐式转移所有权。",
+        "module_ids": []
+      }
+    ]
+  }
+}

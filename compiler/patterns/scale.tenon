@@ -1,0 +1,2 @@
+module scale
+pub fn encode(raw: U64) -> U64 { return raw + 5 }

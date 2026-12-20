@@ -1,0 +1,41 @@
+module recovery
+import catalog
+
+fn explicit(id: U64) -> U64 {
+    match catalog.lookup(id) {
+        ok(found) => {
+            match found {
+                some(user) => { return user.id }
+                none => { return 0 }
+            }
+        }
+        err(error) => { return 400 }
+    }
+}
+
+fn forward(id: U64) -> Result<U64, LookupError> {
+    val found = catalog.lookup(id)?
+    match found {
+        some(user) => { return ok(user.id) }
+        none => { return ok(0) }
+    }
+}
+
+fn local(id: U64) -> U64 {
+    return try { forward(id)? } catch (error: LookupError) { 400 }
+}
+
+fn accept(payload: take String, id: U64) -> U64 { return id }
+fn inspect(buffer: read String) {}
+
+fn main() -> U64 {
+    val buffer = "buffer"
+    val payload = "row"
+    val code = try {
+        accept(take payload, forward(0)?)
+    } catch (error: LookupError) {
+        400
+    }
+    inspect(read buffer)
+    return code
+}

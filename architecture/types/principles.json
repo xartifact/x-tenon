@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "data-identity-capabilities",
+        "strength": "SHOULD",
+        "statement": "记录、封闭变体、共享身份和行为能力应可分别建模。值的复制或转移不隐含深复制。协议实现应能唯一定位，自动派生和显式实现经过相同检查，诊断能力也遵守这一规则。",
+        "module_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+Strict.dfy(6,9): Error: a postcondition could not be proved on this return path
+  |
+6 |   p <= n && 32 < n - p
+  |          ^^
+
+Strict.dfy(4,20): Related location: this is the postcondition that could not be proved
+  |
+4 |   ensures Fits(p,n) <==> (p as int) + 32 <= (n as int)
+  |                     ^^^^
+
+
+Dafny program verifier finished with 5 verified, 1 error

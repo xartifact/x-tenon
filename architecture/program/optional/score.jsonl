@@ -1,0 +1,3 @@
+{"id":"fallback","round":1,"strict":true,"accepted":true,"outputs":["98","76"],"probes":8,"usage":{"input":1353,"cacheRead":0,"cacheWrite":0,"output":865}}
+{"id":"upgrade","round":1,"strict":true,"accepted":true,"outputs":["98","76","Issue.Bad","Issue.Bad"],"probes":8,"usage":{"input":1394,"cacheRead":0,"cacheWrite":0,"output":1043}}
+{"id":"escape","round":1,"strict":true,"accepted":true,"outputs":["98","76","Issue.Bad","Issue.Bad"],"probes":8,"usage":{"input":1425,"cacheRead":0,"cacheWrite":0,"output":1900}}

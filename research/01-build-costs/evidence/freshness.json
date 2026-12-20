@@ -1,0 +1,38 @@
+[
+  {
+    "phase": "A",
+    "i": 1,
+    "mtimeMs": 1797401633468.475,
+    "fresh": false,
+    "actual": "584fbb12be99ec778613361ca89515d62ccd0402b92ffa9d68aed34cbacac118",
+    "expected": "584fbb12be99ec778613361ca89515d62ccd0402b92ffa9d68aed34cbacac118",
+    "ok": true
+  },
+  {
+    "phase": "B",
+    "i": 2,
+    "mtimeMs": 1797401633468.5103,
+    "fresh": true,
+    "actual": "584fbb12be99ec778613361ca89515d62ccd0402b92ffa9d68aed34cbacac118",
+    "expected": "0beca823b527427c6f6abccba22309ee6137100421b0037578e4521d5f2b7302",
+    "ok": false
+  },
+  {
+    "phase": "B-touch",
+    "i": 2,
+    "mtimeMs": 1797401635705,
+    "fresh": false,
+    "actual": "0beca823b527427c6f6abccba22309ee6137100421b0037578e4521d5f2b7302",
+    "expected": "0beca823b527427c6f6abccba22309ee6137100421b0037578e4521d5f2b7302",
+    "ok": true
+  },
+  {
+    "phase": "A-return",
+    "i": 1,
+    "mtimeMs": 1797401633468.475,
+    "fresh": true,
+    "actual": "0beca823b527427c6f6abccba22309ee6137100421b0037578e4521d5f2b7302",
+    "expected": "584fbb12be99ec778613361ca89515d62ccd0402b92ffa9d68aed34cbacac118",
+    "ok": false
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fork",
+    "diagnostics": [
+      {
+        "code": "owner_conflict",
+        "block": "join",
+        "at": "z",
+        "related": "w",
+        "path": [
+          "z",
+          "y2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cycle",
+    "diagnostics": [
+      {
+        "code": "owner_conflict",
+        "block": "body",
+        "at": "x",
+        "related": "p",
+        "path": [
+          "x",
+          "t",
+          "u"
+        ]
+      },
+      {
+        "code": "possibly_consumed",
+        "block": "body",
+        "at": "t",
+        "related": "b",
+        "path": [
+          "p",
+          "q",
+          "u",
+          "v",
+          "x",
+          "t",
+          "u",
+          "v",
+          "x",
+          "t"
+        ]
+      },
+      {
+        "code": "owner_conflict",
+        "block": "body",
+        "at": "t",
+        "related": "q",
+        "path": [
+          "t",
+          "u",
+          "v"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "split",
+    "diagnostics": [
+      {
+        "code": "overlap",
+        "block": "start",
+        "at": "m",
+        "related": "l",
+        "path": [
+          "m",
+          "r",
+          "x"
+        ]
+      },
+      {
+        "code": "overlap",
+        "block": "start",
+        "at": "r",
+        "related": "m",
+        "path": [
+          "r",
+          "x",
+          "y",
+          "t",
+          "u"
+        ]
+      },
+      {
+        "code": "owner_conflict",
+        "block": "done",
+        "at": "t",
+        "related": "m",
+        "path": [
+          "t",
+          "u"
+        ]
+      }
+    ]
+  }
+]

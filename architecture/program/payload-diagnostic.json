@@ -1,0 +1,35 @@
+{
+  "schema": "tenon.diagnostic/1",
+  "ok": true,
+  "outcome": "failure",
+  "diagnostic": {
+    "code": "CFG001",
+    "fields": {
+      "line": "17",
+      "column": "3"
+    },
+    "redacted": 1,
+    "chain": [
+      {
+        "fn": "payload.main",
+        "at": 633,
+        "kind": "map",
+        "variant": "StartupProblem.Configuration"
+      },
+      {
+        "fn": "payload.config",
+        "at": 562,
+        "kind": "map",
+        "variant": "ConfigProblem.BadInput"
+      },
+      {
+        "fn": "payload.parse",
+        "at": 447,
+        "kind": "origin",
+        "variant": "FileError.InvalidFormat"
+      }
+    ],
+    "omitted": 0,
+    "action": "inspect_config_location"
+  }
+}

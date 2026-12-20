@@ -1,0 +1,5 @@
+vfs: ["/@virtual/alloc/@main.kk"]
+vfs: ["/@virtual/alloc/@main.kk"]
+1
+alloc.kk(2, 9): warning: fip fun add-one: function allocates at most 1 but was declared as allocating nothing
+

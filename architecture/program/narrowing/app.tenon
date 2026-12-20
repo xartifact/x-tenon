@@ -1,0 +1,21 @@
+module app
+import lib
+pub fn run(missing: Bool, broken: Bool) -> U64 {
+ val a = "abcd"
+ val b = "wxyz"
+ val r = lib.lookup(b, a, missing, broken)
+ match r {
+  ok(item) => {
+   match item {
+    some(q) => {
+     release(take b)
+     val n = byte(q.tail, 0)
+     release(take a)
+     return n
+    }
+    none => { release(take a) return 17 }
+   }
+  }
+  err(e) => { return 91 }
+ }
+}

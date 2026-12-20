@@ -1,0 +1,7 @@
+struct Item { n! int; }
+exported func main() {
+  item = Item(42);
+  view = &item;
+  set item.n = 43;
+  println(view.n);
+}

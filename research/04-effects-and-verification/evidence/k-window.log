@@ -1,0 +1,8 @@
+vfs: ["/@virtual/window/@main.kk"]
+vfs: ["/@virtual/window/@main.kk"]
+True
+False
+False
+True
+False
+compile : kklib

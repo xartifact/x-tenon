@@ -1,0 +1,6 @@
+module lib
+pub view struct Pair { head: Bytes, tail: Bytes }
+pub fn lookup(x: read Bytes, y: read Bytes, missing: Bool) -> Pair? from (head: x, tail: y) {
+ if missing { return none }
+ return some(Pair(slice(x, 0, 2), slice(y, 1, 4)))
+}

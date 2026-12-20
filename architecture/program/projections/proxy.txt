@@ -1,0 +1,4 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+local Some/None, projected tail preserved
+error[E0515]: cannot return value referencing local variable `local`
+error[E0505]: cannot move out of `b` because it is borrowed

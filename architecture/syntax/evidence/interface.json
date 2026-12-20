@@ -1,0 +1,223 @@
+{
+  "api": [
+    {
+      "kind": "struct",
+      "name": "User",
+      "fields": [
+        [
+          "id",
+          "U64"
+        ],
+        [
+          "name",
+          "String"
+        ]
+      ]
+    },
+    {
+      "kind": "enum",
+      "name": "LookupError",
+      "fields": [
+        [
+          "PermissionDenied",
+          ""
+        ],
+        [
+          "Unavailable",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "opaque",
+      "name": "Database",
+      "fields": []
+    },
+    {
+      "kind": "fn",
+      "name": "lookup",
+      "generic": "",
+      "params": [
+        [
+          "db",
+          "read",
+          "Database"
+        ],
+        [
+          "id",
+          "copy",
+          "U64"
+        ]
+      ],
+      "out": "Result<User?, LookupError>",
+      "from": []
+    },
+    {
+      "kind": "fn",
+      "name": "find_user",
+      "generic": "",
+      "params": [
+        [
+          "db",
+          "read",
+          "Database"
+        ],
+        [
+          "id",
+          "copy",
+          "U64"
+        ]
+      ],
+      "out": "Result<User?, LookupError>",
+      "from": []
+    },
+    {
+      "kind": "fn",
+      "name": "user_id",
+      "generic": "",
+      "params": [
+        [
+          "user",
+          "read",
+          "User"
+        ]
+      ],
+      "out": "U64",
+      "from": []
+    },
+    {
+      "kind": "fn",
+      "name": "user_name",
+      "generic": "",
+      "params": [
+        [
+          "user",
+          "read",
+          "User"
+        ]
+      ],
+      "out": "String",
+      "from": [
+        "user"
+      ]
+    },
+    {
+      "kind": "fn",
+      "name": "rename",
+      "generic": "",
+      "params": [
+        [
+          "user",
+          "edit",
+          "User"
+        ],
+        [
+          "name",
+          "take",
+          "String"
+        ]
+      ],
+      "out": "Unit",
+      "from": []
+    },
+    {
+      "kind": "fn",
+      "name": "choose",
+      "generic": "",
+      "params": [
+        [
+          "a",
+          "read",
+          "Bytes"
+        ],
+        [
+          "b",
+          "read",
+          "Bytes"
+        ]
+      ],
+      "out": "Bytes",
+      "from": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "kind": "fn",
+      "name": "checksum",
+      "generic": "",
+      "params": [
+        [
+          "bytes",
+          "read",
+          "Bytes"
+        ]
+      ],
+      "out": "U64",
+      "from": []
+    },
+    {
+      "kind": "fn",
+      "name": "enqueue",
+      "generic": "",
+      "params": [
+        [
+          "bytes",
+          "take",
+          "Bytes"
+        ]
+      ],
+      "out": "Unit",
+      "from": []
+    },
+    {
+      "kind": "fn",
+      "name": "identity",
+      "generic": "T",
+      "params": [
+        [
+          "x",
+          "copy",
+          "T"
+        ]
+      ],
+      "out": "T",
+      "from": []
+    }
+  ],
+  "deps": {
+    "User": [],
+    "LookupError": [],
+    "Database": [],
+    "lookup": [
+      "User",
+      "LookupError",
+      "Database"
+    ],
+    "find_user": [
+      "User",
+      "LookupError",
+      "Database",
+      "lookup"
+    ],
+    "user_id": [
+      "User"
+    ],
+    "user_name": [
+      "User"
+    ],
+    "rename": [
+      "User"
+    ],
+    "choose": [],
+    "checksum": [],
+    "enqueue": [],
+    "identity": []
+  },
+  "unverified": [
+    "lookup",
+    "choose",
+    "checksum",
+    "enqueue"
+  ]
+}

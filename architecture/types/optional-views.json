@@ -1,0 +1,12 @@
+{
+  "architecture_principles": {
+    "upsert": [
+      {
+        "id": "optional-view-payloads",
+        "strength": "SHOULD",
+        "statement": "借用记录的可缺失性与可恢复错误应独立表达。Pair? 与 Option<Pair> 表示同一可选载荷。安全投影只保留选中字段的来源，惰性回退只处理缺失。视图合流后保护所有可能来源到最后使用。Result 传播时保留错误并逆序清理仍拥有的资源。",
+        "module_ids": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{"id":"write/explicit/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":1256,"cacheRead":0,"cacheWrite":0,"output":478}}
+{"id":"write/default-read/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":1257,"cacheRead":0,"cacheWrite":0,"output":1598}}
+{"id":"write/default-read/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":1659,"cacheRead":0,"cacheWrite":0,"output":479}}
+{"id":"write/explicit/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":12,"usage":{"input":1658,"cacheRead":0,"cacheWrite":0,"output":465}}
+{"id":"review/default-read/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":1301,"cacheRead":0,"cacheWrite":0,"output":300}}
+{"id":"review/explicit/spec","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":1306,"cacheRead":0,"cacheWrite":0,"output":326}}
+{"id":"review/explicit/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":1708,"cacheRead":0,"cacheWrite":0,"output":322}}
+{"id":"review/default-read/skill","pass":12,"failed":[],"unsafe":0,"upgradesRejected":0,"usage":{"input":1703,"cacheRead":0,"cacheWrite":0,"output":604}}
+{"id":"project/explicit/spec","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":1185,"cacheRead":256,"cacheWrite":0,"output":1661}}
+{"id":"project/default-read/spec","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":1440,"cacheRead":0,"cacheWrite":0,"output":2858}}
+{"id":"project/default-read/skill","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":1842,"cacheRead":0,"cacheWrite":0,"output":1885}}
+{"id":"project/explicit/skill","pass":8,"failed":[],"unsafe":0,"upgradesRejected":0,"project":{"runs":["16","9","110","65"]},"usage":{"input":1844,"cacheRead":0,"cacheWrite":0,"output":963}}

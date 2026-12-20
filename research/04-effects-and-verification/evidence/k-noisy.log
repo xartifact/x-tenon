@@ -1,0 +1,11 @@
+Failed to compile noisy.kk
+noisy.kk(13,36): type error: effects do not match
+  context        : fun fixed(pos: int, len: int) : bool
+                     with fun size() { println("audit"); len }
+                     apply(fn() read-window(pos))
+  term           :                                    
+                     with fun size() { println("audit"); len }
+                     apply(fn() read-window(pos))
+  inferred effect: <console/console|_e>
+  expected effect: total
+

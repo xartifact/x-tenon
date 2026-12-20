@@ -1,0 +1,8 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+inspect
+archive
+drop paper
+drop label
+early return
+drop paper
+drop label

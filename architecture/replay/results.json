@@ -1,0 +1,503 @@
+[
+  {
+    "name": "direct/0",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "direct/0",
+      "policy": "v1"
+    },
+    "required": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "passed": [
+      "strict",
+      "id2",
+      "id1"
+    ],
+    "issues": [
+      {
+        "id": "id0",
+        "reason": "counterexample",
+        "expected": "undefined",
+        "actual": "\"\""
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "direct/1",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "A",
+      "snapshot": "direct/1",
+      "policy": "v1"
+    },
+    "required": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "passed": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "direct/2",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "direct/2",
+      "policy": "v1"
+    },
+    "required": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "passed": [
+      "strict",
+      "id0",
+      "id1"
+    ],
+    "issues": [
+      {
+        "id": "id2",
+        "reason": "counterexample",
+        "expected": "\"\"",
+        "actual": "undefined"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "direct/3",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "direct/3",
+      "policy": "v1"
+    },
+    "required": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "passed": [],
+    "issues": [
+      {
+        "id": "strict",
+        "reason": "failed_type",
+        "expected": "ok",
+        "actual": "TS2532 Object is possibly 'undefined'."
+      }
+    ],
+    "missing": [
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "stale": []
+  },
+  {
+    "name": "unstable/0",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "unstable/0",
+      "policy": "v1"
+    },
+    "required": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "passed": [
+      "strict",
+      "id0"
+    ],
+    "issues": [
+      {
+        "id": "id2",
+        "reason": "counterexample",
+        "expected": "\"\"",
+        "actual": "throws"
+      },
+      {
+        "id": "id1",
+        "reason": "counterexample",
+        "expected": "\"Ada\"",
+        "actual": "throws"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "unstable/3",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "A",
+      "snapshot": "unstable/3",
+      "policy": "v1"
+    },
+    "required": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "passed": [
+      "strict",
+      "id0",
+      "id2",
+      "id1"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "uppercase/public",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "A",
+      "snapshot": "uppercase",
+      "policy": "v1"
+    },
+    "required": [
+      "compiled",
+      "id0-and-id2"
+    ],
+    "passed": [
+      "compiled",
+      "id0-and-id2"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "uppercase/incomplete",
+    "state": "unknown",
+    "current": {
+      "tree": "A",
+      "snapshot": "uppercase",
+      "policy": "v1"
+    },
+    "required": [
+      "compiled",
+      "id0-and-id2",
+      "id1"
+    ],
+    "passed": [
+      "compiled",
+      "id0-and-id2"
+    ],
+    "issues": [],
+    "missing": [
+      "id1"
+    ],
+    "stale": []
+  },
+  {
+    "name": "uppercase/full",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "uppercase",
+      "policy": "v1"
+    },
+    "required": [
+      "compiled",
+      "id0-and-id2",
+      "id1"
+    ],
+    "passed": [
+      "compiled",
+      "id0-and-id2"
+    ],
+    "issues": [
+      {
+        "id": "id1",
+        "reason": "counterexample",
+        "expected": "\"Ada\"",
+        "actual": "\"ADA\""
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "proof/initial",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "A",
+      "snapshot": "initial",
+      "policy": "v1"
+    },
+    "required": [
+      "caller",
+      "implementation-and-dependencies"
+    ],
+    "passed": [
+      "caller",
+      "implementation-and-dependencies"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "proof/rollback",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "rollback",
+      "policy": "v1"
+    },
+    "required": [
+      "caller",
+      "implementation-and-dependencies"
+    ],
+    "passed": [
+      "caller"
+    ],
+    "issues": [
+      {
+        "id": "implementation-and-dependencies",
+        "reason": "failed_proof",
+        "expected": "proved",
+        "actual": "rejected"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "proof/low-budget",
+    "state": "unknown",
+    "current": {
+      "tree": "A",
+      "snapshot": "low-budget",
+      "policy": "v1"
+    },
+    "required": [
+      "caller",
+      "implementation-and-dependencies"
+    ],
+    "passed": [],
+    "issues": [
+      {
+        "id": "caller",
+        "reason": "budget_exhausted"
+      },
+      {
+        "id": "implementation-and-dependencies",
+        "reason": "budget_exhausted"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "tree/A",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "1",
+      "snapshot": "A",
+      "policy": "v1"
+    },
+    "required": [
+      "digest"
+    ],
+    "passed": [
+      "digest"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "tree/B",
+    "state": "rejected",
+    "current": {
+      "tree": "2",
+      "snapshot": "B",
+      "policy": "v1"
+    },
+    "required": [
+      "digest"
+    ],
+    "passed": [],
+    "issues": [
+      {
+        "id": "digest",
+        "reason": "failed_identity",
+        "expected": "0beca823b527427c6f6abccba22309ee6137100421b0037578e4521d5f2b7302",
+        "actual": "584fbb12be99ec778613361ca89515d62ccd0402b92ffa9d68aed34cbacac118"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "tree/B-touch",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "2",
+      "snapshot": "B-touch",
+      "policy": "v1"
+    },
+    "required": [
+      "digest"
+    ],
+    "passed": [
+      "digest"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "tree/A-return",
+    "state": "rejected",
+    "current": {
+      "tree": "1",
+      "snapshot": "A-return",
+      "policy": "v1"
+    },
+    "required": [
+      "digest"
+    ],
+    "passed": [],
+    "issues": [
+      {
+        "id": "digest",
+        "reason": "failed_identity",
+        "expected": "584fbb12be99ec778613361ca89515d62ccd0402b92ffa9d68aed34cbacac118",
+        "actual": "0beca823b527427c6f6abccba22309ee6137100421b0037578e4521d5f2b7302"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  },
+  {
+    "name": "late-response",
+    "state": "stale",
+    "current": {
+      "tree": "A",
+      "snapshot": "current",
+      "policy": "v1"
+    },
+    "required": [
+      "strict"
+    ],
+    "passed": [],
+    "issues": [],
+    "missing": [
+      "strict"
+    ],
+    "stale": [
+      "strict"
+    ]
+  },
+  {
+    "name": "policy-change",
+    "state": "stale",
+    "current": {
+      "tree": "A",
+      "snapshot": "current",
+      "policy": "v2"
+    },
+    "required": [
+      "strict"
+    ],
+    "passed": [],
+    "issues": [],
+    "missing": [
+      "strict"
+    ],
+    "stale": [
+      "strict"
+    ]
+  },
+  {
+    "name": "other-tree",
+    "state": "stale",
+    "current": {
+      "tree": "B",
+      "snapshot": "current",
+      "policy": "v1"
+    },
+    "required": [
+      "strict"
+    ],
+    "passed": [],
+    "issues": [],
+    "missing": [
+      "strict"
+    ],
+    "stale": [
+      "strict"
+    ]
+  },
+  {
+    "name": "new-response",
+    "state": "passed_in_scope",
+    "current": {
+      "tree": "A",
+      "snapshot": "current",
+      "policy": "v1"
+    },
+    "required": [
+      "strict"
+    ],
+    "passed": [
+      "strict"
+    ],
+    "issues": [],
+    "missing": [],
+    "stale": [
+      "strict"
+    ]
+  },
+  {
+    "name": "mixed-evidence",
+    "state": "rejected",
+    "current": {
+      "tree": "A",
+      "snapshot": "current",
+      "policy": "v1"
+    },
+    "required": [
+      "strict"
+    ],
+    "passed": [],
+    "issues": [
+      {
+        "id": "strict",
+        "reason": "failed_type",
+        "expected": "ok",
+        "actual": "type error"
+      }
+    ],
+    "missing": [],
+    "stale": []
+  }
+]

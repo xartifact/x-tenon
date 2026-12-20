@@ -1,0 +1,9 @@
+Failed to compile leak.kk
+leak.kk(13,36): type error: effects do not match
+  context        : fun fixed(pos: int, len: int) : bool
+                     apply(fn() read-window(pos))
+  term           :                                    
+                     apply(fn() read-window(pos))
+  inferred effect: <size|_e>
+  expected effect: total
+

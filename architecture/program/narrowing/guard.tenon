@@ -1,0 +1,12 @@
+module app
+import lib
+pub fn run(missing: Bool) -> U64 {
+ val a = "abcd"
+ val b = "wxyz"
+ val p = lib.lookup(b, a, missing)
+ release(take b)
+ if p == none { return 0 }
+ val n = byte(p.tail, 0)
+ release(take a)
+ return n
+}

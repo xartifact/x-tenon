@@ -1,0 +1,5 @@
+fun both(x: inout Int, y: inout Int) {}
+public fun main() {
+  var x = (42, 7)
+  both(&x.0, &x.1)
+}

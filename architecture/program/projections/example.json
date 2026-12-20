@@ -1,0 +1,136 @@
+{
+  "outputs": [
+    "98",
+    "98"
+  ],
+  "summaries": [
+    {
+      "fn": "lib.make",
+      "slots": [
+        "x",
+        "y"
+      ],
+      "params": [
+        "Bytes",
+        "Bytes"
+      ],
+      "result": "view Pair",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "x",
+        "y"
+      ],
+      "actual": [
+        "x",
+        "y"
+      ],
+      "fields": {
+        "head": [
+          0
+        ],
+        "tail": [
+          1
+        ]
+      },
+      "mode": "declared",
+      "calls": [],
+      "ops": [
+        "let x input",
+        "let y input",
+        "read x",
+        "read y",
+        "exit"
+      ]
+    },
+    {
+      "fn": "lib.route",
+      "slots": [
+        "p.head",
+        "p.tail",
+        "flag"
+      ],
+      "earlyOps": [
+        "let p.head input",
+        "let p.tail input",
+        "read p.head",
+        "read p.tail",
+        "exit"
+      ],
+      "params": [
+        "Bytes",
+        "Bytes",
+        "Bool"
+      ],
+      "result": "view Pair",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "p.head",
+        "p.tail"
+      ],
+      "actual": [
+        "p.head",
+        "p.tail"
+      ],
+      "fields": {
+        "head": [
+          0,
+          1
+        ],
+        "tail": [
+          1
+        ]
+      },
+      "mode": "declared",
+      "calls": [],
+      "ops": [
+        "let p.head input",
+        "let p.tail input",
+        "read p.tail",
+        "read p.tail",
+        "exit"
+      ]
+    },
+    {
+      "fn": "app.run",
+      "slots": [
+        "flag"
+      ],
+      "params": [
+        "Bool"
+      ],
+      "result": "U64",
+      "sources": [],
+      "origins": [],
+      "actual": [],
+      "mode": "scalar",
+      "calls": [
+        "lib.make",
+        "lib.route"
+      ],
+      "ops": [
+        "let a resource",
+        "let b resource",
+        "read b",
+        "read a",
+        "loan p.head read b",
+        "loan p.tail read a",
+        "use p.head",
+        "use p.tail",
+        "loan q.head read a|b",
+        "loan q.tail read a",
+        "drop b",
+        "use q.tail",
+        "loan tail read a",
+        "use tail",
+        "drop a",
+        "exit"
+      ]
+    }
+  ]
+}

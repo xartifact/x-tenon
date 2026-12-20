@@ -1,0 +1,117 @@
+{
+  "result": {
+    "docs": {
+      "n": 24,
+      "first": 9,
+      "final": 10,
+      "retries": 15,
+      "firstBuildFailure": 2,
+      "firstBehaviorFailure": 13,
+      "regressions": 6,
+      "stable": 8,
+      "promptTokens": 8737,
+      "completionTokens": 78,
+      "meanTotalTokens": 367.3,
+      "byTask": {
+        "direct": 2,
+        "guard": 1,
+        "forward": 2,
+        "indirect": 2,
+        "unrelated": 1,
+        "unstable": 2
+      },
+      "firstLetters": [
+        2,
+        16,
+        1,
+        5
+      ]
+    },
+    "types": {
+      "n": 24,
+      "first": 4,
+      "final": 5,
+      "retries": 20,
+      "firstBuildFailure": 3,
+      "firstBehaviorFailure": 17,
+      "regressions": 7,
+      "stable": 8,
+      "promptTokens": 12692,
+      "completionTokens": 88,
+      "meanTotalTokens": 532.5,
+      "byTask": {
+        "direct": 1,
+        "guard": 1,
+        "forward": 2,
+        "indirect": 0,
+        "unrelated": 0,
+        "unstable": 1
+      },
+      "firstLetters": [
+        13,
+        7,
+        1,
+        3
+      ]
+    },
+    "preview": {
+      "n": 24,
+      "first": 3,
+      "final": 3,
+      "retries": 21,
+      "firstBuildFailure": 2,
+      "firstBehaviorFailure": 19,
+      "regressions": 7,
+      "stable": 8,
+      "promptTokens": 15763,
+      "completionTokens": 90,
+      "meanTotalTokens": 660.5,
+      "byTask": {
+        "direct": 1,
+        "guard": 1,
+        "forward": 1,
+        "indirect": 0,
+        "unrelated": 0,
+        "unstable": 0
+      },
+      "firstLetters": [
+        11,
+        10,
+        1,
+        2
+      ]
+    }
+  },
+  "filter": [
+    {
+      "id": "direct",
+      "compilable": 3,
+      "matching": 1
+    },
+    {
+      "id": "guard",
+      "compilable": 3,
+      "matching": 1
+    },
+    {
+      "id": "forward",
+      "compilable": 3,
+      "matching": 1
+    },
+    {
+      "id": "indirect",
+      "compilable": 3,
+      "matching": 1
+    },
+    {
+      "id": "unrelated",
+      "compilable": 4,
+      "matching": 1
+    },
+    {
+      "id": "unstable",
+      "compilable": 4,
+      "matching": 1
+    }
+  ]
+}

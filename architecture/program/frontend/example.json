@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "engine": "borrow",
+  "warnings": [],
+  "signatures": {
+    "lib.make": "fn make(x: read Bytes, y: read Bytes) -> Pair from (head: x, tail: y)",
+    "lib.lookup": "fn lookup(left: read Bytes, right: read Bytes, missing: Bool, broken: Bool) -> Result<Pair?, Issue> from (head: right, tail: left)",
+    "app.run": "fn run(missing: Bool, broken: Bool) -> Result<U64, Issue>"
+  },
+  "interfaces": [
+    {
+      "fn": "lib.make",
+      "slots": [
+        "x",
+        "y"
+      ],
+      "guards": [],
+      "params": [
+        "Bytes",
+        "Bytes"
+      ],
+      "result": "view Pair",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "x",
+        "y"
+      ],
+      "actual": [
+        "x",
+        "y"
+      ],
+      "fields": {
+        "head": [
+          0
+        ],
+        "tail": [
+          1
+        ]
+      },
+      "mode": "declared",
+      "calls": [],
+      "ops": [
+        "let x input",
+        "let y input",
+        "read x",
+        "read y",
+        "exit"
+      ]
+    },
+    {
+      "fn": "lib.lookup",
+      "slots": [
+        "left",
+        "right",
+        "missing",
+        "broken"
+      ],
+      "earlyOps": [
+        "let left input",
+        "let right input",
+        "exit"
+      ],
+      "guards": [
+        [
+          "let left input",
+          "let right input",
+          "exit"
+        ],
+        [
+          "let left input",
+          "let right input",
+          "exit"
+        ]
+      ],
+      "params": [
+        "Bytes",
+        "Bytes",
+        "Bool",
+        "Bool"
+      ],
+      "result": "Result<Pair?, Issue>",
+      "sources": [
+        0,
+        1
+      ],
+      "origins": [
+        "left",
+        "right"
+      ],
+      "actual": [
+        "left",
+        "right"
+      ],
+      "fields": {
+        "head": [
+          1
+        ],
+        "tail": [
+          0
+        ]
+      },
+      "mode": "declared",
+      "calls": [
+        "lib.make"
+      ],
+      "ops": [
+        "let left input",
+        "let right input",
+        "read right",
+        "read left",
+        "exit"
+      ]
+    },
+    {
+      "fn": "app.run",
+      "slots": [
+        "missing",
+        "broken"
+      ],
+      "guards": [],
+      "params": [
+        "Bool",
+        "Bool"
+      ],
+      "result": "Result<U64, Issue>",
+      "sources": [],
+      "origins": [],
+      "actual": [],
+      "mode": "scalar",
+      "calls": [
+        "lib.lookup"
+      ],
+      "ops": [
+        "let left resource",
+        "let right resource",
+        "let spare resource",
+        "read left",
+        "read right",
+        "loan p.head read right",
+        "loan p.tail read left",
+        "drop right",
+        "use p.tail",
+        "read spare",
+        "loan selected read left|spare",
+        "use selected",
+        "drop spare",
+        "drop left",
+        "exit"
+      ]
+    }
+  ]
+}

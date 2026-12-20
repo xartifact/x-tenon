@@ -1,0 +1,3 @@
+{"id":"fork","paths":2,"passes":2,"accepted":true,"usage":{"input":1244,"cacheRead":0,"cacheWrite":0,"output":4913}}
+{"id":"cycle","paths":3,"passes":3,"accepted":true,"usage":{"input":1243,"cacheRead":0,"cacheWrite":0,"output":1647}}
+{"id":"split","paths":2,"passes":2,"accepted":true,"usage":{"input":1250,"cacheRead":0,"cacheWrite":0,"output":11510}}

@@ -1,0 +1,18 @@
+module sections
+
+pub fn trim(data: read Bytes, end: U64) -> view Bytes {
+    return slice(data, 1, end)
+}
+
+fn crop(data: read Bytes, aux: read Bytes, end: U64) -> view Bytes {
+    val part = trim(data, end)
+    return slice(part, 1, len(part))
+}
+
+pub fn window(data: read Bytes, aux: read Bytes, end: U64) -> view Bytes from data {
+    return crop(data, aux, end)
+}
+
+pub fn choose(a: read Bytes, b: read Bytes, flag: Bool) -> view Bytes from a | b {
+    return trim(pick(flag, a, b), 5)
+}

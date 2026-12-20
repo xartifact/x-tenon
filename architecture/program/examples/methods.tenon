@@ -1,0 +1,18 @@
+module methods
+
+pub trait Indexed { index: U64 }
+pub struct Counter { n: U64 }
+impl Indexed for Counter { index = n }
+
+fn bump(self: edit Counter, delta: U64) { self.n = self.n + delta }
+fn size(self: read Counter) -> U64 { return self.n }
+fn finish(self: take String) {}
+fn position<T: Indexed>(x: read T) -> U64 { return read x.index() }
+
+fn main() -> U64 {
+    var counter = Counter(7)
+    edit counter.bump(2)
+    val label = "done"
+    take label.finish()
+    return read counter.size() + position(read counter)
+}

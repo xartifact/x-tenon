@@ -1,0 +1,71 @@
+Roslyn 5.9.0.0
+=== base ===
+references=2,4,7
+call L2 Users.FindUser(int) declared=NotAnnotated flow=NotNull
+call L4 Users.FindUser(int) declared=NotAnnotated flow=NotNull
+flow L5 local NotNull
+flow L5 local NotNull
+call L7 Users.FindUser(int) declared=NotAnnotated flow=NotNull
+call L8 Other.FindUser(int) declared=NotAnnotated flow=NotNull
+flow L13 Current NotNull
+contract failures=[] unrelated=other
+=== apiOnly ===
+references=2,4,7
+call L2 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L4 Users.FindUser(int) declared=Annotated flow=MaybeNull
+flow L5 local MaybeNull
+flow L5 local NotNull
+call L7 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L8 Other.FindUser(int) declared=NotAnnotated flow=NotNull
+flow L13 Current NotNull
+Warning L2 CS8602
+Warning L7 CS8603
+contract failures=[Direct:0:NRE] unrelated=other
+=== changed ===
+references=2,4,7
+call L2 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L4 Users.FindUser(int) declared=Annotated flow=MaybeNull
+flow L5 local MaybeNull
+flow L5 local NotNull
+call L7 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L8 Other.FindUser(int) declared=NotAnnotated flow=NotNull
+flow L13 Current MaybeNull
+flow L13 Current NotNull
+flow L18 Current MaybeNull
+flow L18 Current NotNull
+Warning L2 CS8602
+Warning L7 CS8603
+contract failures=[Direct:0:NRE] unrelated=other
+changing=NRE
+=== bad ===
+references=2,4,7
+call L2 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L4 Users.FindUser(int) declared=Annotated flow=MaybeNull
+flow L5 local MaybeNull
+flow L5 local NotNull
+call L7 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L8 Other.FindUser(int) declared=NotAnnotated flow=NotNull
+flow L13 Current MaybeNull
+flow L13 snapshot MaybeNull
+flow L13 snapshot NotNull
+flow L18 Current MaybeNull
+flow L18 snapshot MaybeNull
+flow L18 snapshot NotNull
+contract failures=[Direct:0] unrelated=other
+changing=Ada
+=== fixed ===
+references=2,4,7
+call L2 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L4 Users.FindUser(int) declared=Annotated flow=MaybeNull
+flow L5 local MaybeNull
+flow L5 local NotNull
+call L7 Users.FindUser(int) declared=Annotated flow=MaybeNull
+call L8 Other.FindUser(int) declared=NotAnnotated flow=NotNull
+flow L13 Current MaybeNull
+flow L13 snapshot MaybeNull
+flow L13 snapshot NotNull
+flow L18 Current MaybeNull
+flow L18 snapshot MaybeNull
+flow L18 snapshot NotNull
+contract failures=[] unrelated=other
+changing=Ada
