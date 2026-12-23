@@ -1,0 +1,3 @@
+EXTRACT helper exact grant passed, mismatches declined, locked result 17
+MOVE dest exact grant passed, mismatches declined, locked result 17
+ADD-PARAM mode 7 exact grant passed, mismatches declined, locked result 17

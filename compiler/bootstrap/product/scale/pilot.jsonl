@@ -1,0 +1,11 @@
+{"n":1,"shared":false,"edges":0,"bytes":78,"cold":7.435,"miss":7.173,"hit":7.33}
+{"n":15,"shared":false,"edges":14,"bytes":606,"cold":7.975,"miss":8.293,"hit":8.045}
+{"n":15,"shared":true,"edges":18,"bytes":638,"cold":8.04,"miss":7.842,"hit":7.531}
+{"n":63,"shared":false,"edges":62,"bytes":2478,"cold":11.505,"miss":12.684,"hit":10.6}
+{"n":63,"shared":true,"edges":88,"bytes":2708,"cold":13.182,"miss":13.183,"hit":11.16}
+{"n":255,"shared":false,"edges":254,"bytes":10276,"cold":34.382,"miss":34.328,"hit":22.994}
+{"n":255,"shared":true,"edges":374,"bytes":11415,"cold":39.097,"miss":40.338,"hit":27.392}
+{"n":1023,"shared":false,"edges":1022,"bytes":41810,"cold":200.381,"miss":210.537,"hit":126.103}
+{"n":1023,"shared":true,"edges":1524,"bytes":46769,"cold":250.513,"miss":246.875,"hit":144.551}
+{"n":4095,"shared":false,"edges":4094,"bytes":173906,"cold":2322.019,"miss":2303.484,"hit":1329.85}
+{"n":4095,"shared":true,"edges":6130,"bytes":195739,"cold":2810.038,"miss":2838.668,"hit":1514.041}

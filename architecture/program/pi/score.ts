@@ -68,7 +68,16 @@ for (const t of trials) {
     const answer = a[i + (project ? 1 : 0)].trim();
     const item = task(i, policy, kind === "review", true);
     const expected = project
-      ? compile({ lib, app: header.replace("START", "3") + fragments[i] + "\n return 0 }" }, policy)
+      ? compile(
+          {
+            lib,
+            app:
+              header.replace("START", "3") +
+              fragments[i] +
+              "\n take receipt.seal()\n return 0 }",
+          },
+          policy,
+        )
           .accepted
         ? "YES"
         : "NO"

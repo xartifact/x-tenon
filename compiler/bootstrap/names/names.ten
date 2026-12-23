@@ -1,0 +1,102 @@
+module names
+import header
+import lexer
+
+// Each node is a little-endian U32 byte offset into the same immutable text.
+fn shift(n: U64) -> U64 {
+    val a = n + n
+    val b = a + a
+    val c = b + b
+    val d = c + c
+    val e = d + d
+    val f = e + e
+    val g = f + f
+    return g + g
+}
+
+fn offset(table: read Bytes, i: U64) -> U64 {
+    val hi = byte(table, i + 3)
+    val mid = shift(hi) + byte(table, i + 2)
+    val low = shift(mid) + byte(table, i + 1)
+    return shift(low) + byte(table, i)
+}
+
+fn less(a: read Bytes, b: read Bytes) -> Bool {
+    var i = 0
+    while i < len(a) {
+        if i == len(b) { return false }
+        val left = byte(a, i)
+        val right = byte(b, i)
+        if left != right { return left < right }
+        i = i + 1
+    }
+    return len(a) < len(b)
+}
+
+// Heap order, root at byte 0. Equal keys are ordered by original offset.
+// Return first position plus one, with zero reserved for no match.
+fn find(text: read Bytes, table: read Bytes, target: read Bytes) -> U64 {
+    var i = 0
+    var found = 0
+    while i < len(table) {
+        val pos = offset(table, i)
+        val word = slice(text, pos, lexer.tokenEnd(text, pos))
+        if less(word, target) {
+            i = i + i + 8
+        } else {
+            if header.equal(word, target) { found = pos + 1 }
+            i = i + i + 4
+        }
+    }
+    return found
+}
+
+fn present(text: read Bytes, table: read Bytes, target: read Bytes, indexed: Bool) -> Bool {
+    if indexed { return find(text, table, target) != 0 }
+    return header.contains(text, target)
+}
+
+// Input has already passed header syntax checks. Report the first error in source
+// order, not tree order. Low three bits encode duplicate module/self/missing/repeat.
+fn issue(at: U64, code: U64) -> U64 {
+    val twice = at + at
+    val four = twice + twice
+    return four + four + code
+}
+
+pub fn resolve(src: read Bytes, available: read Bytes, global: read Bytes, local: read Bytes, indexed: Bool) -> U64 {
+    val first = lexer.skip(src, 0)
+    val name = lexer.skip(src, lexer.tokenEnd(src, first))
+    val end = lexer.tokenEnd(src, name)
+    val owner = slice(src, name, end)
+    if present(available, global, owner, indexed) { return issue(name, 1) }
+    val begin = lexer.skip(src, end)
+    val keyword = "import"
+    var cursor = begin
+    while cursor < len(src) {
+        val after = lexer.tokenEnd(src, cursor)
+        if header.equal(slice(src, cursor, after), keyword) == false { return 0 }
+        val pos = lexer.skip(src, after)
+        val stop = lexer.tokenEnd(src, pos)
+        val dep = slice(src, pos, stop)
+        if header.equal(owner, dep) { return issue(pos, 2) }
+        if present(available, global, dep, indexed) == false { return issue(pos, 3) }
+        if indexed {
+            val earliest = find(src, local, dep)
+            if earliest == 0 { return issue(pos, 5) }
+            if earliest < pos + 1 { return issue(pos, 4) }
+        } else {
+            if header.contains(slice(src, begin, cursor), dep) { return issue(pos, 4) }
+        }
+        cursor = lexer.skip(src, stop)
+    }
+    return 0
+}
+
+// Keep the measured functions reachable when lowering the benchmark module.
+pub fn start() -> U64 {
+    val src = arg(0)
+    val available = arg(1)
+    val empty = ""
+    return resolve(src, available, empty, empty, false)
+}

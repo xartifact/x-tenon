@@ -1,0 +1,3 @@
+{"trial":1,"protocol":true,"semantic":true,"reason":true,"repaired":true,"passed":true,"usage":{"input":7602,"cacheRead":13,"cacheWrite":0,"output":511}}
+{"trial":2,"protocol":true,"semantic":true,"reason":true,"repaired":true,"passed":true,"usage":{"input":7616,"cacheRead":0,"cacheWrite":0,"output":738}}
+{"trial":3,"protocol":true,"semantic":true,"reason":true,"repaired":true,"passed":true,"usage":{"input":7614,"cacheRead":0,"cacheWrite":0,"output":698}}

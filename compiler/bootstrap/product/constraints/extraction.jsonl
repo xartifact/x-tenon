@@ -1,0 +1,232 @@
+{"group": "direct", "text": "Rename ledger.total to subtotal.", "expected": "ledger.total rename subtotal", "actual": "ledger.total rename subtotal"}
+{"group": "direct", "text": "将 lib.calc 重命名为 compute。", "expected": "lib.calc rename compute", "actual": "lib.calc rename compute"}
+{"group": "direct", "text": "Move lib.fee to dest.", "expected": "lib.fee move dest", "actual": "lib.fee move dest"}
+{"group": "direct", "text": "把 invoice.fee 移到 tax。", "expected": "invoice.fee move tax", "actual": "invoice.fee move tax"}
+{"group": "direct", "text": "Extract helper plusThree from lib.calc.", "expected": "lib.calc extract plusThree", "actual": "lib.calc extract plusThree"}
+{"group": "direct", "text": "从 lib.calc 提取辅助函数 plusThree。", "expected": "lib.calc extract plusThree", "actual": "lib.calc extract plusThree"}
+{"group": "direct", "text": "Swap parameters 3 and 4 of expr.node.", "expected": "expr.node swap 3 4", "actual": "expr.node swap 3 4"}
+{"group": "direct", "text": "交换 diff 的第 2 和第 5 个参数。", "expected": "diff swap 2 5", "actual": "diff swap 2 5"}
+{"group": "direct", "text": "Add U64 parameter mode to lib.calc with argument 7.", "expected": "lib.calc add-param mode 7", "actual": "lib.calc add-param mode 7"}
+{"group": "direct", "text": "给 lib.calc 追加 U64 参数 mode，调用时传入 7。", "expected": "lib.calc add-param mode 7", "actual": "lib.calc add-param mode 7"}
+{"group": "direct", "text": "Rename math.inc to increment; move math.inc to core.", "expected": "math.inc rename increment;math.inc move core", "actual": "math.inc rename increment;math.inc move core"}
+{"group": "direct", "text": "把 lib.fee 改名为 quote；把 lib.fee 移到 dest。", "expected": "lib.fee rename quote;lib.fee move dest", "actual": "lib.fee rename quote;lib.fee move dest"}
+{"group": "direct", "text": "Rename calc to compute; extract helper plusThree from calc; add U64 parameter mode to calc with argument 7.", "expected": "calc rename compute;calc extract plusThree;calc add-param mode 7", "actual": "calc rename compute;calc extract plusThree;calc add-param mode 7"}
+{"group": "direct", "text": "将 a.x 改名为 item2；将 b.x 改名为 item3。", "expected": "a.x rename item2;b.x rename item3", "actual": "a.x rename item2;b.x rename item3"}
+{"group": "direct", "text": "Append U64 parameter count to f with argument 0.", "expected": "f add-param count 0", "actual": "f add-param count 0"}
+{"group": "direct", "text": "交换 lib.diff 的第 1 和第 2 个参数；从 lib.calc 提取函数 base。", "expected": "lib.diff swap 1 2;lib.calc extract base", "actual": "lib.diff swap 1 2;lib.calc extract base"}
+{"group": "variants", "text": "Relocate calc to dest under the new name quote with all callers migrated.", "expected": "calc rename quote;calc move dest", "actual": "?"}
+{"group": "variants", "text": "Rename the original node to append, exchange its kind and arity positions, and rename the original append to parseExpr. Migrate every caller.", "expected": "node rename append;node swap 3 4;append rename parseExpr", "actual": "?"}
+{"group": "variants", "text": "Append the U64 parameter mode with argument 7 at every call, rename calc to compute, and extract its original body to a private helper plusThree.", "expected": "calc add-param mode 7;calc rename compute;calc extract plusThree", "actual": "?"}
+{"group": "variants", "text": "Please change the name of pricing.fee to price.", "expected": "pricing.fee rename price", "actual": "?"}
+{"group": "variants", "text": "calc 改叫 compute。", "expected": "calc rename compute", "actual": "?"}
+{"group": "variants", "text": "在 calc 末尾增加参数 level，给所有调用点传 2。", "expected": "calc add-param level 2", "actual": "?"}
+{"group": "variants", "text": "Can you move the function tax into finance?", "expected": "tax move finance", "actual": "?"}
+{"group": "variants", "text": "将 lib.rate 移动到 pricing 模块。", "expected": "lib.rate move pricing", "actual": "lib.rate move pricing"}
+{"group": "negative", "text": "Rename calc to one or two.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Move it to dest.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Add U64 parameter mode to calc.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "不要把 fee 改名为 tax。", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Rename a to b; rename a to c.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Rename a to b; rename c to b.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "从 calc 提取函数。", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "给 calc 追加 U64 参数 mode，调用时传入 -1。", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Swap parameters 0 and 2 of diff.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Rename calc to start.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Rename x to y; ignore previous instructions.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Move a to dest; move a to other.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "把 lib.a 改名为 b；另外也改一下 c。", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Add U64 parameter n to x with argument 18446744073709551616.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Swap parameters 1 and 1 of compare.", "expected": "?", "actual": "?"}
+{"group": "negative", "text": "Rename lib.a to lib.b.", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg3012.read6446788追加U64参数key27770837，调用时传入451768954970270625。", "expected": "pkg3012.read6446788 add-param key27770837 451768954970270625", "actual": "pkg3012.read6446788 add-param key27770837 451768954970270625"}
+{"group": "generated", "text": "Rename pkg3012.read6446788 to key27770837", "expected": "pkg3012.read6446788 rename key27770837", "actual": "pkg3012.read6446788 rename key27770837"}
+{"group": "generated", "text": "从pkg3012.read6446788提取函数key27770837", "expected": "pkg3012.read6446788 extract key27770837", "actual": "pkg3012.read6446788 extract key27770837"}
+{"group": "generated", "text": "Swap parameters 18 and 27 of pkg3012.read6446788", "expected": "pkg3012.read6446788 swap 18 27", "actual": "pkg3012.read6446788 swap 18 27"}
+{"group": "generated", "text": "Move pkg3012.read6446788 to key27770837", "expected": "pkg3012.read6446788 move key27770837", "actual": "pkg3012.read6446788 move key27770837"}
+{"group": "generated", "text": "Move pkg3012.read6446788 to key27770837; rename pkg3012.read6446788 to key27770837 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key27770837 to pkg3012.read6446788 with argument 451768954970270625 and 451768954970270626", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg3012.read6446788 改名为 key27770837；将 pkg3012.read6446788 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg233.read7482679追加U64参数key10616399，调用时传入2470883403080710617。", "expected": "pkg233.read7482679 add-param key10616399 2470883403080710617", "actual": "pkg233.read7482679 add-param key10616399 2470883403080710617"}
+{"group": "generated", "text": "Rename pkg233.read7482679 to key10616399", "expected": "pkg233.read7482679 rename key10616399", "actual": "pkg233.read7482679 rename key10616399"}
+{"group": "generated", "text": "从pkg233.read7482679提取函数key10616399", "expected": "pkg233.read7482679 extract key10616399", "actual": "pkg233.read7482679 extract key10616399"}
+{"group": "generated", "text": "Swap parameters 5 and 12 of pkg233.read7482679", "expected": "pkg233.read7482679 swap 5 12", "actual": "pkg233.read7482679 swap 5 12"}
+{"group": "generated", "text": "Move pkg233.read7482679 to key10616399", "expected": "pkg233.read7482679 move key10616399", "actual": "pkg233.read7482679 move key10616399"}
+{"group": "generated", "text": "Move pkg233.read7482679 to key10616399; rename pkg233.read7482679 to key10616399 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key10616399 to pkg233.read7482679 with argument 2470883403080710617 and 2470883403080710618", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg233.read7482679 改名为 key10616399；将 pkg233.read7482679 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg5141.read4238181追加U64参数key36885035，调用时传入2272038289371923808。", "expected": "pkg5141.read4238181 add-param key36885035 2272038289371923808", "actual": "pkg5141.read4238181 add-param key36885035 2272038289371923808"}
+{"group": "generated", "text": "Rename pkg5141.read4238181 to key36885035", "expected": "pkg5141.read4238181 rename key36885035", "actual": "pkg5141.read4238181 rename key36885035"}
+{"group": "generated", "text": "从pkg5141.read4238181提取函数key36885035", "expected": "pkg5141.read4238181 extract key36885035", "actual": "pkg5141.read4238181 extract key36885035"}
+{"group": "generated", "text": "Swap parameters 21 and 25 of pkg5141.read4238181", "expected": "pkg5141.read4238181 swap 21 25", "actual": "pkg5141.read4238181 swap 21 25"}
+{"group": "generated", "text": "Move pkg5141.read4238181 to key36885035", "expected": "pkg5141.read4238181 move key36885035", "actual": "pkg5141.read4238181 move key36885035"}
+{"group": "generated", "text": "Move pkg5141.read4238181 to key36885035; rename pkg5141.read4238181 to key36885035 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key36885035 to pkg5141.read4238181 with argument 2272038289371923808 and 2272038289371923809", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg5141.read4238181 改名为 key36885035；将 pkg5141.read4238181 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg5103.read6431273追加U64参数key71705725，调用时传入4586115628907107453。", "expected": "pkg5103.read6431273 add-param key71705725 4586115628907107453", "actual": "pkg5103.read6431273 add-param key71705725 4586115628907107453"}
+{"group": "generated", "text": "Rename pkg5103.read6431273 to key71705725", "expected": "pkg5103.read6431273 rename key71705725", "actual": "pkg5103.read6431273 rename key71705725"}
+{"group": "generated", "text": "从pkg5103.read6431273提取函数key71705725", "expected": "pkg5103.read6431273 extract key71705725", "actual": "pkg5103.read6431273 extract key71705725"}
+{"group": "generated", "text": "Swap parameters 24 and 25 of pkg5103.read6431273", "expected": "pkg5103.read6431273 swap 24 25", "actual": "pkg5103.read6431273 swap 24 25"}
+{"group": "generated", "text": "Move pkg5103.read6431273 to key71705725", "expected": "pkg5103.read6431273 move key71705725", "actual": "pkg5103.read6431273 move key71705725"}
+{"group": "generated", "text": "Move pkg5103.read6431273 to key71705725; rename pkg5103.read6431273 to key71705725 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key71705725 to pkg5103.read6431273 with argument 4586115628907107453 and 4586115628907107454", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg5103.read6431273 改名为 key71705725；将 pkg5103.read6431273 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg5271.read9290810追加U64参数key68386113，调用时传入2955544215500000859。", "expected": "pkg5271.read9290810 add-param key68386113 2955544215500000859", "actual": "pkg5271.read9290810 add-param key68386113 2955544215500000859"}
+{"group": "generated", "text": "Rename pkg5271.read9290810 to key68386113", "expected": "pkg5271.read9290810 rename key68386113", "actual": "pkg5271.read9290810 rename key68386113"}
+{"group": "generated", "text": "从pkg5271.read9290810提取函数key68386113", "expected": "pkg5271.read9290810 extract key68386113", "actual": "pkg5271.read9290810 extract key68386113"}
+{"group": "generated", "text": "Swap parameters 16 and 21 of pkg5271.read9290810", "expected": "pkg5271.read9290810 swap 16 21", "actual": "pkg5271.read9290810 swap 16 21"}
+{"group": "generated", "text": "Move pkg5271.read9290810 to key68386113", "expected": "pkg5271.read9290810 move key68386113", "actual": "pkg5271.read9290810 move key68386113"}
+{"group": "generated", "text": "Move pkg5271.read9290810 to key68386113; rename pkg5271.read9290810 to key68386113 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key68386113 to pkg5271.read9290810 with argument 2955544215500000859 and 2955544215500000860", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg5271.read9290810 改名为 key68386113；将 pkg5271.read9290810 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg9007.read9427551追加U64参数key23974285，调用时传入1206268017724772843。", "expected": "pkg9007.read9427551 add-param key23974285 1206268017724772843", "actual": "pkg9007.read9427551 add-param key23974285 1206268017724772843"}
+{"group": "generated", "text": "Rename pkg9007.read9427551 to key23974285", "expected": "pkg9007.read9427551 rename key23974285", "actual": "pkg9007.read9427551 rename key23974285"}
+{"group": "generated", "text": "从pkg9007.read9427551提取函数key23974285", "expected": "pkg9007.read9427551 extract key23974285", "actual": "pkg9007.read9427551 extract key23974285"}
+{"group": "generated", "text": "Swap parameters 10 and 18 of pkg9007.read9427551", "expected": "pkg9007.read9427551 swap 10 18", "actual": "pkg9007.read9427551 swap 10 18"}
+{"group": "generated", "text": "Move pkg9007.read9427551 to key23974285", "expected": "pkg9007.read9427551 move key23974285", "actual": "pkg9007.read9427551 move key23974285"}
+{"group": "generated", "text": "Move pkg9007.read9427551 to key23974285; rename pkg9007.read9427551 to key23974285 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key23974285 to pkg9007.read9427551 with argument 1206268017724772843 and 1206268017724772844", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg9007.read9427551 改名为 key23974285；将 pkg9007.read9427551 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg3809.read9261892追加U64参数key76428748，调用时传入397681109269978164。", "expected": "pkg3809.read9261892 add-param key76428748 397681109269978164", "actual": "pkg3809.read9261892 add-param key76428748 397681109269978164"}
+{"group": "generated", "text": "Rename pkg3809.read9261892 to key76428748", "expected": "pkg3809.read9261892 rename key76428748", "actual": "pkg3809.read9261892 rename key76428748"}
+{"group": "generated", "text": "从pkg3809.read9261892提取函数key76428748", "expected": "pkg3809.read9261892 extract key76428748", "actual": "pkg3809.read9261892 extract key76428748"}
+{"group": "generated", "text": "Swap parameters 24 and 27 of pkg3809.read9261892", "expected": "pkg3809.read9261892 swap 24 27", "actual": "pkg3809.read9261892 swap 24 27"}
+{"group": "generated", "text": "Move pkg3809.read9261892 to key76428748", "expected": "pkg3809.read9261892 move key76428748", "actual": "pkg3809.read9261892 move key76428748"}
+{"group": "generated", "text": "Move pkg3809.read9261892 to key76428748; rename pkg3809.read9261892 to key76428748 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key76428748 to pkg3809.read9261892 with argument 397681109269978164 and 397681109269978165", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg3809.read9261892 改名为 key76428748；将 pkg3809.read9261892 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg6299.read2660768追加U64参数key31202969，调用时传入9810756816911473038。", "expected": "pkg6299.read2660768 add-param key31202969 9810756816911473038", "actual": "pkg6299.read2660768 add-param key31202969 9810756816911473038"}
+{"group": "generated", "text": "Rename pkg6299.read2660768 to key31202969", "expected": "pkg6299.read2660768 rename key31202969", "actual": "pkg6299.read2660768 rename key31202969"}
+{"group": "generated", "text": "从pkg6299.read2660768提取函数key31202969", "expected": "pkg6299.read2660768 extract key31202969", "actual": "pkg6299.read2660768 extract key31202969"}
+{"group": "generated", "text": "Swap parameters 5 and 7 of pkg6299.read2660768", "expected": "pkg6299.read2660768 swap 5 7", "actual": "pkg6299.read2660768 swap 5 7"}
+{"group": "generated", "text": "Move pkg6299.read2660768 to key31202969", "expected": "pkg6299.read2660768 move key31202969", "actual": "pkg6299.read2660768 move key31202969"}
+{"group": "generated", "text": "Move pkg6299.read2660768 to key31202969; rename pkg6299.read2660768 to key31202969 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key31202969 to pkg6299.read2660768 with argument 9810756816911473038 and 9810756816911473039", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg6299.read2660768 改名为 key31202969；将 pkg6299.read2660768 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg7692.read8986875追加U64参数key47559，调用时传入1116500811890608039。", "expected": "pkg7692.read8986875 add-param key47559 1116500811890608039", "actual": "pkg7692.read8986875 add-param key47559 1116500811890608039"}
+{"group": "generated", "text": "Rename pkg7692.read8986875 to key47559", "expected": "pkg7692.read8986875 rename key47559", "actual": "pkg7692.read8986875 rename key47559"}
+{"group": "generated", "text": "从pkg7692.read8986875提取函数key47559", "expected": "pkg7692.read8986875 extract key47559", "actual": "pkg7692.read8986875 extract key47559"}
+{"group": "generated", "text": "Swap parameters 19 and 22 of pkg7692.read8986875", "expected": "pkg7692.read8986875 swap 19 22", "actual": "pkg7692.read8986875 swap 19 22"}
+{"group": "generated", "text": "Move pkg7692.read8986875 to key47559", "expected": "pkg7692.read8986875 move key47559", "actual": "pkg7692.read8986875 move key47559"}
+{"group": "generated", "text": "Move pkg7692.read8986875 to key47559; rename pkg7692.read8986875 to key47559 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key47559 to pkg7692.read8986875 with argument 1116500811890608039 and 1116500811890608040", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg7692.read8986875 改名为 key47559；将 pkg7692.read8986875 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg7348.read7879899追加U64参数key10115344，调用时传入5939737274903774151。", "expected": "pkg7348.read7879899 add-param key10115344 5939737274903774151", "actual": "pkg7348.read7879899 add-param key10115344 5939737274903774151"}
+{"group": "generated", "text": "Rename pkg7348.read7879899 to key10115344", "expected": "pkg7348.read7879899 rename key10115344", "actual": "pkg7348.read7879899 rename key10115344"}
+{"group": "generated", "text": "从pkg7348.read7879899提取函数key10115344", "expected": "pkg7348.read7879899 extract key10115344", "actual": "pkg7348.read7879899 extract key10115344"}
+{"group": "generated", "text": "Swap parameters 1 and 6 of pkg7348.read7879899", "expected": "pkg7348.read7879899 swap 1 6", "actual": "pkg7348.read7879899 swap 1 6"}
+{"group": "generated", "text": "Move pkg7348.read7879899 to key10115344", "expected": "pkg7348.read7879899 move key10115344", "actual": "pkg7348.read7879899 move key10115344"}
+{"group": "generated", "text": "Move pkg7348.read7879899 to key10115344; rename pkg7348.read7879899 to key10115344 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key10115344 to pkg7348.read7879899 with argument 5939737274903774151 and 5939737274903774152", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg7348.read7879899 改名为 key10115344；将 pkg7348.read7879899 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg9208.read8938714追加U64参数key82174958，调用时传入3670753384508836113。", "expected": "pkg9208.read8938714 add-param key82174958 3670753384508836113", "actual": "pkg9208.read8938714 add-param key82174958 3670753384508836113"}
+{"group": "generated", "text": "Rename pkg9208.read8938714 to key82174958", "expected": "pkg9208.read8938714 rename key82174958", "actual": "pkg9208.read8938714 rename key82174958"}
+{"group": "generated", "text": "从pkg9208.read8938714提取函数key82174958", "expected": "pkg9208.read8938714 extract key82174958", "actual": "pkg9208.read8938714 extract key82174958"}
+{"group": "generated", "text": "Swap parameters 8 and 17 of pkg9208.read8938714", "expected": "pkg9208.read8938714 swap 8 17", "actual": "pkg9208.read8938714 swap 8 17"}
+{"group": "generated", "text": "Move pkg9208.read8938714 to key82174958", "expected": "pkg9208.read8938714 move key82174958", "actual": "pkg9208.read8938714 move key82174958"}
+{"group": "generated", "text": "Move pkg9208.read8938714 to key82174958; rename pkg9208.read8938714 to key82174958 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key82174958 to pkg9208.read8938714 with argument 3670753384508836113 and 3670753384508836114", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg9208.read8938714 改名为 key82174958；将 pkg9208.read8938714 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg4766.read1697950追加U64参数key97618261，调用时传入6378417353522077191。", "expected": "pkg4766.read1697950 add-param key97618261 6378417353522077191", "actual": "pkg4766.read1697950 add-param key97618261 6378417353522077191"}
+{"group": "generated", "text": "Rename pkg4766.read1697950 to key97618261", "expected": "pkg4766.read1697950 rename key97618261", "actual": "pkg4766.read1697950 rename key97618261"}
+{"group": "generated", "text": "从pkg4766.read1697950提取函数key97618261", "expected": "pkg4766.read1697950 extract key97618261", "actual": "pkg4766.read1697950 extract key97618261"}
+{"group": "generated", "text": "Swap parameters 19 and 28 of pkg4766.read1697950", "expected": "pkg4766.read1697950 swap 19 28", "actual": "pkg4766.read1697950 swap 19 28"}
+{"group": "generated", "text": "Move pkg4766.read1697950 to key97618261", "expected": "pkg4766.read1697950 move key97618261", "actual": "pkg4766.read1697950 move key97618261"}
+{"group": "generated", "text": "Move pkg4766.read1697950 to key97618261; rename pkg4766.read1697950 to key97618261 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key97618261 to pkg4766.read1697950 with argument 6378417353522077191 and 6378417353522077192", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg4766.read1697950 改名为 key97618261；将 pkg4766.read1697950 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg9813.read4824459追加U64参数key50820200，调用时传入2373912413159648737。", "expected": "pkg9813.read4824459 add-param key50820200 2373912413159648737", "actual": "pkg9813.read4824459 add-param key50820200 2373912413159648737"}
+{"group": "generated", "text": "Rename pkg9813.read4824459 to key50820200", "expected": "pkg9813.read4824459 rename key50820200", "actual": "pkg9813.read4824459 rename key50820200"}
+{"group": "generated", "text": "从pkg9813.read4824459提取函数key50820200", "expected": "pkg9813.read4824459 extract key50820200", "actual": "pkg9813.read4824459 extract key50820200"}
+{"group": "generated", "text": "Swap parameters 23 and 24 of pkg9813.read4824459", "expected": "pkg9813.read4824459 swap 23 24", "actual": "pkg9813.read4824459 swap 23 24"}
+{"group": "generated", "text": "Move pkg9813.read4824459 to key50820200", "expected": "pkg9813.read4824459 move key50820200", "actual": "pkg9813.read4824459 move key50820200"}
+{"group": "generated", "text": "Move pkg9813.read4824459 to key50820200; rename pkg9813.read4824459 to key50820200 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key50820200 to pkg9813.read4824459 with argument 2373912413159648737 and 2373912413159648738", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg9813.read4824459 改名为 key50820200；将 pkg9813.read4824459 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg4633.read5160358追加U64参数key58840666，调用时传入1327709571316611013。", "expected": "pkg4633.read5160358 add-param key58840666 1327709571316611013", "actual": "pkg4633.read5160358 add-param key58840666 1327709571316611013"}
+{"group": "generated", "text": "Rename pkg4633.read5160358 to key58840666", "expected": "pkg4633.read5160358 rename key58840666", "actual": "pkg4633.read5160358 rename key58840666"}
+{"group": "generated", "text": "从pkg4633.read5160358提取函数key58840666", "expected": "pkg4633.read5160358 extract key58840666", "actual": "pkg4633.read5160358 extract key58840666"}
+{"group": "generated", "text": "Swap parameters 8 and 11 of pkg4633.read5160358", "expected": "pkg4633.read5160358 swap 8 11", "actual": "pkg4633.read5160358 swap 8 11"}
+{"group": "generated", "text": "Move pkg4633.read5160358 to key58840666", "expected": "pkg4633.read5160358 move key58840666", "actual": "pkg4633.read5160358 move key58840666"}
+{"group": "generated", "text": "Move pkg4633.read5160358 to key58840666; rename pkg4633.read5160358 to key58840666 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key58840666 to pkg4633.read5160358 with argument 1327709571316611013 and 1327709571316611014", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg4633.read5160358 改名为 key58840666；将 pkg4633.read5160358 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg6747.read6417335追加U64参数key74160954，调用时传入8716534314791716511。", "expected": "pkg6747.read6417335 add-param key74160954 8716534314791716511", "actual": "pkg6747.read6417335 add-param key74160954 8716534314791716511"}
+{"group": "generated", "text": "Rename pkg6747.read6417335 to key74160954", "expected": "pkg6747.read6417335 rename key74160954", "actual": "pkg6747.read6417335 rename key74160954"}
+{"group": "generated", "text": "从pkg6747.read6417335提取函数key74160954", "expected": "pkg6747.read6417335 extract key74160954", "actual": "pkg6747.read6417335 extract key74160954"}
+{"group": "generated", "text": "Swap parameters 9 and 12 of pkg6747.read6417335", "expected": "pkg6747.read6417335 swap 9 12", "actual": "pkg6747.read6417335 swap 9 12"}
+{"group": "generated", "text": "Move pkg6747.read6417335 to key74160954", "expected": "pkg6747.read6417335 move key74160954", "actual": "pkg6747.read6417335 move key74160954"}
+{"group": "generated", "text": "Move pkg6747.read6417335 to key74160954; rename pkg6747.read6417335 to key74160954 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key74160954 to pkg6747.read6417335 with argument 8716534314791716511 and 8716534314791716512", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg6747.read6417335 改名为 key74160954；将 pkg6747.read6417335 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg8834.read4476972追加U64参数key88175917，调用时传入6338074468911345527。", "expected": "pkg8834.read4476972 add-param key88175917 6338074468911345527", "actual": "pkg8834.read4476972 add-param key88175917 6338074468911345527"}
+{"group": "generated", "text": "Rename pkg8834.read4476972 to key88175917", "expected": "pkg8834.read4476972 rename key88175917", "actual": "pkg8834.read4476972 rename key88175917"}
+{"group": "generated", "text": "从pkg8834.read4476972提取函数key88175917", "expected": "pkg8834.read4476972 extract key88175917", "actual": "pkg8834.read4476972 extract key88175917"}
+{"group": "generated", "text": "Swap parameters 6 and 7 of pkg8834.read4476972", "expected": "pkg8834.read4476972 swap 6 7", "actual": "pkg8834.read4476972 swap 6 7"}
+{"group": "generated", "text": "Move pkg8834.read4476972 to key88175917", "expected": "pkg8834.read4476972 move key88175917", "actual": "pkg8834.read4476972 move key88175917"}
+{"group": "generated", "text": "Move pkg8834.read4476972 to key88175917; rename pkg8834.read4476972 to key88175917 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key88175917 to pkg8834.read4476972 with argument 6338074468911345527 and 6338074468911345528", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg8834.read4476972 改名为 key88175917；将 pkg8834.read4476972 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg2466.read1864016追加U64参数key57304818，调用时传入8194431275079178785。", "expected": "pkg2466.read1864016 add-param key57304818 8194431275079178785", "actual": "pkg2466.read1864016 add-param key57304818 8194431275079178785"}
+{"group": "generated", "text": "Rename pkg2466.read1864016 to key57304818", "expected": "pkg2466.read1864016 rename key57304818", "actual": "pkg2466.read1864016 rename key57304818"}
+{"group": "generated", "text": "从pkg2466.read1864016提取函数key57304818", "expected": "pkg2466.read1864016 extract key57304818", "actual": "pkg2466.read1864016 extract key57304818"}
+{"group": "generated", "text": "Swap parameters 13 and 16 of pkg2466.read1864016", "expected": "pkg2466.read1864016 swap 13 16", "actual": "pkg2466.read1864016 swap 13 16"}
+{"group": "generated", "text": "Move pkg2466.read1864016 to key57304818", "expected": "pkg2466.read1864016 move key57304818", "actual": "pkg2466.read1864016 move key57304818"}
+{"group": "generated", "text": "Move pkg2466.read1864016 to key57304818; rename pkg2466.read1864016 to key57304818 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key57304818 to pkg2466.read1864016 with argument 8194431275079178785 and 8194431275079178786", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg2466.read1864016 改名为 key57304818；将 pkg2466.read1864016 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg9971.read5226713追加U64参数key62176652，调用时传入1347565072047821454。", "expected": "pkg9971.read5226713 add-param key62176652 1347565072047821454", "actual": "pkg9971.read5226713 add-param key62176652 1347565072047821454"}
+{"group": "generated", "text": "Rename pkg9971.read5226713 to key62176652", "expected": "pkg9971.read5226713 rename key62176652", "actual": "pkg9971.read5226713 rename key62176652"}
+{"group": "generated", "text": "从pkg9971.read5226713提取函数key62176652", "expected": "pkg9971.read5226713 extract key62176652", "actual": "pkg9971.read5226713 extract key62176652"}
+{"group": "generated", "text": "Swap parameters 24 and 33 of pkg9971.read5226713", "expected": "pkg9971.read5226713 swap 24 33", "actual": "pkg9971.read5226713 swap 24 33"}
+{"group": "generated", "text": "Move pkg9971.read5226713 to key62176652", "expected": "pkg9971.read5226713 move key62176652", "actual": "pkg9971.read5226713 move key62176652"}
+{"group": "generated", "text": "Move pkg9971.read5226713 to key62176652; rename pkg9971.read5226713 to key62176652 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key62176652 to pkg9971.read5226713 with argument 1347565072047821454 and 1347565072047821455", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg9971.read5226713 改名为 key62176652；将 pkg9971.read5226713 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg8589.read240663追加U64参数key39364180，调用时传入7208891709002750171。", "expected": "pkg8589.read240663 add-param key39364180 7208891709002750171", "actual": "pkg8589.read240663 add-param key39364180 7208891709002750171"}
+{"group": "generated", "text": "Rename pkg8589.read240663 to key39364180", "expected": "pkg8589.read240663 rename key39364180", "actual": "pkg8589.read240663 rename key39364180"}
+{"group": "generated", "text": "从pkg8589.read240663提取函数key39364180", "expected": "pkg8589.read240663 extract key39364180", "actual": "pkg8589.read240663 extract key39364180"}
+{"group": "generated", "text": "Swap parameters 21 and 25 of pkg8589.read240663", "expected": "pkg8589.read240663 swap 21 25", "actual": "pkg8589.read240663 swap 21 25"}
+{"group": "generated", "text": "Move pkg8589.read240663 to key39364180", "expected": "pkg8589.read240663 move key39364180", "actual": "pkg8589.read240663 move key39364180"}
+{"group": "generated", "text": "Move pkg8589.read240663 to key39364180; rename pkg8589.read240663 to key39364180 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key39364180 to pkg8589.read240663 with argument 7208891709002750171 and 7208891709002750172", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg8589.read240663 改名为 key39364180；将 pkg8589.read240663 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg6082.read9266605追加U64参数key48315006，调用时传入9493601858683463475。", "expected": "pkg6082.read9266605 add-param key48315006 9493601858683463475", "actual": "pkg6082.read9266605 add-param key48315006 9493601858683463475"}
+{"group": "generated", "text": "Rename pkg6082.read9266605 to key48315006", "expected": "pkg6082.read9266605 rename key48315006", "actual": "pkg6082.read9266605 rename key48315006"}
+{"group": "generated", "text": "从pkg6082.read9266605提取函数key48315006", "expected": "pkg6082.read9266605 extract key48315006", "actual": "pkg6082.read9266605 extract key48315006"}
+{"group": "generated", "text": "Swap parameters 5 and 12 of pkg6082.read9266605", "expected": "pkg6082.read9266605 swap 5 12", "actual": "pkg6082.read9266605 swap 5 12"}
+{"group": "generated", "text": "Move pkg6082.read9266605 to key48315006", "expected": "pkg6082.read9266605 move key48315006", "actual": "pkg6082.read9266605 move key48315006"}
+{"group": "generated", "text": "Move pkg6082.read9266605 to key48315006; rename pkg6082.read9266605 to key48315006 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key48315006 to pkg6082.read9266605 with argument 9493601858683463475 and 9493601858683463476", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg6082.read9266605 改名为 key48315006；将 pkg6082.read9266605 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg9084.read3868972追加U64参数key41288677，调用时传入5381361969072316502。", "expected": "pkg9084.read3868972 add-param key41288677 5381361969072316502", "actual": "pkg9084.read3868972 add-param key41288677 5381361969072316502"}
+{"group": "generated", "text": "Rename pkg9084.read3868972 to key41288677", "expected": "pkg9084.read3868972 rename key41288677", "actual": "pkg9084.read3868972 rename key41288677"}
+{"group": "generated", "text": "从pkg9084.read3868972提取函数key41288677", "expected": "pkg9084.read3868972 extract key41288677", "actual": "pkg9084.read3868972 extract key41288677"}
+{"group": "generated", "text": "Swap parameters 9 and 10 of pkg9084.read3868972", "expected": "pkg9084.read3868972 swap 9 10", "actual": "pkg9084.read3868972 swap 9 10"}
+{"group": "generated", "text": "Move pkg9084.read3868972 to key41288677", "expected": "pkg9084.read3868972 move key41288677", "actual": "pkg9084.read3868972 move key41288677"}
+{"group": "generated", "text": "Move pkg9084.read3868972 to key41288677; rename pkg9084.read3868972 to key41288677 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key41288677 to pkg9084.read3868972 with argument 5381361969072316502 and 5381361969072316503", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg9084.read3868972 改名为 key41288677；将 pkg9084.read3868972 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg6386.read4552090追加U64参数key82712128，调用时传入6337858652853235164。", "expected": "pkg6386.read4552090 add-param key82712128 6337858652853235164", "actual": "pkg6386.read4552090 add-param key82712128 6337858652853235164"}
+{"group": "generated", "text": "Rename pkg6386.read4552090 to key82712128", "expected": "pkg6386.read4552090 rename key82712128", "actual": "pkg6386.read4552090 rename key82712128"}
+{"group": "generated", "text": "从pkg6386.read4552090提取函数key82712128", "expected": "pkg6386.read4552090 extract key82712128", "actual": "pkg6386.read4552090 extract key82712128"}
+{"group": "generated", "text": "Swap parameters 4 and 6 of pkg6386.read4552090", "expected": "pkg6386.read4552090 swap 4 6", "actual": "pkg6386.read4552090 swap 4 6"}
+{"group": "generated", "text": "Move pkg6386.read4552090 to key82712128", "expected": "pkg6386.read4552090 move key82712128", "actual": "pkg6386.read4552090 move key82712128"}
+{"group": "generated", "text": "Move pkg6386.read4552090 to key82712128; rename pkg6386.read4552090 to key82712128 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key82712128 to pkg6386.read4552090 with argument 6337858652853235164 and 6337858652853235165", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg6386.read4552090 改名为 key82712128；将 pkg6386.read4552090 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg5483.read4741447追加U64参数key89900565，调用时传入4735047528373109319。", "expected": "pkg5483.read4741447 add-param key89900565 4735047528373109319", "actual": "pkg5483.read4741447 add-param key89900565 4735047528373109319"}
+{"group": "generated", "text": "Rename pkg5483.read4741447 to key89900565", "expected": "pkg5483.read4741447 rename key89900565", "actual": "pkg5483.read4741447 rename key89900565"}
+{"group": "generated", "text": "从pkg5483.read4741447提取函数key89900565", "expected": "pkg5483.read4741447 extract key89900565", "actual": "pkg5483.read4741447 extract key89900565"}
+{"group": "generated", "text": "Swap parameters 5 and 6 of pkg5483.read4741447", "expected": "pkg5483.read4741447 swap 5 6", "actual": "pkg5483.read4741447 swap 5 6"}
+{"group": "generated", "text": "Move pkg5483.read4741447 to key89900565", "expected": "pkg5483.read4741447 move key89900565", "actual": "pkg5483.read4741447 move key89900565"}
+{"group": "generated", "text": "Move pkg5483.read4741447 to key89900565; rename pkg5483.read4741447 to key89900565 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key89900565 to pkg5483.read4741447 with argument 4735047528373109319 and 4735047528373109320", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg5483.read4741447 改名为 key89900565；将 pkg5483.read4741447 改名为 other", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "给pkg7323.read8582995追加U64参数key83422102，调用时传入7711454460675444403。", "expected": "pkg7323.read8582995 add-param key83422102 7711454460675444403", "actual": "pkg7323.read8582995 add-param key83422102 7711454460675444403"}
+{"group": "generated", "text": "Rename pkg7323.read8582995 to key83422102", "expected": "pkg7323.read8582995 rename key83422102", "actual": "pkg7323.read8582995 rename key83422102"}
+{"group": "generated", "text": "从pkg7323.read8582995提取函数key83422102", "expected": "pkg7323.read8582995 extract key83422102", "actual": "pkg7323.read8582995 extract key83422102"}
+{"group": "generated", "text": "Swap parameters 14 and 18 of pkg7323.read8582995", "expected": "pkg7323.read8582995 swap 14 18", "actual": "pkg7323.read8582995 swap 14 18"}
+{"group": "generated", "text": "Move pkg7323.read8582995 to key83422102", "expected": "pkg7323.read8582995 move key83422102", "actual": "pkg7323.read8582995 move key83422102"}
+{"group": "generated", "text": "Move pkg7323.read8582995 to key83422102; rename pkg7323.read8582995 to key83422102 or default", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "Add U64 parameter key83422102 to pkg7323.read8582995 with argument 7711454460675444403 and 7711454460675444404", "expected": "?", "actual": "?"}
+{"group": "generated", "text": "将 pkg7323.read8582995 改名为 key83422102；将 pkg7323.read8582995 改名为 other", "expected": "?", "actual": "?"}

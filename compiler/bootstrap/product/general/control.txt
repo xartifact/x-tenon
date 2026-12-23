@@ -1,0 +1,2 @@
+Six exact reference plans passed both snapshot and cold C checks
+Extra successes with a single Markdown fence only: [(('wide.jsonl', 'compose'), 2), (('wide.jsonl', 'single'), 1)]

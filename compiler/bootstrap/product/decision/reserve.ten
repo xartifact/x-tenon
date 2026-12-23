@@ -1,0 +1,1 @@
+module reserve pub fn share(amount: U64) -> U64 { return amount }

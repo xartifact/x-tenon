@@ -1,0 +1,6 @@
++ --extract plusThree identical
++ --move dest identical
++ --add-param mode 7 identical
+- --extract plusThree identical
+- --move dest identical
+- --add-param mode 7 identical

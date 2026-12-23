@@ -13,7 +13,7 @@ fn invoke(args: &[&str], exit: i32) -> Value {
 }
 #[test]
 fn no_backend_and_repeatable() {
-    let path = "baseline/demo.tenon";
+    let path = "baseline/demo.ten";
     let r = invoke(&["check", path], 0);
     assert_eq!(r, invoke(&["check", path, "--format", "json"], 0));
     assert_eq!(r["file"], path);
@@ -28,10 +28,10 @@ fn input_failures() {
     for (args, code) in [
         (vec![], "usage"),
         (
-            vec!["check", "baseline/demo.tenon", "--format", "xml"],
+            vec!["check", "baseline/demo.ten", "--format", "xml"],
             "usage",
         ),
-        (vec!["check", "baseline/missing.tenon"], "io"),
+        (vec!["check", "baseline/missing.ten"], "io"),
         (vec!["check", env!("CARGO_BIN_EXE_tenon")], "utf8"),
     ] {
         let r = invoke(&args, 3);
@@ -60,7 +60,7 @@ fn scopes_and_duplicate_locations() {
         ("return false", "type"),
         ("return 1+false", "type"),
         ("return 18446744073709551616", "range"),
-        ("var x=2 return x", "profile"),
+        ("val x=2 x=3 return x", "immutable"),
     ] {
         let r = check(&format!("module m fn f()->U64{{{body}}}"));
         assert_eq!(r["error"]["code"], code);
@@ -68,4 +68,28 @@ fn scopes_and_duplicate_locations() {
     }
     let r = check("module a fn f()->U64{return 1} fn f()->U64{return 2}");
     assert_eq!(r["error"]["related"]["start"], 12);
+}
+#[test]
+fn string_literal_without_a_target_is_rejected() {
+    let unused = check("module a fn f()->U64{val s=\"hi\" return 1}");
+    assert_eq!(unused["status"], "unsupported");
+    assert_eq!(unused["error"]["code"], "profile");
+    assert_eq!(unused["error"]["message"], "literal requires byte context");
+    assert!(unused.get("hir").is_none());
+    let used = check("module a fn f()->U64{val s=\"hi\" return byte(s,0)}");
+    assert_eq!(used["status"], "ok");
+    let values = used["hir"]["functions"][0]["values"].as_array().unwrap();
+    assert!(
+        values
+            .iter()
+            .any(|v| v["op"]["kind"] == "bytes" && v["op"]["text"] == "hi")
+    );
+}
+
+#[test]
+fn loop_body_cannot_prove_a_return_on_the_zero_trip_path() {
+    let r = check("module demo pub fn start() -> U64 { while true { return 2 } }");
+    assert_eq!(r["status"], "invalid");
+    assert_eq!(r["error"]["code"], "missing_return");
+    assert!(r["hir"].is_null());
 }

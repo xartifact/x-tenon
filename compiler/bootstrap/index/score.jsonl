@@ -1,0 +1,5 @@
+{"trial":1,"round":1,"suiteSize":16,"failure":{"error":{"code":"unknown","column":27,"line":146,"message":"unknown function","span":{"end":3631,"start":3630}},"bodyLine":8}}
+{"trial":1,"round":2,"suiteSize":16,"failure":{"input":"///","exit":0,"expected":"03000003","actual":"020100022f00000001"}}
+{"trial":2,"round":1,"suiteSize":16,"failure":{"input":"//\n//\nx","exit":0,"expected":"060102007800000001","actual":"030101002f000100012f010101007800000001"}}
+{"trial":2,"round":2,"suiteSize":16,"failure":null}
+{"trial":3,"round":1,"suiteSize":16,"failure":null}

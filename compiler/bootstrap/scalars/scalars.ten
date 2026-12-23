@@ -1,0 +1,759 @@
+module scalars
+import links
+import header
+import tree
+
+// 1 U64, 2 Bool, 3 Unit, 4 byte storage. 5/6/7 blame left/right/operator.
+fn binary(kind: U64, left: U64, right: U64, equality: Bool) -> U64 {
+    if kind == 5 {
+        if left != 1 { return 5 }
+        if right != 1 { return 6 }
+        return 1
+    }
+    if left != 1 {
+        if left != 2 { return 7 }
+        if equality == false { return 7 }
+    }
+    if left != right { return 6 }
+    return 2
+}
+
+fn errorAt(row: edit Bytes, code: U64, file: U64, at: U64) -> U64 {
+    val sent = links.emit(edit row, code, file, at, 0, 0)
+    return 0
+}
+
+fn fact(row: edit Bytes, file: U64, at: U64, ty: U64) {
+    val sent = links.emit(edit row, 0, file, at, 0, ty)
+}
+
+fn declared(src: read Bytes, at: U64) -> U64 {
+    val number = "U64"
+    val flag = "Bool"
+    val buffer = "Bytes"
+    if header.matches(src, at, number) { return 1 }
+    if header.matches(src, at, flag) { return 2 }
+    if header.matches(src, at, buffer) { return 4 }
+    return 0
+}
+
+// Modes: implicit, read, edit, take. Binding tags 6 and 7 are borrowed
+// parameters. Only 4 and 14 are owners, and only 7 and 14 are writable.
+fn permission(expected: U64, supplied: U64, binding: U64) -> U64 {
+    if expected != supplied {
+        if expected != 1 { return 18 }
+        if supplied != 0 { return 18 }
+    }
+    if expected == 1 { return 0 }
+    if binding == 0 { return 2 }
+    if binding == 14 { return 0 }
+    if expected == 2 {
+        if binding == 7 { return 0 }
+        return 14
+    }
+    if binding == 4 { return 0 }
+    return 19
+}
+
+fn mode(src: read Bytes, at: U64) -> U64 {
+    val readWord = "read"
+    val editWord = "edit"
+    val takeWord = "take"
+    if header.matches(src, at, readWord) { return 1 }
+    if header.matches(src, at, editWord) { return 2 }
+    if header.matches(src, at, takeWord) { return 3 }
+    return 0
+}
+
+// Six U32 words per source position. Declarations hold root and move
+// site. Expressions hold root, direct binding (if any), and access token.
+fn slot(at: U64) -> U64 {
+    val pair = at + at
+    val four = pair + pair
+    val twelve = four + four + four
+    return twelve + twelve
+}
+
+fn init(state: edit Bytes, at: U64, root: U64, direct: U64) {
+    val pos = slot(at)
+    tree.put(edit state, pos, root)
+    tree.put(edit state, pos + 4, direct)
+    tree.put(edit state, pos + 8, 0)
+    bounds(edit state, at, 0, 0)
+    tree.put(edit state, pos + 20, 0)
+}
+
+fn related(row: edit Bytes, code: U64, file: U64, at: U64, other: U64) -> U64 {
+    val sent = links.emit(edit row, code, file, at, file, other)
+    return 0
+}
+
+fn available(state: read Bytes, decl: U64, file: U64, at: U64, row: edit Bytes) -> Bool {
+    val root = tree.get(state, slot(decl))
+    if root == 0 { return true }
+    val exclusive = tree.get(state, slot(root) + 8)
+    if exclusive != 0 {
+        val clash = related(edit row, 21, file, at, exclusive)
+        return false
+    }
+    val prior = tree.get(state, slot(root) + 4)
+    if prior == 0 {
+        val write = conflict(state, decl, root)
+        if write == 0 { return true }
+        val issue = related(edit row, 21, file, write, at)
+        return false
+    }
+    if root == decl {
+        val bad = related(edit row, 20, file, at, prior)
+    } else {
+        val bad = related(edit row, 21, file, prior, at)
+    }
+    return false
+}
+
+fn loopIssue(kind: U64, outside: Bool, repeats: Bool, borrowed: Bool) -> U64 {
+    if outside == false { return 0 }
+    if repeats == false { return 0 }
+    if kind == 1 { return 22 }
+    if kind == 2 { if borrowed { return 2 } }
+    return 0
+}
+
+// A log entry is a kind byte plus root and source offsets. Offset zero in
+// state is reserved for the next free byte; offset four holds the log base.
+fn overlaps(lo: U64, hi: U64, index: U64) -> Bool {
+    if lo == 0 { return true }
+    if hi == 0 { return true }
+    if lo == hi { return false }
+    if index == 0 { return true }
+    if index < lo { return false }
+    return index < hi
+}
+
+fn conflict(state: read Bytes, decl: U64, root: U64) -> U64 {
+    if decl == root { return 0 }
+    val pos = slot(decl)
+    val since = tree.get(state, pos + 20)
+    var p = tree.get(state, 0)
+    while since < p {
+        p = p - 9
+        if byte(state, p) == 2 {
+            if tree.get(state, p + 1) == root {
+                val at = tree.get(state, p + 5)
+                if overlaps(tree.get(state, pos + 12), tree.get(state, pos + 16), tree.get(state, slot(at) + 20)) { return at }
+            }
+        }
+    }
+    return 0
+}
+
+// Encoded bounds and constant indices are biased by one. Zero is unknown.
+fn bounds(state: edit Bytes, at: U64, lo: U64, hi: U64) {
+    tree.put(edit state, slot(at) + 12, lo)
+    tree.put(edit state, slot(at) + 16, hi)
+}
+
+fn inherit(state: edit Bytes, at: U64, source: U64) {
+    val lo = tree.get(state, slot(source) + 12)
+    val hi = tree.get(state, slot(source) + 16)
+    bounds(edit state, at, lo, hi)
+}
+
+fn constant(src: read Bytes, at: U64) -> U64 {
+    val end = header.wordEnd(src, at)
+    var i = at
+    var value = 0
+    while i < end {
+        val pair = value + value
+        val four = pair + pair
+        value = four + four + pair + byte(src, i) - 48
+        if 4294967294 < value { return 0 }
+        i = i + 1
+    }
+    return value + 1
+}
+
+fn derive(state: edit Bytes, at: U64, parent: U64, left: U64, right: U64, op: U64) -> U64 {
+    val a = tree.get(state, slot(left) + 12)
+    val b = tree.get(state, slot(right) + 12)
+    if a == 0 { return 0 }
+    if b == 0 { return 0 }
+    if op == 4 {
+        val lo = tree.get(state, slot(parent) + 12)
+        val hi = tree.get(state, slot(parent) + 16)
+        if lo == 0 { return 0 }
+        if b < a { return 0 }
+        if hi < lo + b - 1 { return 0 }
+        bounds(edit state, at, lo + a - 1, lo + b - 1)
+    } else {
+        if op == 43 {
+            if a + b < 4294967297 { bounds(edit state, at, a + b - 1, 0) }
+        } else {
+            if b < a + 1 { bounds(edit state, at, a - b + 1, 0) }
+        }
+    }
+    return 0
+}
+
+fn event(state: edit Bytes, kind: U64, root: U64, at: U64) {
+    val next = tree.get(state, 0)
+    setByte(edit state, next, kind)
+    tree.put(edit state, next + 1, root)
+    tree.put(edit state, next + 5, at)
+    tree.put(edit state, 0, next + 9)
+}
+
+fn borrowedBefore(state: read Bytes, limit: U64, root: U64) -> Bool {
+    var p = tree.get(state, 4)
+    while p < limit {
+        if byte(state, p) == 3 {
+            if tree.get(state, p + 1) == root { return true }
+        }
+        p = p + 9
+    }
+    return false
+}
+
+// Restore entry state for the sibling path. A returning path contributes
+// no moves to the continuation. Scoped views die on either kind of exit.
+fn closePath(state: edit Bytes, begin: U64, rollback: Bool, discard: Bool) {
+    val end = tree.get(state, 0)
+    var p = begin
+    while p < end {
+        val kind = byte(state, p)
+        if kind == 3 { setByte(edit state, p, 0) }
+        if rollback {
+            if kind == 2 { setByte(edit state, p, 4) }
+            if kind == 1 {
+                val root = tree.get(state, p + 1)
+                tree.put(edit state, slot(root) + 4, 0)
+            }
+        }
+        p = p + 9
+    }
+    if discard { tree.put(edit state, 0, begin) }
+}
+
+fn mergeThen(state: edit Bytes, begin: U64, end: U64) {
+    // The earliest surviving then-site wins, including nested branches.
+    var p = end
+    while begin < p {
+        p = p - 9
+        if byte(state, p) == 4 { setByte(edit state, p, 2) }
+        if byte(state, p) == 1 {
+            val root = tree.get(state, p + 1)
+            val site = tree.get(state, p + 5)
+            tree.put(edit state, slot(root) + 4, site)
+        }
+    }
+}
+
+fn backEdge(state: read Bytes, start: U64, at: U64, file: U64, repeats: Bool, row: edit Bytes) -> U64 {
+    val end = tree.get(state, 0)
+    var p = start
+    var write = 0
+    var moved = 0
+    var decl = 0
+    while p < end {
+        val kind = byte(state, p)
+        val root = tree.get(state, p + 1)
+        val site = tree.get(state, p + 5)
+        var borrowed = false
+        if kind == 2 {
+            if root < at { borrowed = borrowedBefore(state, start, root) }
+        }
+        val issue = loopIssue(kind, root < at, repeats, borrowed)
+        if issue == 22 {
+            if moved == 0 { moved = site decl = root }
+            if site < moved { moved = site decl = root }
+        }
+        if issue == 2 {
+            if write == 0 { write = site }
+            if site < write { write = site }
+        }
+        p = p + 9
+    }
+    if moved != 0 { return links.emit(edit row, 22, file, moved, file, decl) }
+    if write != 0 { return links.emit(edit row, 2, file, write, file, at) }
+    return 0
+}
+
+fn transfer(state: edit Bytes, types: read Bytes, decl: U64, file: U64, at: U64, row: edit Bytes) -> U64 {
+    val ty = byte(types, decl)
+    if ty != 4 { if ty != 14 { return errorAt(edit row, 19, file, at) } }
+    if available(state, decl, file, at, edit row) == false { return 0 }
+    tree.put(edit state, slot(decl) + 4, at)
+    event(edit state, 1, decl, at)
+    return 4
+}
+
+fn argument(caller: read Bytes, file: U64, site: U64, expected: U64, ty: U64, actual: U64, types: read Bytes, operands: read Bytes, base: U64, pos: U64, state: edit Bytes, row: edit Bytes) -> Bool {
+    val start = slot(actual)
+    val token = tree.get(state, start + 8)
+    var supplied = 0
+    var blame = site
+    if token != 0 { supplied = mode(caller, token) blame = token }
+    val direct = tree.get(state, start + 4)
+    var binding = 0
+    if direct != 0 { binding = byte(types, direct) }
+    var code = 0
+    if expected == 0 {
+        if supplied != 0 { code = 18 }
+    } else {
+        code = permission(expected, supplied, binding)
+    }
+    if code == 18 { val bad = errorAt(edit row, 18, file, blame) return false }
+    if code == 2 { val bad = errorAt(edit row, 2, file, site) return false }
+    val found = byte(types, actual)
+    if ty != 4 {
+        if ty != found { val bad = errorAt(edit row, 13, file, actual) return false }
+        return true
+    }
+    if found < 4 { val bad = errorAt(edit row, 13, file, actual) return false }
+    if direct == 0 {
+        if found == 4 { val bad = errorAt(edit row, 13, file, actual) return false }
+    }
+    val root = tree.get(state, start)
+    var j = base
+    while j < pos {
+        val earlier = tree.get(operands, j)
+        if root != 0 {
+            if tree.get(state, slot(earlier)) == root {
+                val prefix = tree.get(state, slot(earlier) + 8)
+                var exclusive = 1 < supplied
+                if prefix != 0 { if 1 < mode(caller, prefix) { exclusive = true } }
+                if exclusive { val bad = related(edit row, 21, file, actual, earlier) return false }
+            }
+        }
+        j = j + 4
+    }
+    if code != 0 { val bad = errorAt(edit row, code, file, actual) return false }
+    return true
+}
+
+// The linker has already checked syntax and arity. Walk the signature
+// either to seed local parameters or to check a resolved call's arguments.
+fn signature(src: read Bytes, caller: read Bytes, name: U64, file: U64, site: U64, types: edit Bytes, operands: read Bytes, base: U64, seed: Bool, state: edit Bytes, row: edit Bytes) -> U64 {
+    val open = "("
+    val close = ")"
+    val comma = ","
+    val arrow = "->"
+    var i = header.next(src, name)
+    if header.matches(src, i, open) == false { return errorAt(edit row, 2, file, site) }
+    i = header.next(src, i)
+    var pos = base
+    while header.matches(src, i, close) == false {
+        val param = i
+        i = header.next(src, header.next(src, param))
+        val access = mode(src, i)
+        if access != 0 { i = header.next(src, i) }
+        val ty = declared(src, i)
+        if ty == 0 { return errorAt(edit row, 2, file, site) }
+        if seed {
+            var binding = ty
+            if access == 1 { binding = 6 }
+            if access == 2 { binding = 7 }
+            setByte(edit types, param, binding)
+            init(edit state, param, param, 0)
+            fact(edit row, file, param, binding)
+        } else {
+            val argAt = tree.get(operands, pos)
+            if argument(caller, file, site, access, ty, argAt, types, operands, base, pos, edit state, edit row) == false { return 0 }
+            pos = pos + 4
+        }
+        i = header.next(src, i)
+        if header.matches(src, i, comma) { i = header.next(src, i) }
+    }
+    // Transfer only after all argument checks succeed.
+    var j = base
+    while j < pos {
+        val at = tree.get(operands, j)
+        val token = tree.get(state, slot(at) + 8)
+        if token != 0 {
+            if 1 < mode(caller, token) {
+                val root = tree.get(state, slot(at))
+                if root != 0 { tree.put(edit state, slot(root) + 8, 0) }
+                if mode(caller, token) == 2 { event(edit state, 2, root, at) }
+            }
+            if mode(caller, token) == 3 {
+                val owner = tree.get(state, slot(at) + 4)
+                if transfer(edit state, types, owner, file, at, edit row) == 0 { return 0 }
+            }
+        }
+        j = j + 4
+    }
+    i = header.next(src, i)
+    if header.matches(src, i, arrow) == false { return 3 }
+    i = header.next(src, i)
+    val result = declared(src, i)
+    if result == 0 { return errorAt(edit row, 2, file, site) }
+    if result == 4 { return errorAt(edit row, 2, file, site) }
+    if byte(src, header.next(src, i)) != 123 { return errorAt(edit row, 2, file, site) }
+    return result
+}
+
+fn builtin(src: read Bytes, at: U64, file: U64, argAt: U64, types: read Bytes, state: read Bytes, row: edit Bytes) -> U64 {
+    val sizes = "arg zeros"
+    val argumentWord = "arg"
+    val token = tree.get(state, slot(argAt) + 8)
+    val length = "len"
+    val input = "read"
+    if header.contains(sizes, slice(src, at, header.wordEnd(src, at))) {
+        if token != 0 { return errorAt(edit row, 18, file, token) }
+        if header.matches(src, at, argumentWord) { if byte(types, argAt) == 1 { return 5 } }
+        if byte(types, argAt) != 1 { return errorAt(edit row, 13, file, argAt) }
+        return 4
+    }
+    if token != 0 { if mode(src, token) != 1 { return errorAt(edit row, 18, file, token) } }
+    if byte(types, argAt) < 4 { return errorAt(edit row, 13, file, argAt) }
+    if header.matches(src, at, length) { return 1 }
+    if header.matches(src, at, input) { return 4 }
+    return 3
+}
+
+pub fn numberFits(src: read Bytes, at: U64) -> Bool {
+    val limit = "18446744073709551615"
+    val end = header.wordEnd(src, at)
+    var i = at
+    while i < end {
+        if byte(src, i) != 48 {
+            if end - i < 20 { return true }
+            if 20 < end - i { return false }
+            var j = 0
+            while j < 20 {
+                if byte(src, i + j) < byte(limit, j) { return true }
+                if byte(limit, j) < byte(src, i + j) { return false }
+                j = j + 1
+            }
+            return true
+        }
+        i = i + 1
+    }
+    return true
+}
+
+fn value(pack: read Bytes, src: read Bytes, file: U64, nodes: read Bytes, i: U64, types: edit Bytes, operands: read Bytes, base: U64, state: edit Bytes, row: edit Bytes) -> U64 {
+    val kind = byte(nodes, i)
+    val at = tree.get(nodes, i + 2)
+    val origin = tree.get(nodes, i + 6)
+    init(edit state, at, 0, 0)
+    if kind == 9 { inherit(edit state, at, origin) return transfer(edit state, types, origin, file, at, edit row) }
+    if kind == 1 {
+        if byte(src, at) == 34 { bounds(edit state, at, 1, header.wordEnd(src, at) - at - 1) return 4 }
+        if byte(src, at) < 58 {
+            if numberFits(src, at) == false { return errorAt(edit row, 16, file, at) }
+            bounds(edit state, at, constant(src, at), 0)
+            return 1
+        }
+        val flags = "true false"
+        if header.contains(flags, slice(src, at, header.wordEnd(src, at))) { return 2 }
+        if available(state, origin, file, at, edit row) == false { return 0 }
+        val root = tree.get(state, slot(origin))
+        init(edit state, at, root, origin)
+        inherit(edit state, at, origin)
+        val bound = byte(types, origin)
+        if bound == 6 { return 4 }
+        if bound == 7 { return 4 }
+        if 10 < bound { return bound - 10 }
+        return bound
+    }
+    if kind == 2 {
+        if origin == 0 {
+            val argAt = tree.get(operands, base)
+            val ty = builtin(src, at, file, argAt, types, state, edit row)
+            if ty == 1 {
+                val lo = tree.get(state, slot(argAt) + 12)
+                val hi = tree.get(state, slot(argAt) + 16)
+                if hi != 0 { bounds(edit state, at, hi - lo + 1, 0) }
+            }
+            return ty
+        }
+        return signature(pack, src, origin, file, at, edit types, operands, base, false, edit state, edit row)
+    }
+    val left = tree.get(operands, base)
+    if kind < 5 {
+        val storage = byte(types, origin)
+        if storage < 4 { return errorAt(edit row, 13, file, at) }
+        if available(state, origin, file, at, edit row) == false { return 0 }
+        if byte(types, left) != 1 { return errorAt(edit row, 13, file, left) }
+        if kind == 3 { return 1 }
+        val hi = tree.get(operands, base + 4)
+        if byte(types, hi) != 1 { return errorAt(edit row, 13, file, hi) }
+        val root = tree.get(state, slot(origin))
+        init(edit state, at, root, 0)
+        val info = derive(edit state, at, origin, left, hi, 4)
+        return 5
+    }
+    val right = tree.get(operands, base + 4)
+    if kind == 5 { val info = derive(edit state, at, 0, left, right, byte(src, at)) }
+    val equal = "== !="
+    val ty = binary(kind, byte(types, left), byte(types, right), header.contains(equal, slice(src, at, origin)))
+    if ty == 5 { return errorAt(edit row, 13, file, left) }
+    if ty == 6 { return errorAt(edit row, 13, file, right) }
+    if ty == 7 { return errorAt(edit row, 13, file, at) }
+    return ty
+}
+
+fn statement(file: U64, nodes: read Bytes, mark: U64, types: edit Bytes, operands: read Bytes, result: U64, state: edit Bytes, row: edit Bytes) -> U64 {
+    val tag = byte(nodes, mark)
+    val at = tree.get(nodes, mark + 2)
+    val origin = tree.get(nodes, mark + 6)
+    if tag == 19 {
+        if transfer(edit state, types, origin, file, at, edit row) == 0 { return byte(row, 0) }
+        return 0
+    }
+    val site = tree.get(operands, 0)
+    val ty = byte(types, site)
+    if tag < 12 {
+        val direct = tree.get(state, slot(site) + 4)
+        if ty == 4 {
+            if direct != 0 { return links.emit(edit row, 2, file, site, 0, 0) }
+        }
+        var root = tree.get(state, slot(site))
+        if ty < 4 { root = 0 }
+        if ty == 4 { root = at }
+        init(edit state, at, root, 0)
+        if tag == 10 { inherit(edit state, at, site) }
+        if tag == 11 { if ty == 4 { inherit(edit state, at, site) } }
+        if ty == 5 {
+            event(edit state, 3, root, at)
+            val since = tree.get(state, 0)
+            tree.put(edit state, slot(at) + 20, since)
+        }
+        if tag == 11 {
+            if ty == 5 { return links.emit(edit row, 2, file, at, 0, 0) }
+            if ty == 3 { return links.emit(edit row, 2, file, at, 0, 0) }
+            val mutable = ty + 10
+            setByte(edit types, at, mutable)
+        } else {
+            setByte(edit types, at, ty)
+        }
+        fact(edit row, file, at, ty)
+        return 0
+    }
+    var expected = 2
+    if tag == 12 {
+        val binding = byte(types, origin)
+        if binding == 7 { return links.emit(edit row, 2, file, at, 0, 0) }
+        if binding < 10 { return links.emit(edit row, 14, file, at, file, origin) }
+        if binding == 14 { return links.emit(edit row, 2, file, at, 0, 0) }
+        expected = binding - 10
+    }
+    if tag == 13 { expected = result }
+    if tag == 17 { expected = 3 }
+    if tag == 18 {
+        val binding = byte(types, origin)
+        if binding < 4 { return links.emit(edit row, 13, file, at, 0, 0) }
+        if available(state, origin, file, at, edit row) == false { return byte(row, 0) }
+        if binding != 14 {
+            if binding != 7 { return links.emit(edit row, 14, file, at, file, origin) }
+        }
+        if ty != 1 { return links.emit(edit row, 13, file, site, 0, 0) }
+        val item = tree.get(operands, 4)
+        if byte(types, item) != 1 { return links.emit(edit row, 13, file, item, 0, 0) }
+        val position = tree.get(state, slot(site) + 12)
+        tree.put(edit state, slot(at) + 20, position)
+        event(edit state, 2, origin, at)
+        return 0
+    }
+    if expected != ty { return links.emit(edit row, 13, file, site, 0, 0) }
+    return 0
+}
+
+// A direct byte source can be disjoint. Its index still runs under the edit.
+fn duringWrite(state: read Bytes, nodes: read Bytes, mark: U64, i: U64, operands: read Bytes, file: U64, row: edit Bytes) -> U64 {
+    val kind = byte(nodes, i)
+    val site = tree.get(nodes, i + 2)
+    var source = tree.get(nodes, i + 6)
+    if kind == 1 {
+        source = tree.get(state, slot(site) + 4)
+    } else {
+        if kind != 3 { if kind != 4 { return 0 } }
+    }
+    if source == 0 { return 0 }
+    if tree.get(state, slot(source)) != tree.get(nodes, mark + 6) { return 0 }
+    val dst = tree.get(nodes, mark + 2)
+    if kind == 3 {
+        if 9 < byte(nodes, i + 10) {
+            val pos = slot(source)
+            val index = tree.get(state, slot(tree.get(operands, 0)) + 12)
+            if overlaps(tree.get(state, pos + 12), tree.get(state, pos + 16), index) {
+                return links.emit(edit row, 21, file, dst, file, site)
+            }
+            return 0
+        }
+    }
+    return links.emit(edit row, 21, file, site, file, dst)
+}
+
+fn frameAt(depth: U64) -> U64 {
+    val pair = depth + depth
+    val four = pair + pair
+    val eight = four + four
+    return 64 + eight + eight
+}
+
+// Each block records its opener and whether all paths have returned.
+// An else inherits the return bit of the immediately preceding then block.
+fn body(pack: read Bytes, src: read Bytes, file: U64, name: U64, nodes: read Bytes, types: edit Bytes, operands: edit Bytes, flow: edit Bytes, state: edit Bytes, row: edit Bytes) -> U64 {
+    val logStart = tree.get(state, 4)
+    tree.put(edit state, 0, logStart)
+    val result = signature(src, src, name, file, name, edit types, operands, 0, true, edit state, edit row)
+    if result == 0 { return byte(row, 0) }
+    val end = tree.get(nodes, 5)
+    var i = 13
+    var depth = 0
+    var opener = 0
+    var returned = 0
+    var lastReturn = 0
+    while i < end {
+        val mark = i
+        val tag = byte(nodes, i)
+        i = i + 10
+        if tag == 20 {
+            val frame = frameAt(depth)
+            val checkpoint = tree.get(state, 0)
+            if opener != 16 { tree.put(edit flow, frame, checkpoint) }
+            tree.put(edit flow, frame + 4, checkpoint)
+            if opener == 16 { if returned == 0 { opener = 23 } }
+            setByte(edit flow, depth, opener)
+            setByte(edit flow, depth + 32, 0)
+            depth = depth + 1
+        } else {
+            if tag == 21 {
+                depth = depth - 1
+                returned = byte(flow, depth + 32)
+                val frame = frameAt(depth)
+                val kind = byte(flow, depth)
+                val begin = tree.get(flow, frame)
+                val checkpoint = tree.get(flow, frame + 4)
+                var sibling = false
+                if kind == 14 { sibling = byte(nodes, i) == 16 }
+                if kind == 15 {
+                    val head = tree.get(flow, frame + 8)
+                    val issue = backEdge(state, head, tree.get(flow, frame + 12), file, returned == 0, edit row)
+                    if issue != 0 { return issue }
+                }
+                var rollback = returned == 1
+                if sibling { rollback = true }
+                closePath(edit state, checkpoint, rollback, returned == 1)
+                if kind == 23 { mergeThen(edit state, begin, checkpoint) }
+                if kind == 16 {
+                    if returned == 1 { setByte(edit flow, depth + 31, 1) }
+                }
+            } else {
+                if byte(flow, depth + 31) == 1 { return links.emit(edit row, 17, file, lastReturn, 0, 0) }
+                if tag == 15 {
+                    val frame = frameAt(depth)
+                    tree.put(edit flow, frame + 8, tree.get(state, 0))
+                    tree.put(edit flow, frame + 12, tree.get(nodes, mark + 2))
+                }
+                opener = tag
+                if tag != 16 {
+                    var top = 0
+                    // The closing brace always terminates the final expression.
+                    while byte(nodes, i) < 10 {
+                        val kind = byte(nodes, i)
+                        if kind == 7 {
+                            val actual = tree.get(operands, top - 4)
+                            val token = tree.get(nodes, i + 2)
+                            tree.put(edit state, slot(actual) + 8, token)
+                            // Reserve the root before evaluating subsequent arguments,
+                            // including reads nested inside scalar subexpressions.
+                            if 1 < mode(src, token) {
+                                val root = tree.get(state, slot(actual))
+                                if root != 0 { tree.put(edit state, slot(root) + 8, actual) }
+                            }
+                        } else {
+                            val n = byte(nodes, i + 1)
+                            val pair = n + n
+                            top = top - pair - pair
+                            val ty = value(pack, src, file, nodes, i, edit types, operands, top, edit state, edit row)
+                            if ty == 0 { return byte(row, 0) }
+                            val site = tree.get(nodes, i + 2)
+                            if tag == 18 {
+                                val issue = duringWrite(state, nodes, mark, i, operands, file, edit row)
+                                if issue != 0 { return issue }
+                            }
+                            setByte(edit types, site, ty)
+                            tree.put(edit operands, top, site)
+                            top = top + 4
+                            var report = true
+                            if kind == 1 { report = header.identifier(src, site) == false }
+                            if report { fact(edit row, file, site, ty) }
+                        }
+                        i = i + 10
+                    }
+                    val status = statement(file, nodes, mark, edit types, operands, result, edit state, edit row)
+                    if status != 0 { return status }
+                    if tag == 13 {
+                        lastReturn = tree.get(nodes, mark + 2)
+                        setByte(edit flow, depth + 31, 1)
+                    }
+                }
+            }
+        }
+    }
+    if result != 3 {
+        if returned == 0 { return links.emit(edit row, 15, file, name, 0, 0) }
+    }
+    return 0
+}
+
+pub fn start() -> U64 {
+    val pack = read(arg(0))
+    if 1048576 < len(pack) { return 3 }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = links.prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(592)
+    var types = zeros(longest)
+    var state = zeros(slot(longest) + four + 16)
+    tree.put(edit state, 4, slot(longest))
+    var slot = 1
+    while slot < end {
+        val code = links.checkBody(pack, slice(index, 0, end), slot, edit nodes, edit table, edit stack, edit row, true)
+        if code != 0 { return code }
+        val file = tree.get(index, slot)
+        val name = tree.get(index, slot + 4) - file
+        val src = slice(pack, file, file + tree.get(pack, file - 4))
+        val failure = body(pack, src, file, name, nodes, edit types, edit table, edit stack, edit state, edit row)
+        if failure != 0 { return failure }
+        slot = slot + 13
+    }
+    return 0
+}
+
+// Linked function with byte literals, local writes and file input.
+pub fn standalone(pack: read Bytes, src: read Bytes, name: U64, nodes: read Bytes, operands: edit Bytes, types: edit Bytes) -> U64 {
+    val end = tree.get(nodes, 5)
+    var i = 13
+    while i < end {
+        val tag = byte(nodes, i)
+        if tag < 10 {
+            if 7 < tag { return 2 }
+            if tag == 2 {
+                if tree.get(nodes, i + 6) == 0 {
+                    val allowed = "arg len read stdout stderr zeros"
+                    val at = tree.get(nodes, i + 2)
+                    if header.contains(allowed, slice(src, at, header.wordEnd(src, at))) == false { return 2 }
+                }
+            }
+        }
+        if tag == 19 { return 2 }
+        i = i + 10
+    }
+    var row = zeros(17)
+    var flow = zeros(592)
+    val pair = len(src) + len(src)
+    var state = zeros(slot(len(src)) + pair + pair + 16)
+    tree.put(edit state, 4, slot(len(src)))
+    return body(pack, src, 0, name, nodes, edit types, edit operands, edit flow, edit state, edit row)
+}

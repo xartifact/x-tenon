@@ -14,7 +14,7 @@ pub fn choose(a: read Bytes, b: read Bytes, flag: Bool) -> view Bytes from a | b
 }
 ```
 
-调用 `choose` 只返回一个区间。静态上，两个输入都必须活到该结果及其派生视图的最后一次使用。即使传入常量条件，也不需要看函数体或猜测分支。只需其中一个来源的 API 应尽量收窄声明，例如 [window](../program/views/sections.tenon) 的 `from data` 使[调用者](../program/views/app.tenon)可以在读结果之前立即修改 aux。
+调用 `choose` 只返回一个区间。静态上，两个输入都必须活到该结果及其派生视图的最后一次使用。即使传入常量条件，也不需要看函数体或猜测分支。只需其中一个来源的 API 应尽量收窄声明，例如 [window](../program/views/sections.ten) 的 `from data` 使[调用者](../program/views/app.ten)可以在读结果之前立即修改 aux。
 
 ## 为什么选择这种简化
 
@@ -54,7 +54,7 @@ pub fn choose(a: read Bytes, b: read Bytes, flag: Bool) -> view Bytes from a | b
 
 ```bash
 bash verify.sh
-bun views/report.ts views/app.tenon views/sections.tenon
+bun views/report.ts views/app.ten views/sections.ten
 bash views/proxy.sh
 # 以下两行会调用 pi
 trial=$(mktemp)

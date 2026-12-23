@@ -1,0 +1,210 @@
+module transform
+import tree
+import facts
+import lexer
+import header
+import links
+
+// All coordinates refer to the immutable raw pack. Payloads immediately
+// follow their 17-byte record and can consist of multiple source slices.
+fn replace(row: edit Bytes, lo: U64, hi: U64, size: U64) {
+    val sent = links.emit(edit row, 3, lo, hi, size, 0)
+}
+
+fn extract(src: read Bytes, file: U64, name: U64, param: U64, expr: U64, stop: U64, helper: read Bytes, row: edit Bytes) {
+    val open = "("
+    val middle = ") }"
+    val label = "fn "
+    var newline = zeros(1)
+    setByte(edit newline, 0, 10)
+    val argEnd = header.wordEnd(src, param)
+    val tail = header.wordEnd(src, name)
+    val prefix = "return "
+    val local = "val"
+    val wrap = header.matches(src, expr, local)
+    var size = len(helper) + len(helper) + 8 + argEnd - param + stop - tail
+    if wrap { size = size + len(prefix) }
+    replace(edit row, file + expr, file + stop, size)
+    if wrap { stdout(prefix) }
+    stdout(helper)
+    stdout(open)
+    stdout(slice(src, param, argEnd))
+    stdout(middle)
+    stdout(newline)
+    stdout(label)
+    stdout(helper)
+    stdout(slice(src, tail, stop))
+}
+
+fn moduleEnd(pack: read Bytes, value: read Bytes) -> U64 {
+    var p = 0
+    while p < len(pack) {
+        val end = p + 4 + tree.get(pack, p)
+        val src = slice(pack, p + 4, end)
+        if header.matches(src, header.next(src, lexer.skip(src, 0)), value) { return end }
+        p = end
+    }
+    return 0
+}
+
+fn moveDecl(pack: read Bytes, src: read Bytes, file: U64, name: U64, stop: U64, value: read Bytes, row: edit Bytes) -> U64 {
+    val dest = moduleEnd(pack, value)
+    if dest == 0 { return 25 }
+    if dest == file + len(src) { return 25 }
+    val visible = "pub"
+    var begin = lexer.skip(src, 0)
+    while begin < name {
+        if header.matches(src, begin, visible) {
+            if header.next(src, header.next(src, begin)) == name {
+                var lf = zeros(1)
+                setByte(edit lf, 0, 10)
+                replace(edit row, file + begin, file + stop, 0)
+                replace(edit row, dest, dest, stop - begin + 2)
+                stdout(lf)
+                stdout(slice(src, begin, stop))
+                stdout(lf)
+                return 0
+            }
+        }
+        begin = header.next(src, begin)
+    }
+    return 25
+}
+
+fn migrate(src: read Bytes, file: U64, site: U64, width: U64, value: read Bytes, num: read Bytes, moving: Bool, row: edit Bytes) -> U64 {
+    if moving {
+        if site < 2 { return 25 }
+        if byte(src, site - 1) != 46 { return 25 }
+        if site < width + 1 { return 25 }
+        val start = site - 1 - width
+        if header.wordEnd(src, start) != site - 1 { return 25 }
+        replace(edit row, file + start, file + site - 1, len(value))
+        stdout(value)
+        return 0
+    }
+    val argAt = header.next(src, header.next(src, site))
+    val close = ")"
+    if header.matches(src, header.next(src, argAt), close) == false { return 25 }
+    val at = file + header.wordEnd(src, argAt)
+    val comma = ", "
+    replace(edit row, at, at, len(num) + 2)
+    stdout(comma)
+    stdout(num)
+    return 0
+}
+
+// Resolve every call using declaration identity, including forward references.
+fn callers(pack: read Bytes, index: read Bytes, longest: U64, target: U64, width: U64, value: read Bytes, num: read Bytes, moving: Bool, row: edit Bytes) -> U64 {
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    var slot = 1
+    while slot < len(index) {
+        val file = tree.get(index, slot)
+        val src = slice(pack, file, file + tree.get(pack, file - 4))
+        val code = links.checkBody(pack, index, slot, edit nodes, edit table, edit stack, edit row, true)
+        if code != 0 { return code }
+        var i = 13
+        while i < tree.get(nodes, 5) {
+            val tag = byte(nodes, i)
+            var call = tag == 2
+            if tag == 8 { call = true }
+            if call {
+                if tree.get(nodes, i + 6) == target {
+                    val status = migrate(src, file, tree.get(nodes, i + 2), width, value, num, moving, edit row)
+                    if status != 0 { return status }
+                }
+            }
+            i = i + 10
+        }
+        slot = slot + 13
+    }
+    return 0
+}
+
+fn decimal(num: read Bytes) -> Bool {
+    if len(num) == 0 { return false }
+    if 19 < len(num) { return false }
+    if 1 < len(num) { if byte(num, 0) == 48 { return false } }
+    var i = 0
+    while i < len(num) {
+        if byte(num, i) < 48 { return false }
+        if 57 < byte(num, i) { return false }
+        i = i + 1
+    }
+    return true
+}
+
+fn targetPlan(pack: read Bytes, index: read Bytes, slot: U64, op: read Bytes, value: read Bytes, num: read Bytes, hint: U64, row: edit Bytes) -> U64 {
+    val extraction = "--extract"
+    if byte(index, slot + 12) == 0 {
+        if header.equal(op, extraction) == false { return 25 }
+    }
+    if tree.get(index, slot + 8) != 1 { return 25 }
+    val file = tree.get(index, slot)
+    val src = slice(pack, file, file + tree.get(pack, file - 4))
+    val name = tree.get(index, slot + 4) - file
+    val entry = "start"
+    if header.matches(src, name, entry) { return 25 }
+    val param = header.next(src, header.next(src, name))
+    if header.matches(src, param, value) { return 25 }
+    val longest = tree.get(row, 5)
+    val moveOp = "--move"
+    val moving = header.equal(op, moveOp)
+    var stop = hint
+    if stop == 0 { stop = facts.closure(pack, index, longest, file + name, moving, edit row) }
+    if stop == 0 { return 25 }
+    val ty = facts.inputEnd(src, param)
+    val result = header.next(src, header.next(src, header.next(src, ty)))
+    val first = header.next(src, header.next(src, result))
+    var expr = first
+    val ret = "return"
+    if header.matches(src, first, ret) { expr = header.next(src, first) }
+    if header.equal(op, extraction) {
+        extract(src, file, name, param, expr, stop, value, edit row)
+        return 0
+    }
+    if moving {
+        val status = moveDecl(pack, src, file, name, stop, value, edit row)
+        if status != 0 { return status }
+    } else {
+        val addition = "--add-param"
+        if header.equal(op, addition) == false { return 25 }
+        if decimal(num) == false { return 25 }
+        val comma = ", "
+        val suffix = ": U64"
+        val at = file + header.wordEnd(src, ty)
+        replace(edit row, at, at, len(value) + 7)
+        stdout(comma)
+        stdout(value)
+        stdout(suffix)
+    }
+    val mod = header.next(src, lexer.skip(src, 0))
+    val width = header.wordEnd(src, mod) - mod
+    return callers(pack, index, longest, file + name, width, value, num, moving, edit row)
+}
+
+pub fn plan(pack: read Bytes, target: U64, op: read Bytes, value: read Bytes, num: read Bytes, hint: U64) -> U64 {
+    if 128 < len(value) { return 25 }
+    if header.identifier(value, 0) == false { return 25 }
+    if header.wordEnd(value, 0) != len(value) { return 25 }
+    val entry = "start"
+    if header.equal(value, entry) { return 25 }
+    val builtins = "arg read len slice zeros stdout stderr byte setByte moveBytes"
+    if header.contains(builtins, value) { return 25 }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val code = links.prepare(pack, edit index, edit row)
+    if code != 0 { return code }
+    val end = tree.get(row, 1)
+    var slot = 1
+    while slot < end {
+        if tree.get(index, slot + 4) == target {
+            return targetPlan(pack, slice(index, 0, end), slot, op, value, num, hint, edit row)
+        }
+        slot = slot + 13
+    }
+    return 25
+}

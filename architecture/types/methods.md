@@ -1,6 +1,6 @@
 # Phase 2F · 点调用、扩展与访问权限
 
-PROD-034 · US-627 · TASK-1891 / TASK-1892 · ADR-046 proposed · [拟议条文](methods.json) · [前一轮数据建模](README.md) · [可执行示例](../program/examples/methods.tenon) · [回归](../program/methods.test.ts)
+PROD-034 · US-627 · TASK-1891 / TASK-1892 · ADR-046 proposed · [拟议条文](methods.json) · [前一轮数据建模](README.md) · [可执行示例](../program/examples/methods.ten) · [回归](../program/methods.test.ts)
 
 本页记录全显式基线。[ADR-047 默认只读实验](default-read.md)修订接收者省略与模块同名规则，旧策略可通过检查器的 `--explicit` 对照。
 
@@ -76,8 +76,8 @@ fn position<T: Indexed>(x: read T) -> U64 { return read x.index() }
 ```bash
 bash probes/run.sh
 cd ../program
-bun run.ts methods.main examples/methods.tenon
-bun check.ts examples/methods.tenon
+bun run.ts methods.main examples/methods.ten
+bun check.ts examples/methods.ten
 bun test methods.test.ts
 bash verify.sh
 ```

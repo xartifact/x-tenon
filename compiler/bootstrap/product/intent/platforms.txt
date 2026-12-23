@@ -1,0 +1,10 @@
+macOS-arm64
+kit: identical rebuilt CLI, six resolved expr.node calls across two files
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+2: migrated compiler fixed point and original C reproduced
+Linux-x86_64
+kit: identical rebuilt CLI, six resolved expr.node calls across two files
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+2: migrated compiler fixed point and original C reproduced

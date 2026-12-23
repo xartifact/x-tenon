@@ -103,7 +103,7 @@ export function reviewFailures(
 }
 if (import.meta.main) {
   const [base, candidate, ...shared] = Bun.argv.slice(2);
-  if (!candidate) throw Error("usage: bun review.ts before.tenon after.tenon [shared.tenon ...]");
+  if (!candidate) throw Error("usage: bun review.ts before.ten after.ten [shared.ten ...]");
   const files: Record<string, string> = Object.create(null);
   for (const file of shared) files[file] = await Bun.file(file).text();
   const r = reviewFailures(

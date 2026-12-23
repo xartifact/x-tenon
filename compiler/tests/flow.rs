@@ -1,5 +1,5 @@
 use tenon::{Snapshot, Status};
-const DEMO: &str = include_str!("../flow/demo.tenon");
+const DEMO: &str = include_str!("../flow/demo.ten");
 fn source(body: &str) -> String {
     format!("module flow pub fn start()->U64{{var x=\"AB\" val v=slice(x,0,1) {body}}}")
 }
@@ -101,7 +101,7 @@ fn trace_has_no_normal_build_cost() {
 fn native_nested_control() {
     use std::{fs, process::Command};
     let tmp = tempfile::tempdir().unwrap();
-    let path = tmp.path().join("test.tenon");
+    let path = tmp.path().join("test.ten");
     let exe = tmp.path().join("test");
     let nested = r#"val y="a" val tag=byte(y,0)
  if tag < 99 {

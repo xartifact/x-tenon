@@ -1,0 +1,9 @@
+rates inputs=0,59,60,61,255 failures=0/0 (auto/all)
+trial inputs=0,7,8,9,13,14,15,255 failures=0/0 (auto/all)
+edges inputs=0,1,2,254,255 failures=0/0 (auto/all)
+early inputs=0,58,59,60,255 failures=1/1 (auto/all)
+late inputs=0,60,61,62,255 failures=1/1 (auto/all)
+zero inputs=0,7,8,9,13,14,15,255 failures=4/7 (auto/all)
+hidden inputs=0,255 failures=0/1 (auto/all)
+2ccd8576b08a56b31de3a71667bbc1074277e619227d1a8d5e2ef237dc6fa5c2  samples
+1698e8c895c8531e390edfd85fc47de4ec56808f8d3c7c5f65762472545d1cf1  full

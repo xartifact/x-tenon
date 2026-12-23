@@ -1,8 +1,8 @@
+import { replayPrompt } from "../agent/archive";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { revision } from "../../architecture/program/frontend/tasks";
 import { checkFiles } from "../../architecture/program/frontend/check";
 import {
   reader,
@@ -84,14 +84,14 @@ try {
   write("scale", source("scale"));
   console.log(JSON.stringify({ reference: scenarios(reader) }));
   for (const row of trials) {
-    assert.deepEqual(row.revision, revision);
+    replayPrompt(row.revision);
     assert(
       row.loaded &&
         row.provider === "x-herald" &&
         row.model === "Small" &&
         row.thinking === "high",
     );
-    assert.equal(row.prompt, prompt);
+    assert.equal(row.prompt, replayPrompt(row.revision, prompt));
     const answer = JSON.parse(row.answer);
     assert.deepEqual(Object.keys(answer), ["reader"]);
     const text = answer.reader;

@@ -7,7 +7,7 @@
 从 x-tenon 根目录运行。必须同时提供所有依赖模块，文件顺序不影响解析。无需选择接收者策略或指定入口函数来切换检查器。
 
 ```bash
-bun check.ts architecture/program/frontend/app.tenon architecture/program/frontend/lib.tenon
+bun check.ts architecture/program/frontend/app.ten architecture/program/frontend/lib.ten
 ```
 
 [根入口](../../check.ts)输出 JSON。[示例报告](../program/frontend/example.json)中的 signatures 展示规范化签名，interfaces 展示具体检查器的语义摘要或分支轨迹。输入文件名和模块名允许不同，按源码中的模块声明链接。
@@ -21,7 +21,7 @@ bun check.ts architecture/program/frontend/app.tenon architecture/program/fronte
 
 ## 只写一次 view
 
-[库示例](../program/frontend/lib.tenon)同时构造直接借用记录与包装后的借用结果。
+[库示例](../program/frontend/lib.ten)同时构造直接借用记录与包装后的借用结果。
 
 ```tenon
 pub view struct Pair { head: Bytes, tail: Bytes }
@@ -33,7 +33,7 @@ pub fn make(x: read Bytes, y: read Bytes) -> Pair from (head: x, tail: y) {
 
 - 记录声明决定是否持有借用。即使类型声明在函数后面，返回 Pair 时也必须检查字段来源。旧的 `-> view Pair` 仍通过，产生 redundant_view 和替换建议。旧签名和新签名的规范化输出、实际字段编号及借用轨迹必须相同。
 - 普通 Bytes 可能拥有存储。直接借用返回仍写 `-> view Bytes`。未实现的拥有型 Bytes 返回会报告 unsupported，写 `-> Bytes from x` 则违反契约规则。
-- lookup 用 `ok(some(make(right, left)))` 包装结果。make 的 tail 依赖第二个形参，故在 lookup 中依赖 left。[调用者](../program/frontend/app.tenon)可以先消费 right，再选择 tail 或 spare。交换实参而遗漏契约变更会触发 field_origin。扩大 tail 的来源会让原先的提前释放触发 conflict。
+- lookup 用 `ok(some(make(right, left)))` 包装结果。make 的 tail 依赖第二个形参，故在 lookup 中依赖 left。[调用者](../program/frontend/app.ten)可以先消费 right，再选择 tail 或 spare。交换实参而遗漏契约变更会触发 field_origin。扩大 tail 的来源会让原先的提前释放触发 conflict。
 
 本轮没有删除形参 read、显式 edit、take 或裸字节返回的 view。这些标记仍传达无法单靠类型名称判断的权限。
 

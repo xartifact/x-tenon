@@ -1,0 +1,235 @@
+module header
+import lexer
+
+pub fn equal(a: read Bytes, b: read Bytes) -> Bool {
+    if len(a) != len(b) { return false }
+    var i = 0
+    while i < len(a) {
+        if byte(a, i) != byte(b, i) { return false }
+        i = i + 1
+    }
+    return true
+}
+
+pub fn contains(list: read Bytes, target: read Bytes) -> Bool {
+    var i = lexer.skip(list, 0)
+    while i < len(list) {
+        val end = lexer.tokenEnd(list, i)
+        if equal(slice(list, i, end), target) { return true }
+        i = lexer.skip(list, end)
+    }
+    return false
+}
+
+pub fn wordEnd(src: read Bytes, at: U64) -> U64 {
+    if at == len(src) { return at }
+    return lexer.tokenEnd(src, at)
+}
+
+pub fn next(src: read Bytes, at: U64) -> U64 {
+    return lexer.skip(src, wordEnd(src, at))
+}
+
+pub fn matches(src: read Bytes, at: U64, target: read Bytes) -> Bool {
+    return equal(slice(src, at, wordEnd(src, at)), target)
+}
+
+pub fn identifier(src: read Bytes, at: U64) -> Bool {
+    if at == len(src) { return false }
+    val first = byte(src, at)
+    if first < 97 { return false }
+    if 122 < first { return false }
+    val reserved = "module import use pub fn val var let if else while return match read edit take try catch panic true false some none ok err struct enum trait impl for from view"
+    return contains(reserved, slice(src, at, wordEnd(src, at))) == false
+}
+
+fn boundary(src: read Bytes, at: U64) -> Bool {
+    if at == len(src) { return true }
+    val starters = "use pub impl fn"
+    return contains(starters, slice(src, at, wordEnd(src, at)))
+}
+
+// Both the validated prefix and the public-method inventory use four tokens per entry.
+fn activated(list: read Bytes, owner: read Bytes, member: read Bytes) -> Bool {
+    var cursor = lexer.skip(list, 0)
+    while cursor < len(list) {
+        val dep = next(list, cursor)
+        val method = next(list, next(list, dep))
+        if matches(list, dep, owner) {
+            if matches(list, method, member) { return true }
+        }
+        cursor = next(list, method)
+    }
+    return false
+}
+
+// Publish only after validation. The final empty span is the next parser's cursor.
+fn publish(src: read Bytes, name: U64, uses: U64, stop: U64) {
+    var at = name
+    var previous = 0
+    var last = 0
+    while at < stop {
+        val end = wordEnd(src, at)
+        lexer.emit(src, last, previous, at, end)
+        last = at
+        previous = end
+        at = lexer.skip(src, end)
+        if at < uses {
+            at = next(src, at)
+        } else {
+            // Retain the use keyword as a separator, omit the dot.
+            if at < stop {
+                val dot = "."
+                if matches(src, at, dot) { at = next(src, at) }
+            }
+        }
+    }
+    lexer.emit(src, last, previous, stop, stop)
+}
+
+fn reject(src: read Bytes, at: U64, message: read Bytes) -> U64 {
+    stderr(message)
+    lexer.emit(src, 0, 0, at, wordEnd(src, at))
+    return 1
+}
+
+fn parse(src: read Bytes, available: read Bytes, exports: read Bytes, extend: Bool) -> U64 {
+    val intro = "module"
+    val dependency = "import"
+    val first = lexer.skip(src, 0)
+    if matches(src, first, intro) == false {
+        val missing = "grammar: expected module"
+        return reject(src, first, missing)
+    }
+    val name = next(src, first)
+    val invalid = "grammar: expected lowercase identifier"
+    if identifier(src, name) == false { return reject(src, name, invalid) }
+    val owner = slice(src, name, wordEnd(src, name))
+    val begin = next(src, name)
+    var at = begin
+    while matches(src, at, dependency) {
+        val dep = next(src, at)
+        if identifier(src, dep) == false { return reject(src, dep, invalid) }
+        at = next(src, dep)
+    }
+    val uses = at
+    if extend {
+        val activation = "use"
+        val dot = "."
+        while matches(src, at, activation) {
+            val dep = next(src, at)
+            if identifier(src, dep) == false { return reject(src, dep, invalid) }
+            val separator = next(src, dep)
+            if matches(src, separator, dot) == false {
+                val missingDot = "grammar: expected ."
+                return reject(src, separator, missingDot)
+            }
+            val member = next(src, separator)
+            if identifier(src, member) == false { return reject(src, member, invalid) }
+            at = next(src, member)
+        }
+        if matches(src, at, dependency) {
+            val late = "profile: outside the current compiler subset"
+            return reject(src, at, late)
+        }
+    }
+    if boundary(src, at) == false {
+        val data = "struct view enum"
+        if contains(data, slice(src, at, wordEnd(src, at))) {
+            val visibility = "grammar: data declarations require pub"
+            return reject(src, at, visibility)
+        }
+        val protocolName = "trait"
+        if matches(src, at, protocolName) {
+            val unsupported = "profile: outside the current compiler subset"
+            return reject(src, at, unsupported)
+        }
+        val unexpected = "grammar: expected fn"
+        return reject(src, at, unexpected)
+    }
+
+    // Resolve in source order only after the whole header is syntactically valid.
+    if contains(available, owner) {
+        val conflict = "duplicate_module: duplicate module"
+        return reject(src, name, conflict)
+    }
+    var cursor = begin
+    while cursor < uses {
+        val pos = next(src, cursor)
+        val end = wordEnd(src, pos)
+        val imported = slice(src, pos, end)
+        if equal(owner, imported) {
+            val recursive = "import: self import"
+            return reject(src, pos, recursive)
+        }
+        if contains(available, imported) == false {
+            val absent = "import: missing module"
+            return reject(src, pos, absent)
+        }
+        if contains(slice(src, begin, cursor), imported) {
+            val repeated = "import: duplicate import"
+            return reject(src, pos, repeated)
+        }
+        cursor = lexer.skip(src, end)
+    }
+    val failure = "extension_import: expected a unique imported public method"
+    while cursor < at {
+        val dep = next(src, cursor)
+        val method = next(src, next(src, dep))
+        val fromModule = slice(src, dep, wordEnd(src, dep))
+        val member = slice(src, method, wordEnd(src, method))
+        if contains(slice(src, begin, uses), fromModule) == false {
+            return reject(src, method, failure)
+        }
+        if activated(slice(src, uses, cursor), fromModule, member) {
+            return reject(src, method, failure)
+        }
+        if activated(exports, fromModule, member) == false {
+            return reject(src, method, failure)
+        }
+        cursor = next(src, method)
+    }
+    publish(src, name, uses, at)
+    return 0
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if lexer.valid(src) == false { return 8 }
+    val available = arg(1)
+    if lexer.valid(available) == false { return 8 }
+    val empty = ""
+    return parse(src, available, empty, false)
+}
+
+// The host supplies the public-method list. Reject malformed records before lookup.
+fn validExports(exports: read Bytes) -> Bool {
+    val keyword = "use"
+    val dot = "."
+    var cursor = lexer.skip(exports, 0)
+    while cursor < len(exports) {
+        if matches(exports, cursor, keyword) == false { return false }
+        val dep = next(exports, cursor)
+        if identifier(exports, dep) == false { return false }
+        val separator = next(exports, dep)
+        if matches(exports, separator, dot) == false { return false }
+        val method = next(exports, separator)
+        if identifier(exports, method) == false { return false }
+        cursor = next(exports, method)
+    }
+    return true
+}
+
+pub fn activate() -> U64 {
+    val src = read(arg(0))
+    val available = arg(1)
+    val exports = arg(2)
+    if lexer.valid(src) == false { return 8 }
+    if lexer.valid(available) == false { return 8 }
+    if lexer.valid(exports) == false { return 8 }
+    if validExports(exports) == false {
+        stderr("invalid public method list")
+        return 3
+    }
+    return parse(src, available, exports, true)
+}

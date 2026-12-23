@@ -1,0 +1,141 @@
+module bindings
+import lexer
+import header
+import exports
+import blocks
+import tree
+
+fn lookup(src: read Bytes, table: read Bytes, top: U64, at: U64) -> U64 {
+    val target = slice(src, at, header.wordEnd(src, at))
+    var i = top
+    while 0 < i {
+        i = i - 4
+        val name = tree.get(table, i)
+        if name != 0 {
+            if header.matches(src, name, target) { return name }
+        }
+    }
+    return 0
+}
+
+fn publish(row: read Bytes) { stdout(slice(row, 0, 9)) }
+
+fn emit(row: edit Bytes, code: U64, at: U64, origin: U64) -> U64 {
+    setByte(edit row, 0, code)
+    tree.put(edit row, 1, at)
+    tree.put(edit row, 5, origin)
+    if code == 0 { stdout(slice(row, 0, 9)) }
+    return code
+}
+
+// Signature syntax was checked by exports. Only parameter names are
+// lowercase non-reserved identifiers between the parentheses.
+pub fn resolve(src: read Bytes, name: U64, nodes: edit Bytes, end: U64, table: edit Bytes, row: edit Bytes, calls: Bool) -> U64 {
+    val open = "("
+    val close = ")"
+    var p = header.next(src, name)
+    while header.matches(src, p, open) == false { p = header.next(src, p) }
+    var top = 0
+    while header.matches(src, p, close) == false {
+        if header.identifier(src, p) {
+            val old = lookup(src, table, top, p)
+            if old != 0 { return emit(edit row, 5, p, old) }
+            tree.put(edit table, top, p)
+            top = top + 4
+        }
+        p = header.next(src, p)
+    }
+    var pending = 0
+    var missing = 0
+    var i = 13
+    while i < end {
+        val tag = byte(nodes, i)
+        val at = tree.get(nodes, i + 2)
+        if 9 < tag {
+            // byte and slice put the base after the index in postfix order.
+            if missing != 0 { return emit(edit row, 4, missing, 0) }
+            if pending != 0 {
+                tree.put(edit table, top, pending)
+                top = top + 4
+                pending = 0
+            }
+            if tag == 20 {
+                tree.put(edit table, top, 0)
+                top = top + 4
+            }
+            if tag == 21 {
+                top = top - 4
+                while tree.get(table, top) != 0 { top = top - 4 }
+            }
+            if tag < 12 {
+                val old = lookup(src, table, top, at)
+                if old != 0 { return emit(edit row, 5, at, old) }
+                pending = at
+            }
+        }
+        // A local receiver must not silently resolve as a module.
+        if calls {
+            if tag == 2 {
+                if header.wordEnd(src, at) < tree.get(nodes, i + 6) {
+                    if lookup(src, table, top, at) != 0 { setByte(edit nodes, i, 8) }
+                }
+            }
+        }
+        var reference = false
+        if tag == 1 { reference = header.identifier(src, at) }
+        if tag == 3 { reference = true }
+        if tag == 4 { reference = true }
+        if tag == 9 { reference = true }
+        if tag == 12 { reference = true }
+        if tag == 18 { reference = true }
+        if tag == 19 { reference = true }
+        if reference {
+            val origin = lookup(src, table, top, at)
+            if origin == 0 {
+                if missing == 0 { missing = at }
+                if at < missing { missing = at }
+            } else {
+                // Linked nodes reuse the token-end word for the declaration offset.
+                if calls { tree.put(edit nodes, i + 6, origin) }
+                else { val sent = emit(edit row, 0, at, origin) }
+            }
+        }
+        i = i + 10
+    }
+    return 0
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if lexer.valid(src) == false { return 8 }
+    if 1048576 < len(src) { return 3 }
+    var i = exports.bodyStart(src)
+    if len(src) < i { return 1 }
+    val visible = "pub"
+    val keyword = "fn"
+    val two = len(src) + len(src)
+    val four = two + two
+    var nodes = zeros(four + four + two + 13)
+    var stack = zeros(416)
+    var table = zeros(four)
+    while i < len(src) {
+        val publicWord = header.matches(src, i, visible)
+        if publicWord { i = header.next(src, i) }
+        if header.matches(src, i, keyword) {
+            val name = header.next(src, i)
+            val start = exports.scanSignature(src, name, false)
+            if len(src) < start { return 1 }
+            val end = blocks.body(src, start, edit stack, edit nodes)
+            if end == 5 { val error = emit(edit stack, byte(nodes, 0), tree.get(nodes, 1), 0) publish(stack) return error }
+            val status = resolve(src, name, edit nodes, end, edit table, edit stack, false)
+            if status != 0 { publish(stack) return status }
+            i = tree.get(nodes, 1)
+        } else {
+            val brace = exports.dataBody(src, i, publicWord)
+            if len(src) < brace { return 1 }
+            i = exports.afterBody(src, brace)
+            if len(src) < i { return 1 }
+        }
+    }
+    return 0
+}

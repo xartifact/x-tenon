@@ -1,0 +1,2 @@
+{"t":3,"round":1,"mode":"text","attempt":1,"outcome":"interrupted","elapsedAtLeastMs":1362000,"outputTokens":null,"preservedRows":35,"preservedSha256":"e9bf3a52a55a8820b9d93f22b1296d5f549f4d9db9186c15f1d48ab07d5d2393"}
+{"t":3,"mode":"text","round":1,"attempt":2,"outcome":"completed","timeoutMs":180000,"ms":111816,"outputTokens":28471}

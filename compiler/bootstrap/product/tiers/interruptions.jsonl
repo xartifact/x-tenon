@@ -1,0 +1,2 @@
+{"mode":"tiered","round":1,"step":2,"tier":"gpt-6.3-astra","ids":[4,6],"status":"provider-429-no-credits","usage":null}
+{"mode":"plain","round":1,"step":0,"tier":"Small","ids":[0,4,1,2],"status":"interrupted-before-record","usage":null}

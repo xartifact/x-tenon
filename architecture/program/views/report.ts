@@ -2,7 +2,7 @@ import { build } from "./model";
 import { strict as assert } from "node:assert";
 const paths = Bun.argv.slice(2);
 const files: Record<string, string> = {};
-for (const file of paths.length ? paths : ["views/app.tenon", "views/sections.tenon"])
+for (const file of paths.length ? paths : ["views/app.ten", "views/sections.ten"])
   files[file] = await Bun.file(file).text();
 const c = build(files);
 if (!c.accepted) {

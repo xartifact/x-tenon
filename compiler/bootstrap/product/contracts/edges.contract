@@ -1,0 +1,12 @@
+module edges
+pub fn flag(x: U64) -> U64
+    ensures bit = result < 2;
+{
+    // if x < 33 { return 9 }
+    if x == 0 { return 0 }
+    if 255 != x {
+        if x == 1 { return 1 }
+        return 0
+    }
+    return 1
+}

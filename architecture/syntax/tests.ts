@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 const reports = [];
 const reference = await Bun.file("evidence/interface.json").json();
 for (const style of styles) {
-  const src = await Bun.file("examples/" + style + ".tenon").text();
+  const src = await Bun.file("examples/" + style + ".ten").text();
   const fn = (name: string) => {
     const f = parse(src, style).find((d) => d.name === name)!;
     assert(f.kind === "fn");

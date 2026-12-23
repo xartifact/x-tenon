@@ -1,3 +1,4 @@
+import { replayPrompt } from "../agent/archive";
 import { run } from "../../architecture/program/run";
 import {
   reader,
@@ -8,7 +9,6 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { revision } from "../../architecture/program/frontend/tasks";
 import { checkFiles } from "../../architecture/program/frontend/check";
 import { prompt, source } from "./trial";
 import { repair, check } from "./repair";
@@ -20,7 +20,7 @@ async function rows(file: string) {
     .map((line) => JSON.parse(line))
     .sort((a, b) => a.trial - b.trial);
   for (const r of data) {
-    assert.deepEqual(r.revision, revision);
+    replayPrompt(r.revision);
     assert(
       r.loaded &&
         r.provider === "x-herald" &&
@@ -46,7 +46,7 @@ try {
   for (const name of ["inc", "peek"])
     writeFileSync(join(cwd, name), source(name));
   for (const row of trials) {
-    assert.equal(row.prompt, prompt);
+    assert.equal(row.prompt, replayPrompt(row.revision, prompt));
     const first = check(cli, row.answer);
     const fix = fixes.find((f) => f.trial === row.trial);
     if (fix) {
@@ -55,7 +55,7 @@ try {
         file: first.file,
         error: first.error,
       });
-      assert.equal(fix.question, repair(row.answer, fix.diagnostic));
+      assert.equal(fix.question, replayPrompt(fix.revision, repair(row.answer, fix.diagnostic)));
     } else assert.equal(first.status, "ok");
     const answer = JSON.parse((fix ?? row).answer);
     assert.deepEqual(Object.keys(answer).sort(), ["client", "model"]);

@@ -1,7 +1,7 @@
 use tenon::{Snapshot, check_files, mir, native};
-const BUFFER: &str = include_str!("../calls/buffer.tenon");
-const WORKER: &str = include_str!("../calls/worker.tenon");
-const READER: &str = include_str!("../calls/reader.tenon");
+const BUFFER: &str = include_str!("../calls/buffer.ten");
+const WORKER: &str = include_str!("../calls/worker.ten");
+const READER: &str = include_str!("../calls/reader.ten");
 
 fn check(src: &str) -> tenon::Report {
     Snapshot::new("test".into(), src.into()).check()
@@ -103,7 +103,7 @@ mod execution {
     use super::*;
     fn run(src: &str, code: i32, events: &str) {
         let dir = tempfile::tempdir().unwrap();
-        let file = dir.path().join("demo.tenon");
+        let file = dir.path().join("demo.ten");
         let out = dir.path().join("run");
         std::fs::write(&file, src).unwrap();
         let r = check(src);

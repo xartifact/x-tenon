@@ -1,0 +1,16 @@
+compiler json 80 bytes, prepare / total ms 0.302 110.471
+compiler pick 32 bytes, prepare / total ms 2.964 113.11
+move json 50 bytes, prepare / total ms 0.111 11.397
+move pick 15 bytes, prepare / total ms 1.159 12.576
+evolve json 90 bytes, prepare / total ms 0.113 15.677
+evolve pick 30 bytes, prepare / total ms 1.141 16.739
+{"cap": 1024, "mode": "json", "passed": {"compiler": 0, "move": 0, "evolve": 0}, "outcomes": {"truncated": 6, "format": 3}, "ms": 59250.32, "medianMs": 6906.58, "piMs": 58884, "reported": 9, "tokens": {"input": 50131, "cacheRead": 0, "cacheWrite": 0, "output": 8575}, "totalTokens": 58706}
+{"cap": 1024, "mode": "pick", "passed": {"compiler": 1, "move": 1, "evolve": 0}, "outcomes": {"truncated": 3, "pass": 2, "format": 3, "H24": 1}, "ms": 59937.42, "medianMs": 6878.81, "piMs": 59444, "reported": 9, "tokens": {"input": 49779, "cacheRead": 0, "cacheWrite": 0, "output": 7729}, "totalTokens": 57508}
+1024 paired successes {'neither': 7, 'pick': 2}
+complete pairs 9 token sums JSON, pick [58706, 57508]
+exploratory labels 1024 {'truncated': 2, 'mismatch': 1} 18774 tokens 18858.5 ms
+{"cap": 4096, "mode": "json", "passed": {"compiler": 0, "move": 1, "evolve": 0}, "outcomes": {"format": 7, "pass": 1, "truncated": 1}, "ms": 97597.04, "medianMs": 8485.91, "piMs": 97210, "reported": 9, "tokens": {"input": 50124, "cacheRead": 0, "cacheWrite": 0, "output": 18493}, "totalTokens": 68617}
+{"cap": 4096, "mode": "pick", "passed": {"compiler": 2, "move": 2, "evolve": 0}, "outcomes": {"truncated": 1, "pass": 4, "timeout": 1, "H24": 2, "format": 1}, "ms": 111405.01, "medianMs": 12987.2, "piMs": 110784, "reported": 8, "tokens": {"input": 44361, "cacheRead": 0, "cacheWrite": 0, "output": 16769}, "totalTokens": 61130}
+4096 paired successes {'neither': 5, 'pick': 3, 'json+pick': 1}
+complete pairs 8 token sums JSON, pick [61910, 61130]
+exploratory labels 4096 {'truncated': 1, 'H25': 1, 'format': 1} 21546 tokens 29367.33 ms

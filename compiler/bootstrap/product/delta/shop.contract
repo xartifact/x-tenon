@@ -1,0 +1,9 @@
+module shop
+import rules
+pub fn price(n: U64) -> U64
+    ensures ceiling = rules.accept(result);
+    ensures floor = 2 < result;
+    ensures preferred = ceiling == true;
+{
+    return rules.price(n)
+}

@@ -16,7 +16,7 @@ PROD-034 · US-628 · TASK-1893 / TASK-1894 · [ADR-047 拟议条文](default-re
 | 泛型要求 | `read x.index()` | `x.index()` | `Indexed.index(read x)` |
 | 错误码 | `read e.code()` | `e.code()` | `Error.code(read e)` |
 
-[完整显式样例](../program/examples/methods.tenon)和[紧凑样例](concise.tenon)在统一模块名后返回相同结果 18，执行步数和资源事件一致。声明仍写 `self: read Counter`，普通函数实参仍写 `position(read counter)`。接收者只读仅约束该位置的访问，函数仍可能通过其他参数修改数据、触发副作用或失败。它不承诺函数纯度或深层不可变性。
+[完整显式样例](../program/examples/methods.ten)和[紧凑样例](concise.ten)在统一模块名后返回相同结果 18，执行步数和资源事件一致。声明仍写 `self: read Counter`，普通函数实参仍写 `position(read counter)`。接收者只读仅约束该位置的访问，函数仍可能通过其他参数修改数据、触发副作用或失败。它不承诺函数纯度或深层不可变性。
 
 ## 绑定与演进
 
@@ -51,11 +51,11 @@ PROD-034 · US-628 · TASK-1893 / TASK-1894 · [ADR-047 拟议条文](default-re
 
 ```bash
 cd ../program
-bun check.ts --explicit examples/methods.tenon
-bun check.ts ../types/concise.tenon
-bun run.ts concise.main ../types/concise.tenon
-bun read-view.ts --compact examples/methods.tenon
-bun read-view.ts ../types/concise.tenon
+bun check.ts --explicit examples/methods.ten
+bun check.ts ../types/concise.ten
+bun run.ts concise.main ../types/concise.ten
+bun read-view.ts --compact examples/methods.ten
+bun read-view.ts ../types/concise.ten
 bash verify.sh
 ```
 

@@ -1,0 +1,972 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "profile": false,
+  "summary": {
+    "plain": {
+      "total": 1936.0857299999998,
+      "edits": 1635.59404,
+      "first": 304.6545215,
+      "hits": 724.8326665,
+      "misses": 714.767291,
+      "peak_retained_bytes": 0
+    },
+    "bound": {
+      "total": 1440.553792,
+      "edits": 1135.2748335,
+      "first": 279.714,
+      "hits": 173.2740625,
+      "misses": 761.2686245,
+      "peak_retained_bytes": 144928
+    }
+  },
+  "trials": [
+    [
+      {
+        "revision": 1,
+        "bound": {
+          "ms": 1448.069875,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 332.250541,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 2,
+        "plain": {
+          "ms": 53.679958,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 48.829875,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 3,
+        "bound": {
+          "ms": 48.741709,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 48.580042,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 4,
+        "plain": {
+          "ms": 202.219334,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 56.700958,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 5,
+        "bound": {
+          "ms": 55.792333,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 248.924792,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 6,
+        "plain": {
+          "ms": 289.628667,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 537.969667,
+          "retained": 72448,
+          "count": 2
+        }
+      },
+      {
+        "revision": 7,
+        "bound": {
+          "ms": 520.965792,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 228.603334,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 8,
+        "plain": {
+          "ms": 48.804458,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 47.185125,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 9,
+        "bound": {
+          "ms": 468.955791,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 295.967334,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 10,
+        "plain": {
+          "ms": 52.068916,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 46.255125,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 11,
+        "bound": {
+          "ms": 55.321416,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 204.024917,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 12,
+        "plain": {
+          "ms": 0.253625,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 0.291667,
+          "retained": 144928,
+          "count": 4
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "plain": {
+          "ms": 288.577834,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 339.934,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 2,
+        "bound": {
+          "ms": 50.768417,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 45.840917,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 3,
+        "plain": {
+          "ms": 46.104791,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 46.1425,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 4,
+        "bound": {
+          "ms": 55.871375,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 277.595,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 5,
+        "plain": {
+          "ms": 238.267541,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 57.960292,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 6,
+        "bound": {
+          "ms": 280.043792,
+          "retained": 72448,
+          "count": 2
+        },
+        "plain": {
+          "ms": 212.257458,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 7,
+        "plain": {
+          "ms": 253.017541,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 248.934375,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 8,
+        "bound": {
+          "ms": 58.352666,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 46.38075,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 9,
+        "plain": {
+          "ms": 225.277875,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 218.725708,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 10,
+        "bound": {
+          "ms": 49.788416,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 49.133209,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 11,
+        "plain": {
+          "ms": 208.3265,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 57.273,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 12,
+        "bound": {
+          "ms": 0.230333,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 0.238958,
+          "retained": 0,
+          "count": 0
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "bound": {
+          "ms": 259.238209,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 228.797083,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 2,
+        "plain": {
+          "ms": 47.867083,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 47.387292,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 3,
+        "bound": {
+          "ms": 47.753667,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 49.920125,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 4,
+        "plain": {
+          "ms": 254.21425,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 59.625792,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 5,
+        "bound": {
+          "ms": 54.822916,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 201.307583,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 6,
+        "plain": {
+          "ms": 254.526375,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 222.251416,
+          "retained": 72448,
+          "count": 2
+        }
+      },
+      {
+        "revision": 7,
+        "bound": {
+          "ms": 305.524,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 212.616708,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 8,
+        "plain": {
+          "ms": 55.546375,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 51.55675,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 9,
+        "bound": {
+          "ms": 223.082291,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 239.594666,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 10,
+        "plain": {
+          "ms": 51.229083,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 49.324583,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 11,
+        "bound": {
+          "ms": 59.303167,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 253.643917,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 12,
+        "plain": {
+          "ms": 0.275958,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 0.267917,
+          "retained": 144928,
+          "count": 4
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "plain": {
+          "ms": 320.731209,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 270.214375,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 2,
+        "bound": {
+          "ms": 48.765584,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 48.360708,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 3,
+        "plain": {
+          "ms": 48.137125,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 47.8775,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 4,
+        "bound": {
+          "ms": 56.859583,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 241.249375,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 5,
+        "plain": {
+          "ms": 274.9145,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 61.0515,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 6,
+        "bound": {
+          "ms": 220.191,
+          "retained": 72448,
+          "count": 2
+        },
+        "plain": {
+          "ms": 243.132458,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 7,
+        "plain": {
+          "ms": 247.917584,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 281.335625,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 8,
+        "bound": {
+          "ms": 53.064667,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 50.226917,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 9,
+        "plain": {
+          "ms": 201.32325,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 270.152917,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 10,
+        "bound": {
+          "ms": 52.259958,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 48.918375,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 11,
+        "plain": {
+          "ms": 209.312417,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 55.130792,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 12,
+        "bound": {
+          "ms": 0.179209,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 0.241,
+          "retained": 0,
+          "count": 0
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "bound": {
+          "ms": 289.213625,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 236.782917,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 2,
+        "plain": {
+          "ms": 49.59625,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 49.037667,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 3,
+        "bound": {
+          "ms": 48.866208,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 47.0745,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 4,
+        "plain": {
+          "ms": 203.556542,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 60.472625,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 5,
+        "bound": {
+          "ms": 60.624458,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 298.038417,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 6,
+        "plain": {
+          "ms": 206.228666,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 318.376,
+          "retained": 72448,
+          "count": 2
+        }
+      },
+      {
+        "revision": 7,
+        "bound": {
+          "ms": 232.345875,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 293.936625,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 8,
+        "plain": {
+          "ms": 55.992458,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 50.536541,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 9,
+        "bound": {
+          "ms": 280.876042,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 231.103542,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 10,
+        "plain": {
+          "ms": 51.849541,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 49.249875,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 11,
+        "bound": {
+          "ms": 58.560291,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 263.280625,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 12,
+        "plain": {
+          "ms": 0.266459,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 0.273541,
+          "retained": 144928,
+          "count": 4
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "plain": {
+          "ms": 337.576083,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 257.19675,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 2,
+        "bound": {
+          "ms": 51.963834,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 50.166791,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 3,
+        "plain": {
+          "ms": 48.248416,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 48.480417,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 4,
+        "bound": {
+          "ms": 56.620792,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 252.841333,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 5,
+        "plain": {
+          "ms": 271.914334,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 61.70875,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 6,
+        "bound": {
+          "ms": 231.575084,
+          "retained": 72448,
+          "count": 2
+        },
+        "plain": {
+          "ms": 293.973833,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 7,
+        "plain": {
+          "ms": 227.280458,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 284.230459,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 8,
+        "bound": {
+          "ms": 53.278417,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 46.636458,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 9,
+        "plain": {
+          "ms": 201.542542,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 221.360667,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 10,
+        "bound": {
+          "ms": 47.499625,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 47.92725,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 11,
+        "plain": {
+          "ms": 210.1905,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 55.176708,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 12,
+        "bound": {
+          "ms": 0.185084,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 0.220958,
+          "retained": 0,
+          "count": 0
+        }
+      }
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced

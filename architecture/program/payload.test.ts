@@ -2,7 +2,7 @@ import { test, expect } from "bun:test";
 import { compile } from "./check";
 import { agentReport, run } from "./run";
 import { reviewFailures } from "./review";
-const payload = await Bun.file("examples/payload.tenon").text();
+const payload = await Bun.file("examples/payload.ten").text();
 function execute(entry: string, src = payload, diagnose = true) {
   const result = run({ payload: src }, "payload." + entry, 100000, diagnose);
   if (!result.ok || !("value" in result)) throw Error(JSON.stringify(result));

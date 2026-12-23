@@ -79,8 +79,8 @@ test("grader rejects constant behavior and extra modules", () => {
   expect(() => grade(2, JSON.stringify({ lib: wide, app: client }))).toThrow();
 });
 test("the documented program releases b before projecting tail", async () => {
-  const lib = await Bun.file("records/lib.tenon").text(),
-    app = await Bun.file("records/app.tenon").text();
+  const lib = await Bun.file("records/lib.ten").text(),
+    app = await Bun.file("records/app.ten").text();
   const c = build({ lib, app }, "fields");
   if (!c.accepted) throw Error(JSON.stringify(c.error));
   expect(c.invoke("app.run").value).toBe(99n);

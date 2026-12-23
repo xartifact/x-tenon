@@ -2,14 +2,14 @@
 
 PROD-034 · US-620 · TASK-1878 / TASK-1879
 
-[调用方](examples/app.tenon) · [查询模块](examples/catalog.tenon) · [清理样例](examples/cleanup.tenon) · [执行器](run.ts) · [回归测试](execution.test.ts)
+[调用方](examples/app.ten) · [查询模块](examples/catalog.ten) · [清理样例](examples/cleanup.ten) · [执行器](run.ts) · [回归测试](execution.test.ts)
 
 从本目录使用 Bun 离线运行。命令行第一个参数是无参入口的模块名与函数名，后续参数列出源文件。
 
 ```bash
-bun run.ts app.main examples/app.tenon examples/catalog.tenon
-bun run.ts cleanup.success examples/cleanup.tenon examples/catalog.tenon
-bun run.ts cleanup.failure examples/cleanup.tenon examples/catalog.tenon
+bun run.ts app.main examples/app.ten examples/catalog.ten
+bun run.ts cleanup.success examples/cleanup.ten examples/catalog.ten
+bun run.ts cleanup.failure examples/cleanup.ten examples/catalog.ten
 bash verify.sh
 ```
 

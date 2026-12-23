@@ -1,0 +1,5 @@
+{"trial":1,"round":1,"suiteSize":18,"failure":{"error":{"code":"grammar","column":15,"line":11,"message":"expected scalar operand","span":{"end":219,"start":218}},"bodyLine":2}}
+{"trial":1,"round":2,"suiteSize":18,"failure":{"case":1,"source":"module main import lib import other fn run(){other.f() f() lib.f()} fn f(){}\nmodule lib pub fn f(){} fn hidden(){} pub fn far(a: U64){}\nmodule other pub fn f(){} pub fn hidden(){}","expected":"0004000000330000009200000014000000000400000037000000040000004700000000040000003f0000005400000012000000","actual":"0704000000330000000000000000000000","expectedCode":0,"code":7,"error":""}}
+{"trial":2,"round":1,"suiteSize":18,"failure":{"error":{"code":"grammar","column":14,"line":13,"message":"expected scalar operand","span":{"end":241,"start":240}},"bodyLine":4}}
+{"trial":2,"round":2,"suiteSize":18,"failure":null}
+{"trial":3,"round":1,"suiteSize":18,"failure":null}

@@ -1,0 +1,3 @@
+--extract: emitted, independent check refused publication
+--move: emitted, independent check refused publication
+--add-param: emitted, independent check refused publication

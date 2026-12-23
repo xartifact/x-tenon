@@ -1,0 +1,347 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "median_ms": {
+    "delta": {
+      "initial": 378.437833,
+      "relocate": 88.402708,
+      "unused": 90.35225,
+      "leaf": 353.2385,
+      "predicate": 384.874583,
+      "prerequisite": 384.682375,
+      "retarget": 392.342584,
+      "old edge": 89.198625,
+      "business": 378.683833,
+      "retire": 92.189167,
+      "restore": 373.997458,
+      "unchanged": 0.72375,
+      "total": 2976.324752
+    },
+    "full": {
+      "initial": 258.831792,
+      "relocate": 269.071583,
+      "unused": 268.352208,
+      "leaf": 339.185375,
+      "predicate": 318.410625,
+      "prerequisite": 252.374958,
+      "retarget": 255.794375,
+      "old edge": 278.173208,
+      "business": 259.935042,
+      "retire": 292.068208,
+      "restore": 258.816334,
+      "unchanged": 325.177709,
+      "total": 3465.799042
+    }
+  },
+  "trials": [
+    [
+      {
+        "label": "initial",
+        "delta": 406.617167,
+        "full": 339.198291
+      },
+      {
+        "label": "relocate",
+        "full": 253.300209,
+        "delta": 89.454375
+      },
+      {
+        "label": "unused",
+        "delta": 95.447042,
+        "full": 268.352208
+      },
+      {
+        "label": "leaf",
+        "full": 339.185375,
+        "delta": 316.958834
+      },
+      {
+        "label": "predicate",
+        "delta": 389.477792,
+        "full": 338.187875
+      },
+      {
+        "label": "prerequisite",
+        "full": 251.073666,
+        "delta": 412.844209
+      },
+      {
+        "label": "retarget",
+        "delta": 388.118792,
+        "full": 255.794375
+      },
+      {
+        "label": "old edge",
+        "full": 260.732625,
+        "delta": 89.198625
+      },
+      {
+        "label": "business",
+        "delta": 384.7715,
+        "full": 255.366167
+      },
+      {
+        "label": "retire",
+        "full": 324.604875,
+        "delta": 92.189167
+      },
+      {
+        "label": "restore",
+        "delta": 373.997458,
+        "full": 249.638709
+      },
+      {
+        "label": "unchanged",
+        "full": 330.364667,
+        "delta": 0.756458
+      }
+    ],
+    [
+      {
+        "label": "initial",
+        "full": 258.831792,
+        "delta": 391.923208
+      },
+      {
+        "label": "relocate",
+        "delta": 88.285333,
+        "full": 321.386209
+      },
+      {
+        "label": "unused",
+        "full": 251.488084,
+        "delta": 86.660042
+      },
+      {
+        "label": "leaf",
+        "delta": 353.2385,
+        "full": 342.628
+      },
+      {
+        "label": "predicate",
+        "full": 256.305625,
+        "delta": 403.279708
+      },
+      {
+        "label": "prerequisite",
+        "delta": 381.4025,
+        "full": 248.838042
+      },
+      {
+        "label": "retarget",
+        "full": 278.467334,
+        "delta": 322.003708
+      },
+      {
+        "label": "old edge",
+        "delta": 88.419209,
+        "full": 305.859625
+      },
+      {
+        "label": "business",
+        "full": 336.247792,
+        "delta": 326.849042
+      },
+      {
+        "label": "retire",
+        "delta": 88.448833,
+        "full": 290.664875
+      },
+      {
+        "label": "restore",
+        "full": 343.026,
+        "delta": 330.196833
+      },
+      {
+        "label": "unchanged",
+        "delta": 0.484916,
+        "full": 330.127417
+      }
+    ],
+    [
+      {
+        "label": "initial",
+        "delta": 378.437833,
+        "full": 253.576625
+      },
+      {
+        "label": "relocate",
+        "full": 269.071583,
+        "delta": 95.061584
+      },
+      {
+        "label": "unused",
+        "delta": 90.35225,
+        "full": 346.751834
+      },
+      {
+        "label": "leaf",
+        "full": 256.529833,
+        "delta": 400.684208
+      },
+      {
+        "label": "predicate",
+        "delta": 384.874583,
+        "full": 256.1165
+      },
+      {
+        "label": "prerequisite",
+        "full": 267.450417,
+        "delta": 319.271959
+      },
+      {
+        "label": "retarget",
+        "delta": 392.342584,
+        "full": 348.186916
+      },
+      {
+        "label": "old edge",
+        "full": 261.131917,
+        "delta": 89.165375
+      },
+      {
+        "label": "business",
+        "delta": 347.057959,
+        "full": 344.719166
+      },
+      {
+        "label": "retire",
+        "full": 267.690291,
+        "delta": 142.521167
+      },
+      {
+        "label": "restore",
+        "delta": 335.8315,
+        "full": 295.43375
+      },
+      {
+        "label": "unchanged",
+        "full": 250.773208,
+        "delta": 0.72375
+      }
+    ],
+    [
+      {
+        "label": "initial",
+        "full": 270.908125,
+        "delta": 345.726
+      },
+      {
+        "label": "relocate",
+        "delta": 88.402708,
+        "full": 284.204125
+      },
+      {
+        "label": "unused",
+        "full": 341.376708,
+        "delta": 89.491958
+      },
+      {
+        "label": "leaf",
+        "delta": 368.743333,
+        "full": 275.40925
+      },
+      {
+        "label": "predicate",
+        "full": 318.410625,
+        "delta": 317.462917
+      },
+      {
+        "label": "prerequisite",
+        "delta": 384.682375,
+        "full": 331.28075
+      },
+      {
+        "label": "retarget",
+        "full": 252.400417,
+        "delta": 412.026791
+      },
+      {
+        "label": "old edge",
+        "delta": 94.109625,
+        "full": 297.761041
+      },
+      {
+        "label": "business",
+        "full": 257.177958,
+        "delta": 395.462709
+      },
+      {
+        "label": "retire",
+        "delta": 95.439958,
+        "full": 292.068208
+      },
+      {
+        "label": "restore",
+        "full": 249.552833,
+        "delta": 416.40025
+      },
+      {
+        "label": "unchanged",
+        "delta": 0.705208,
+        "full": 325.177709
+      }
+    ],
+    [
+      {
+        "label": "initial",
+        "delta": 360.020541,
+        "full": 244.798541
+      },
+      {
+        "label": "relocate",
+        "full": 245.338542,
+        "delta": 88.089917
+      },
+      {
+        "label": "unused",
+        "delta": 90.612125,
+        "full": 259.558834
+      },
+      {
+        "label": "leaf",
+        "full": 342.887417,
+        "delta": 319.203625
+      },
+      {
+        "label": "predicate",
+        "delta": 381.061583,
+        "full": 348.62125
+      },
+      {
+        "label": "prerequisite",
+        "full": 252.374958,
+        "delta": 391.2415
+      },
+      {
+        "label": "retarget",
+        "delta": 393.57925,
+        "full": 248.71675
+      },
+      {
+        "label": "old edge",
+        "full": 278.173208,
+        "delta": 90.299959
+      },
+      {
+        "label": "business",
+        "delta": 378.683833,
+        "full": 259.935042
+      },
+      {
+        "label": "retire",
+        "full": 317.009875,
+        "delta": 89.444833
+      },
+      {
+        "label": "restore",
+        "delta": 382.23825,
+        "full": 258.816334
+      },
+      {
+        "label": "unchanged",
+        "full": 321.565208,
+        "delta": 0.748375
+      }
+    ]
+  ]
+}

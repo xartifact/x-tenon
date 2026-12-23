@@ -1,0 +1,488 @@
+[
+  {
+    "label": "initial",
+    "evaluated": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "reused": [],
+    "delta": {
+      "added": {
+        "ceiling": [
+          [
+            250,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "persisting": {},
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 9
+  },
+  {
+    "label": "relocate",
+    "evaluated": [],
+    "reused": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "delta": {
+      "added": {},
+      "persisting": {
+        "ceiling": [
+          [
+            250,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 9
+  },
+  {
+    "label": "unused",
+    "evaluated": [],
+    "reused": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "delta": {
+      "added": {},
+      "persisting": {
+        "ceiling": [
+          [
+            250,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 9
+  },
+  {
+    "label": "leaf",
+    "evaluated": [
+      "ceiling",
+      "preferred"
+    ],
+    "reused": [
+      "floor"
+    ],
+    "delta": {
+      "added": {
+        "ceiling": [
+          [
+            245,
+            249
+          ]
+        ],
+        "preferred": [
+          [
+            245,
+            249
+          ]
+        ]
+      },
+      "persisting": {
+        "ceiling": [
+          [
+            250,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 14
+  },
+  {
+    "label": "predicate",
+    "evaluated": [
+      "floor"
+    ],
+    "reused": [
+      "ceiling",
+      "preferred"
+    ],
+    "delta": {
+      "added": {
+        "floor": [
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "persisting": {
+        "ceiling": [
+          [
+            245,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            245,
+            255
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 17
+  },
+  {
+    "label": "prerequisite",
+    "evaluated": [
+      "ceiling",
+      "preferred"
+    ],
+    "reused": [
+      "floor"
+    ],
+    "delta": {
+      "added": {
+        "preferred": [
+          [
+            0,
+            244
+          ]
+        ]
+      },
+      "persisting": {
+        "ceiling": [
+          [
+            245,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "resolved": {
+        "preferred": [
+          [
+            245,
+            255
+          ]
+        ]
+      },
+      "retired": {}
+    },
+    "failed": 256
+  },
+  {
+    "label": "retarget",
+    "evaluated": [
+      "ceiling",
+      "preferred"
+    ],
+    "reused": [
+      "floor"
+    ],
+    "delta": {
+      "added": {},
+      "persisting": {
+        "ceiling": [
+          [
+            245,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            5
+          ]
+        ],
+        "preferred": [
+          [
+            0,
+            244
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 256
+  },
+  {
+    "label": "old edge",
+    "evaluated": [],
+    "reused": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "delta": {
+      "added": {},
+      "persisting": {
+        "ceiling": [
+          [
+            245,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            5
+          ]
+        ],
+        "preferred": [
+          [
+            0,
+            244
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 256
+  },
+  {
+    "label": "business",
+    "evaluated": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "reused": [],
+    "delta": {
+      "added": {
+        "ceiling": [
+          [
+            244,
+            244
+          ]
+        ]
+      },
+      "persisting": {
+        "ceiling": [
+          [
+            245,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            4
+          ]
+        ],
+        "preferred": [
+          [
+            0,
+            243
+          ]
+        ]
+      },
+      "resolved": {
+        "floor": [
+          [
+            5,
+            5
+          ]
+        ],
+        "preferred": [
+          [
+            244,
+            244
+          ]
+        ]
+      },
+      "retired": {}
+    },
+    "failed": 256
+  },
+  {
+    "label": "retire",
+    "evaluated": [],
+    "reused": [
+      "ceiling",
+      "preferred"
+    ],
+    "delta": {
+      "added": {},
+      "persisting": {
+        "ceiling": [
+          [
+            244,
+            255
+          ]
+        ],
+        "preferred": [
+          [
+            0,
+            243
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {
+        "floor": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    },
+    "failed": 256
+  },
+  {
+    "label": "restore",
+    "evaluated": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "reused": [],
+    "delta": {
+      "added": {
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "persisting": {
+        "ceiling": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "resolved": {
+        "ceiling": [
+          [
+            244,
+            249
+          ]
+        ],
+        "preferred": [
+          [
+            0,
+            243
+          ]
+        ]
+      },
+      "retired": {}
+    },
+    "failed": 9
+  },
+  {
+    "label": "unchanged",
+    "evaluated": [],
+    "reused": [
+      "ceiling",
+      "floor",
+      "preferred"
+    ],
+    "delta": {
+      "added": {},
+      "persisting": {
+        "ceiling": [
+          [
+            250,
+            255
+          ]
+        ],
+        "floor": [
+          [
+            0,
+            2
+          ]
+        ],
+        "preferred": [
+          [
+            250,
+            255
+          ]
+        ]
+      },
+      "resolved": {},
+      "retired": {}
+    },
+    "failed": 9
+  }
+]

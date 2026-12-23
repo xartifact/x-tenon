@@ -1,0 +1,16 @@
+module business
+
+pub fn shipping(order: U64, threshold: U64) -> U64 {
+    if order < threshold { return 6 }
+    return 0
+}
+
+pub fn changed(limit: U64, old: U64) -> U64 {
+    if limit == old { return 0 }
+    return 1
+}
+
+pub fn quota(day: U64, cutoff: U64, daily: U64) -> U64 {
+    if day < cutoff { return 20 }
+    return daily
+}

@@ -1,8 +1,8 @@
+import { replayPrompt } from "../agent/archive";
 import assert from "node:assert/strict";
 import {mkdtempSync,rmSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {tmpdir} from "node:os";
-import {revision} from "../../architecture/program/frontend/tasks";
 import {checkFiles} from "../../architecture/program/frontend/check";
 import {reader,source,prompt,widened} from "./trial";
 const cli=resolve(Bun.argv[2]??"target/debug/tenon");
@@ -65,8 +65,8 @@ try{
   console.log(JSON.stringify({orders:6,original:baseline,moved:true,merged:true,conflict}));
   const expected=moved.reader.replace("return 91","match e { Malformed => { return 91 } Offline => { return 92 } }").replace("release(take prefix)","").replace("release(take data)","release(take prefix) release(take data)");
   for(const row of trials){
-    assert.deepEqual(row.revision,revision);
-    assert.equal(row.prompt,prompt);
+    replayPrompt(row.revision);
+    assert.equal(row.prompt, replayPrompt(row.revision, prompt));
     assert(row.loaded && row.provider==="x-herald" && row.model==="Small" && row.thinking==="high");
     const answer=JSON.parse(row.answer);
     assert.deepEqual(Object.keys(answer).sort(),["reader","scale"]);

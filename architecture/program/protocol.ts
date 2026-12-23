@@ -44,6 +44,7 @@ export function linkProtocols(
   defs: Map<string, Requirement>,
   registry: Registry,
   codes: Set<string>,
+  duplicates: ReadonlySet<string>,
 ) {
   const impls: Implementation[] = [];
   for (const d of m.data.values()) {
@@ -67,7 +68,7 @@ export function linkProtocols(
     for (const member of items.keys())
       if (!def.items.has(member)) throw new Fault("extra_member", at, member);
     for (const [member, type] of def.items) {
-      const id = key(protocol, target, member);
+      const id = key(protocol, duplicates.has(target) ? m.name + "." + target : target, member);
       if (registry.has(id)) throw new Fault("duplicate_impl", at, id);
       const binding = items.get(member);
       if (!binding) throw new Fault("missing_member", at, id);

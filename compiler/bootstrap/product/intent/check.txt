@@ -1,0 +1,3 @@
+0 declaration and caller plans match 7 sites
+1 declaration and caller plans match 5 sites
+nested rename, identity isolation, invalid swaps, collisions, evaluation guards passed

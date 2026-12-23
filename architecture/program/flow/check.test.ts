@@ -30,7 +30,7 @@ test("join rejects missing definitions and maybe-consumed roots, but allows cond
   expect(check(bad).errors[0].code).toBe("not_defined_on_all_paths");
 });
 test("carry the public source summary from the previous views experiment into a branch", async () => {
-  const module = build({ sections: await Bun.file("views/sections.tenon").text() });
+  const module = build({ sections: await Bun.file("views/sections.ten").text() });
   if (!module.accepted) throw Error("sections");
   for (const name of ["window", "choose"]) {
     const roots = module.summaries

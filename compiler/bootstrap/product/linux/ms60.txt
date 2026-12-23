@@ -1,0 +1,83 @@
+Linux x86_64
+12.15
+binutils	2.40-2
+clang	1:14.0-55.7~deb12u1
+clang-14	1:14.0.6-12
+libc6-dev:amd64	2.36-9+deb12u15
+libdigest-sha-perl	6.04-1
+no rustc, cargo or bun
+Debian clang version 14.0.6
+7b2261d8c255de1bf80d23da89cbe92588ab00fa376fd58989437d45a7a863fc  source.pack
+de129d375b27b68057de2c1b6beae79daafe4103da121a4dcd88a833a098ea72  first/tenon
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  second/compiler.c
+de129d375b27b68057de2c1b6beae79daafe4103da121a4dcd88a833a098ea72  second/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  second/tokens
+5f269dba51c95176db538ca8a0c8889a833945ff0cb677363abb13359bb39241  second/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  second/status
+fd4e94ddf49216dbc54d1c486386329232adcd38b666ce785410002158a8996f  second/events
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  third/compiler.c
+de129d375b27b68057de2c1b6beae79daafe4103da121a4dcd88a833a098ea72  third/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  third/tokens
+5f269dba51c95176db538ca8a0c8889a833945ff0cb677363abb13359bb39241  third/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  third/status
+fd4e94ddf49216dbc54d1c486386329232adcd38b666ce785410002158a8996f  third/events
+fixed point verified, 6658 type facts
+compiler.c: OK
+events: OK
+facts: OK
+status: OK
+tokens: OK
+conflict.diag: OK
+immutable.diag: OK
+large.diag: OK
+syntax.diag: OK
+unknown.diag: OK
+wrong.diag: OK
+419261 chain/third/compiler.c
+ 88744 chain/third/tenon
+508005 total
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+61561ba2ad8542c8e0c42d772db6e9f9564f6a10155bcd1dbac58ba2a779bfd8  chain/second/cli
+61561ba2ad8542c8e0c42d772db6e9f9564f6a10155bcd1dbac58ba2a779bfd8  chain/third/cli
+CLI: compiler C fixed point, lexer, checker, multi-module entry, exit 42 and 9 protected failures passed
+{"status":"error","error":{"phase":"compiler","code":"E9","message":"private declaration","primary":{"file":"a\"b","byte":53},"related":{"file":"private","byte":14}}}
+{"status":"error","error":{"phase":"compiler","code":"E9","message":"private declaration","primary":{"file":"a\"b","byte":53},"related":{"file":"private","byte":14}}}
+{"status":"error","error":{"phase":"compiler","code":"E9","message":"private declaration","primary":{"file":"a\"b","byte":53},"related":{"file":"private","byte":14}}}
+package: offline lock, source/order drift, metadata and path guards passed
+cache: relocated hit, corrupted stages, whitespace, toolchain and semantic changes passed
+tenon: functions 0/3 reused
+tenon: functions 2/3 reused
+tenon: functions 1/3 reused
+tenon: functions 0/3 reused
+tenon: functions 2/3 reused
+{"schema":"tenon.agent/0.2-draft1","snapshot":"2da256d4eda28168427b2421f1dbe5fdce012f8c6e37b71eafd43d0e12f81218","report":{"status":"error","error":{"phase":"compiler","code":"E9","message":"private declaration","primary":{"file":"app","byte":65,"line":2,"byteColumn":44,"excerpt":"pub fn start()->U64{val s=\"榫\" return lib.f()}"},"related":{"file":"lib","byte":14,"line":1,"byteColumn":15,"excerpt":"module lib fn f()->U64{return 10}"}}}}
+{"schema":"tenon.agent/0.2-draft1","snapshot":"2da256d4eda28168427b2421f1dbe5fdce012f8c6e37b71eafd43d0e12f81218","report":{"status":"error","error":{"phase":"compiler","code":"E9","message":"private declaration","primary":{"file":"app","byte":65,"line":2,"byteColumn":44,"excerpt":"pub fn start()->U64{val s=\"榫\" return lib.f()}"},"related":{"file":"lib","byte":14,"line":1,"byteColumn":15,"excerpt":"module lib fn f()->U64{return 10}"}}}}
+{"schema":"tenon.agent/0.2-draft1","snapshot":"2da256d4eda28168427b2421f1dbe5fdce012f8c6e37b71eafd43d0e12f81218","report":{"status":"error","error":{"phase":"compiler","code":"E9","message":"private declaration","primary":{"file":"app","byte":65,"line":2,"byteColumn":44,"excerpt":"pub fn start()->U64{val s=\"榫\" return lib.f()}"},"related":{"file":"lib","byte":14,"line":1,"byteColumn":15,"excerpt":"module lib fn f()->U64{return 10}"}}}}
+agent: UTF-8, primary, related, changed file, entry, order and path passed
+repair: verified edit and suppressed partial fix passed
+repair: unique transposition and ambiguous binding passed
+review: matching ID, stale snapshot, no overwrite and locked package passed
+restore: exact C, changed value, trailing byte, stale and existing output passed
+restore: four compiler regressions recovered with zero model calls
+evidence: exact line, rejected trial, ambiguity and search cap passed
+query: cross-file, nested calls, shadowing, locked package, invalid site and stale snapshot passed
+Debian clang version 14.0.6
+7b2261d8c255de1bf80d23da89cbe92588ab00fa376fd58989437d45a7a863fc  source.pack
+61561ba2ad8542c8e0c42d772db6e9f9564f6a10155bcd1dbac58ba2a779bfd8  first/tenon
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  second/compiler.c
+de129d375b27b68057de2c1b6beae79daafe4103da121a4dcd88a833a098ea72  second/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  second/tokens
+5f269dba51c95176db538ca8a0c8889a833945ff0cb677363abb13359bb39241  second/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  second/status
+fd4e94ddf49216dbc54d1c486386329232adcd38b666ce785410002158a8996f  second/events
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  third/compiler.c
+de129d375b27b68057de2c1b6beae79daafe4103da121a4dcd88a833a098ea72  third/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  third/tokens
+5f269dba51c95176db538ca8a0c8889a833945ff0cb677363abb13359bb39241  third/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  third/status
+fd4e94ddf49216dbc54d1c486386329232adcd38b666ce785410002158a8996f  third/events
+fixed point verified, 6658 type facts
+Linux x86_64: repeated self-build, ELF, CLI, diagnostics, resource events and lexer verified

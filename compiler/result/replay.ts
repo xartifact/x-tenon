@@ -1,4 +1,4 @@
-import { revision } from "../../architecture/program/frontend/tasks";
+import { replayPrompt } from "../agent/archive";
 import { checkFiles } from "../../architecture/program/frontend/check";
 import { bad } from "../../architecture/program/optional/types";
 import { prompt } from "./trial";
@@ -10,14 +10,14 @@ import assert from "node:assert/strict";
 const cli = resolve(Bun.argv[2] ?? "target/debug/tenon");
 const input = rows(Bun.argv[3] ?? "result/small.jsonl").sort((a, b) => a.trial - b.trial);
 const fixes = rows(Bun.argv[4] ?? "result/repairs.jsonl");
-const canonical = readFileSync("result/demo.tenon", "utf8");
+const canonical = readFileSync("result/demo.ten", "utf8");
 const tokens = (s: string) => s.match(/"[^"]*"|\w+|->|==|\?:|\S/g);
 const cwd = mkdtempSync(join(tmpdir(), "tenon-result-"));
-const file = join(cwd, "packet.tenon"),
+const file = join(cwd, "packet.ten"),
   binary = join(cwd, "demo");
-const cmd = [cli, "build", "packet.tenon", "--entry", "packet.start", "-o", "demo"];
+const cmd = [cli, "build", "packet.ten", "--entry", "packet.start", "-o", "demo"];
 function validate(r: any) {
-  assert.deepEqual(r.revision, revision);
+  replayPrompt(r.revision);
   assert(r.loaded && r.provider === "x-herald" && r.model === "Small" && r.thinking === "high");
   return JSON.parse(r.answer).source;
 }
@@ -58,7 +58,7 @@ try {
   assert.equal(fixes.length, 6);
   for (const row of input) {
     const original = validate(row);
-    assert.equal(row.prompt, prompt);
+    assert.equal(row.prompt, replayPrompt(row.revision, prompt));
     rmSync(binary, { force: true });
     writeFileSync(file, original);
     const first = Bun.spawnSync(cmd, { cwd, env: { PATH: "" } });
@@ -75,7 +75,7 @@ try {
         fix.error,
         variant === "updated" ? diag : { ...diag, message: "expected Optional, found U64" },
       );
-      assert.equal(fix.question, repair(row.answer, fix.error));
+      assert.equal(fix.question, replayPrompt(fix.revision, repair(row.answer, fix.error)));
       assert.deepEqual(tokens(source), tokens(canonical));
       const outputs = ["ABC", "ACC", "ZBC", "@BC"].map((t) => execute(source, t, true));
       console.log(

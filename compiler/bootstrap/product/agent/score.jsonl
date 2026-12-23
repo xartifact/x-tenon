@@ -1,0 +1,12 @@
+{"trial":1,"task":0,"mode":"text","result":"identical","unfenced":"identical","ms":33594,"output":8654}
+{"trial":1,"task":0,"mode":"json","result":"identical","unfenced":"identical","ms":8701,"output":1552}
+{"trial":1,"task":1,"mode":"json","result":"identical","unfenced":"identical","ms":11321,"output":2301}
+{"trial":1,"task":1,"mode":"text","result":"format","unfenced":"identical","ms":24344,"output":5605}
+{"trial":2,"task":0,"mode":"json","result":"identical","unfenced":"identical","ms":8387,"output":1424}
+{"trial":2,"task":0,"mode":"text","result":"identical","unfenced":"identical","ms":13035,"output":2693}
+{"trial":2,"task":1,"mode":"text","result":"identical","unfenced":"identical","ms":131138,"output":32557}
+{"trial":2,"task":1,"mode":"json","result":"identical","unfenced":"identical","ms":24576,"output":6197}
+{"trial":3,"task":0,"mode":"text","result":"format","unfenced":"identical","ms":15658,"output":3188}
+{"trial":3,"task":0,"mode":"json","result":"identical","unfenced":"identical","ms":11422,"output":1743}
+{"trial":3,"task":1,"mode":"json","result":"identical","unfenced":"identical","ms":55359,"output":15263}
+{"trial":3,"task":1,"mode":"text","result":"rejected","unfenced":"rejected","ms":269286,"output":68464}

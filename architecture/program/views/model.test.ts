@@ -2,8 +2,8 @@ import { test, expect } from "bun:test";
 import { build } from "./model";
 import { lib, tasks } from "./tasks";
 import { grade } from "./replay";
-const sections = await Bun.file("views/sections.tenon").text();
-const app = await Bun.file("views/app.tenon").text();
+const sections = await Bun.file("views/sections.ten").text();
+const app = await Bun.file("views/app.ten").text();
 function ok(files: Record<string, string>) {
   const plan = build(files);
   if (!plan.accepted) throw Error(JSON.stringify(plan.error));

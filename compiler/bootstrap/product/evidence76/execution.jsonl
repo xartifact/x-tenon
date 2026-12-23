@@ -1,0 +1,96 @@
+{"used": true, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/0/full", "localMs": 16.387}
+{"used": true, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/0/full", "localMs": 17.9624}
+{"used": true, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/0/full", "localMs": 11.3157}
+{"used": true, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/0/full", "localMs": 11.8608}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/0/full", "localMs": 5.1292}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/0/full", "localMs": 5.0827}
+{"used": true, "answer": "? name gross subtotal", "result": "clarify-name", "c": null, "key": "6/0/full", "localMs": 5.4724}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/0/full", "localMs": 5.0423}
+{"used": true, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/1/full", "localMs": 13.9761}
+{"used": true, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/1/full", "localMs": 17.6762}
+{"used": true, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/1/full", "localMs": 11.9455}
+{"used": true, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/1/full", "localMs": 11.696}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/1/full", "localMs": 5.2012}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/1/full", "localMs": 5.3243}
+{"used": true, "answer": "? name gross subtotal", "result": "clarify-name", "c": null, "key": "6/1/full", "localMs": 4.6643}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/1/full", "localMs": 5.0168}
+{"used": true, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/2/full", "localMs": 12.9931}
+{"used": true, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/2/full", "localMs": 21.323}
+{"used": true, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/2/full", "localMs": 11.3974}
+{"used": true, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/2/full", "localMs": 11.4616}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/2/full", "localMs": 5.0195}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/2/full", "localMs": 4.9008}
+{"used": true, "answer": "rename shop.price gross subtotal", "result": "blocked unsupported or ambiguous request", "c": null, "key": "6/2/full", "localMs": 4.6639}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/2/full", "localMs": 5.0672}
+{"used": true, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/0/short", "localMs": 12.7442}
+{"used": true, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/0/short", "localMs": 15.959}
+{"used": true, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/0/short", "localMs": 18.7636}
+{"used": true, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/0/short", "localMs": 11.5899}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/0/short", "localMs": 5.7421}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/0/short", "localMs": 5.0721}
+{"used": true, "answer": "? shop.price gross subtotal", "result": "blocked unsupported question evidence", "c": null, "key": "6/0/short", "localMs": 4.7411}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/0/short", "localMs": 5.333}
+{"used": true, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/1/short", "localMs": 13.7141}
+{"used": true, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/1/short", "localMs": 17.7969}
+{"used": true, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/1/short", "localMs": 11.5063}
+{"used": true, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/1/short", "localMs": 11.7058}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/1/short", "localMs": 4.4675}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "5/1/short", "localMs": 4.8887}
+{"used": true, "answer": "? shop.price gross subtotal", "result": "blocked unsupported question evidence", "c": null, "key": "6/1/short", "localMs": 5.3029}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/1/short", "localMs": 4.8233}
+{"used": true, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/2/short", "localMs": 13.0344}
+{"used": true, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/2/short", "localMs": 17.2653}
+{"used": true, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/2/short", "localMs": 11.3539}
+{"used": true, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/2/short", "localMs": 11.4134}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/2/short", "localMs": 4.7835}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/2/short", "localMs": 4.908}
+{"used": true, "answer": "? shop.price gross subtotal", "result": "blocked unsupported question evidence", "c": null, "key": "6/2/short", "localMs": 4.6707}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/2/short", "localMs": 4.5639}
+{"used": false, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/0/route", "localMs": 13.4336}
+{"used": false, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/0/route", "localMs": 18.676}
+{"used": false, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/0/route", "localMs": 11.665}
+{"used": false, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/0/route", "localMs": 12.0892}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/0/route", "localMs": 4.9192}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/0/route", "localMs": 4.8285}
+{"used": true, "answer": "? shop.price gross subtotal", "result": "blocked unsupported question evidence", "c": null, "key": "6/0/route", "localMs": 4.9507}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/0/route", "localMs": 4.838}
+{"used": false, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/1/route", "localMs": 13.5288}
+{"used": false, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/1/route", "localMs": 18.6629}
+{"used": false, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/1/route", "localMs": 12.7184}
+{"used": false, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/1/route", "localMs": 11.8608}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/1/route", "localMs": 5.2335}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "5/1/route", "localMs": 4.7672}
+{"used": true, "answer": "? shop.price gross subtotal", "result": "blocked unsupported question evidence", "c": null, "key": "6/1/route", "localMs": 5.1573}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/1/route", "localMs": 5.0587}
+{"used": false, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/2/route", "localMs": 13.5194}
+{"used": false, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/2/route", "localMs": 18.405}
+{"used": false, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/2/route", "localMs": 11.5305}
+{"used": false, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/2/route", "localMs": 13.2937}
+{"used": true, "answer": "rename shop.price ticketCost", "result": "blocked unsupported or ambiguous request", "c": null, "key": "4/2/route", "localMs": 6.0054}
+{"used": true, "answer": "move shop.price fees", "result": "blocked unsupported or ambiguous request", "c": null, "key": "5/2/route", "localMs": 4.9848}
+{"used": true, "answer": "? shop.price gross subtotal", "result": "blocked unsupported question evidence", "c": null, "key": "6/2/route", "localMs": 4.6747}
+{"used": true, "answer": "?", "result": "clarify-request", "c": null, "key": "7/2/route", "localMs": 4.8359}
+{"used": false, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/0/host", "localMs": 14.0412}
+{"used": false, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/0/host", "localMs": 17.8903}
+{"used": false, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/0/host", "localMs": 11.2233}
+{"used": false, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/0/host", "localMs": 11.8242}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "4/0/host", "localMs": 5.1309}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "5/0/host", "localMs": 5.1512}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "6/0/host", "localMs": 4.9147}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "7/0/host", "localMs": 4.744}
+{"used": false, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/1/host", "localMs": 12.471}
+{"used": false, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/1/host", "localMs": 16.8908}
+{"used": false, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/1/host", "localMs": 11.7339}
+{"used": false, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/1/host", "localMs": 10.9165}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "4/1/host", "localMs": 5.1132}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "5/1/host", "localMs": 4.9037}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "6/1/host", "localMs": 4.8722}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "7/1/host", "localMs": 4.694}
+{"used": false, "answer": "rename shop.price netCost", "result": "commit", "c": "b1f699c29e798c9e812387e5d377461035322a6dbb675ed332c9d4debaa2377b", "key": "0/2/host", "localMs": 13.0085}
+{"used": false, "answer": "move shop.price fees;rename shop.price chargeNet", "result": "commit", "c": "43864cd5fe0f2d3cd73bebddfaf2b69dfc978f1e9fab7ad40ac83217696638d0", "key": "1/2/host", "localMs": 17.7935}
+{"used": false, "answer": "add-param shop.price district 28", "result": "commit", "c": "097e9d5182554ed9f45e041c2af6e96b1791654fed2302c4e0b4e6d99fe1910c", "key": "2/2/host", "localMs": 12.6321}
+{"used": false, "answer": "extract shop.price addSix", "result": "commit", "c": "a76838ed76b38f3766ba9c9cabbb7b1082c382b1067d7015a803fa2f4dc2c3cb", "key": "3/2/host", "localMs": 11.896}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "4/2/host", "localMs": 5.2485}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "5/2/host", "localMs": 4.9635}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "6/2/host", "localMs": 4.7536}
+{"used": false, "answer": "?", "result": "clarify-request", "c": null, "key": "7/2/host", "localMs": 4.802}

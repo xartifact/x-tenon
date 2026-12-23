@@ -3,12 +3,12 @@ import { skillPath } from "../tasks";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-export async function ask(question: string, selectedSkill = skillPath) {
+export async function ask(question: string, selectedSkill = skillPath, timeoutMs = 0, tier: "Small" | "Plan" = "Small") {
   const cwd = mkdtempSync(join(tmpdir(), "tenon-small-"));
   try {
     const command = [
       "pi",
-      ...route,
+      ...(tier === "Small" ? route : ["--provider", "x-herald", "--model", tier]),
       "--thinking",
       defaultThinking,
       "-p",
@@ -26,11 +26,17 @@ export async function ask(question: string, selectedSkill = skillPath) {
       "/skill:tenon " + question,
     ];
     const proc = Bun.spawn(command, { cwd, stdout: "pipe", stderr: "pipe" });
+    let timedOut = false;
+    const timer = timeoutMs > 0 ? setTimeout(() => {
+      timedOut = true;
+      proc.kill("SIGKILL");
+    }, timeoutMs) : undefined;
     const [stdout, stderr, status] = await Promise.all([
       new Response(proc.stdout).text(),
       new Response(proc.stderr).text(),
       proc.exited,
-    ]);
+    ]).finally(() => clearTimeout(timer));
+    if (timedOut) throw Error("pi timed out after " + timeoutMs + " ms");
     const events = stdout.split("\n").flatMap((s) => {
       try {
         return [JSON.parse(s)];
@@ -60,7 +66,8 @@ export async function ask(question: string, selectedSkill = skillPath) {
       throw Error("pi transport or skill failure");
     }
     const { provider, model, usage } = answer;
-    checkRoute(answer);
+    if (tier === "Small") checkRoute(answer);
+    else if (provider !== "x-herald" || model !== tier) throw Error("Unexpected escalation route");
     return {
       provider,
       model,

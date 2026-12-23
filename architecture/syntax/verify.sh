@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 for style in prefix typed bare; do
-  bun check.ts "$style" "examples/$style.tenon" >"$tmp/$style.json"
+  bun check.ts "$style" "examples/$style.ten" >"$tmp/$style.json"
   diff -u evidence/interface.json "$tmp/$style.json"
 done
 bun tests.ts >"$tmp/tests.json"

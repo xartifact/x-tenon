@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+d=bootstrap/product/behavior
+shasum -a256 -c "$d/data.sha256"
+bun "$d/trial.ts" "$1" | diff -u "$d/score.jsonl" -
+bun "$d/metrics.ts" | diff -u "$d/metrics.md" -

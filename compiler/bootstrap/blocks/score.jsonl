@@ -1,0 +1,4 @@
+{"trial":1,"round":1,"suiteSize":16,"failure":null}
+{"trial":2,"round":1,"suiteSize":16,"failure":{"format":"only the requested body and helpers"}}
+{"trial":2,"round":2,"suiteSize":16,"failure":{"error":{"code":"grammar","column":23,"line":13,"message":"expected }","span":{"end":363,"start":360}},"bodyLine":1}}
+{"trial":3,"round":1,"suiteSize":16,"failure":null}

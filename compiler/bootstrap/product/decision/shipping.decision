@@ -1,0 +1,13 @@
+module policy
+import business
+decision {
+    choose threshold = [10,20,30,40,50];
+    choose standard = [8,9];
+    observe ten = business.shipping(10, threshold);
+    observe twenty = business.shipping(20, threshold);
+    observe thirty = business.shipping(30, threshold);
+    observe forty = business.shipping(40, threshold);
+    observe fifty = business.shipping(50, threshold);
+    observe regular = standard;
+    require unchanged = regular == 9;
+}

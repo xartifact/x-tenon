@@ -3,10 +3,10 @@ use serde_json::Value;
 use std::{fs, os::unix::fs::PermissionsExt, path::Path, process::Command};
 
 fn build(dir: &Path, src: &str, expected: i32, out: &str, path: Option<&str>) -> Value {
-    fs::write(dir.join("源码.tenon"), src).unwrap();
+    fs::write(dir.join("源码.ten"), src).unwrap();
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_tenon"));
     cmd.current_dir(dir)
-        .args(["build", "源码.tenon", "--entry", "demo.start", "-o", out]);
+        .args(["build", "源码.ten", "--entry", "demo.start", "-o", out]);
     if let Some(p) = path {
         cmd.env("PATH", p);
     }
@@ -59,8 +59,8 @@ fn failure_never_publishes_or_replaces_source() {
             .unwrap()
             .to_string()
     };
-    assert_eq!(fail(&valid, 4, "源码.tenon", None), "output");
-    assert_eq!(fs::read_to_string(root.join("源码.tenon")).unwrap(), valid);
+    assert_eq!(fail(&valid, 4, "源码.ten", None), "output");
+    assert_eq!(fs::read_to_string(root.join("源码.ten")).unwrap(), valid);
     assert_eq!(fail(&valid, 4, "app", Some("")), "toolchain");
     assert_eq!(fail(&source("unknown"), 1, "app", None), "unknown");
     assert!(!root.join("app").exists());

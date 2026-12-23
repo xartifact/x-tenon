@@ -1,0 +1,59 @@
+module checked
+import tree
+import audit
+import impact
+
+// Consume only a fresh successful @policy journal. Its trailer must report
+// zero replayed functions: every record originates in the checked lowering.
+pub fn start() -> U64 {
+    val data = read(arg(0))
+    if len(data) < 32 { return 3 }
+    val limit = len(data) - 8
+    val size = tree.get(data, 0)
+    if 1048576 < size { return 3 }
+    if limit < size + 4 { return 3 }
+    if tree.get(data, limit) != 0 { return 3 }
+    val pack = slice(data, 4, size + 4)
+    val writer = 8 + tree.get(pack, 0)
+    val after = writer + tree.get(pack, writer - 4)
+    var states = zeros(size)
+    val root = tree.get(data, size + 4)
+    setByte(edit states, root, 1)
+    var round = 0
+    while round < 64 {
+        var cursor = size + 4
+        var file = 4
+        var count = 0
+        while cursor < limit {
+            if limit < cursor + 20 { return 3 }
+            val id = tree.get(data, cursor)
+            val start = cursor + 20
+            val stop = start + tree.get(data, cursor + 12)
+            if stop < start + 20 { return 3 }
+            cursor = stop + tree.get(data, cursor + 16)
+            if limit < cursor { return 3 }
+            count = count + 1
+            while file + tree.get(pack, file - 4) < id {
+                file = file + tree.get(pack, file - 4) + 4
+                if size < file { return 3 }
+            }
+            if id < file { return 3 }
+            if file != writer {
+                val src = slice(pack, file, file + tree.get(pack, file - 4))
+                if round == 0 {
+                    val emitted = impact.report(src, file, id, data, start, stop)
+                    if emitted != 0 { return emitted }
+                }
+                if byte(states, id) == 1 {
+                    val state = audit.inspect(src, id - file, data, start, stop, edit states, id == root, writer, after)
+                    if state == 0 { return 26 }
+                    setByte(edit states, id, state)
+                }
+            }
+        }
+        if count != tree.get(data, limit + 4) { return 3 }
+        if byte(states, root) == 2 { return 0 }
+        round = round + 1
+    }
+    return 26
+}

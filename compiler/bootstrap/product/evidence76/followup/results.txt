@@ -1,0 +1,4 @@
+host only, six distinct inputs: [True, True, True, True, True, True]
+{'incremental': False, 'correct': [0, 3, 2, 0, 3, 3], 'tokens': 17045, 'piMs': 28715, 'unknownUsage': 0}
+host only, six distinct inputs: [True, True, True, True, True, True]
+{'incremental': True, 'correct': [0, 3, 2, 0, 3, 3], 'tokens': 17045, 'piMs': 28715, 'unknownUsage': 0}

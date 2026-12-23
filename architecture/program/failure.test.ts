@@ -3,9 +3,9 @@ import { test, expect } from "bun:test";
 import { compile } from "./check";
 import { run } from "./run";
 
-const failure = await Bun.file("examples/failure.tenon").text();
-const catalog = await Bun.file("examples/catalog.tenon").text();
-const recovery = await Bun.file("examples/recovery.tenon").text();
+const failure = await Bun.file("examples/failure.ten").text();
+const catalog = await Bun.file("examples/catalog.ten").text();
+const recovery = await Bun.file("examples/recovery.ten").text();
 function checked(files: Record<string, string>) {
   const r = compile(files);
   if (!r.accepted) throw Error(JSON.stringify(r.error));
@@ -108,14 +108,15 @@ test("adding a case can silently widen an enum-wide catch", () => {
 test("ordinary scope exit, early return and absence release in reverse order", () => {
   for (const body of ["return some(1)", "val id = absent()? return some(id)"]) {
     const x =
-      'module x fn absent() -> U64? {return none} fn main() -> U64? {val a = "a" if true {val b = "b" ' +
+      'module x fn touch(s: read String) {} fn absent() -> U64? {return none} fn main() -> U64? {val a = "a" touch(read a) if true {val b = "b" touch(read b) ' +
       body +
       "} return none}";
     const r = run({ x }, "x.main");
     expect(r.ok).toBe(true);
     expect(r.events?.filter((e) => e.action === "drop").map((e) => e.place)).toEqual(["b", "a"]);
   }
-  const x = 'module x fn main(){val a = "a" if true {val b = "b"}}';
+  const x =
+    'module x fn touch(s: read String) {} fn main(){val a = "a" touch(read a) if true {val b = "b" touch(read b)}}';
   expect(
     run({ x }, "x.main")
       .events?.filter((e) => e.action === "drop")

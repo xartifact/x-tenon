@@ -19,7 +19,7 @@ const env = {
   RUSTC_WRAPPER: "",
 };
 const builds = [
-  ["tenon", "app", [cli, "build", "demo.tenon", "--entry", "packet.start", "-o", "app"]],
+  ["tenon", "app", [cli, "build", "demo.ten", "--entry", "packet.start", "-o", "app"]],
   ["go", "prog", ["go", "build", "-o", "prog", "demo.go"]],
   ["rustc", "rs", ["rustc", "--edition=2024", "demo.rs", "-o", "rs"]],
   ["cargo", "target/debug/demo", ["cargo", "build", "--offline", "--quiet"]],

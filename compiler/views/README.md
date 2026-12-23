@@ -2,7 +2,7 @@
 
 MS-043 · US-649 · TASK-1946、TASK-1947 · [规范 S05–S06](../../SPEC.md) · [上轮标量基准](../native/compare/README.md)
 
-[示例](demo.tenon)用两层半开区间，从 UTF-8 字面量中选择 B。索引以字节为单位，榫占前三个字节。读取返回的 U64 不再借用原缓冲区，因此可以在 return 前消费 data。
+[示例](demo.ten)用两层半开区间，从 UTF-8 字面量中选择 B。索引以字节为单位，榫占前三个字节。读取返回的 U64 不再借用原缓冲区，因此可以在 return 前消费 data。
 
 ```tenon
 module packet
@@ -20,8 +20,8 @@ pub fn start() -> U64 {
 
 ```bash
 cargo build --locked --manifest-path compiler/Cargo.toml
-compiler/target/debug/tenon check compiler/views/demo.tenon
-compiler/target/debug/tenon build compiler/views/demo.tenon --entry packet.start -o compiler/target/packet &&
+compiler/target/debug/tenon check compiler/views/demo.ten
+compiler/target/debug/tenon build compiler/views/demo.ten --entry packet.start -o compiler/target/packet &&
   compiler/target/packet
 echo "$?"
 ```
@@ -39,7 +39,7 @@ echo "$?"
 | 允许父视图长度为 1，子视图请求 2 字节 | 构建通过，执行时标出越界并退出 72 |
 | 在末尾建立空切片 | 建立合法，读取第一个字节越界 |
 
-[语法](../src/parse.rs)当前仅接收具名缓冲区及视图，索引为无符号十进制或已绑定 U64，可通过局部绑定传入计算结果。支持显式 read 和省略 read，消费要求 take。未确定字节上下文的独立字面量和拥有者的隐式复制返回 unsupported。当前遇到内建函数同名声明也返回 unsupported。
+[语法](../src/parse.rs)当前仅接收具名缓冲区及视图，索引已扩展为 [U64 表达式](../bootstrap/index/README.md)，支持直接计算偏移。支持显式 read 和省略 read，消费要求 take。未确定字节上下文的独立字面量和拥有者的隐式复制返回 unsupported。当前遇到内建函数同名声明也返回 unsupported。
 
 ## 生成与成本
 

@@ -1,0 +1,11 @@
+module hidden
+pub fn dispatch(n: U64) -> U64
+    ensures bounded = result < 2;
+{
+    return inner(n)
+}
+
+fn inner(n: U64) -> U64 {
+    if n == 42 { return 2 }
+    return 1
+}

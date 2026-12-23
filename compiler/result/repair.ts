@@ -39,7 +39,7 @@ if (import.meta.main) {
           assert.deepEqual(row.revision, revision);
           assert.equal(row.prompt, prompt);
           if (history.some((h) => h.variant === variant && h.trial === row.trial)) return;
-          const path = join(cwd, row.trial + ".tenon");
+          const path = join(cwd, row.trial + ".ten");
           writeFileSync(path, JSON.parse(row.answer).source);
           const r = Bun.spawnSync([resolve(cli), "check", path], { env: { PATH: "" } });
           assert.equal(r.exitCode, 1);

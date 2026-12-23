@@ -6,7 +6,7 @@
 
 ## 从一次查询看三种出口
 
-[库](../program/optional/lib.tenon)中的 Pair 已声明为 view struct。返回类型中的 from 约束成功且有值时各字段的来源，不赋予错误位任何借用权限。
+[库](../program/optional/lib.ten)中的 Pair 已声明为 view struct。返回类型中的 from 约束成功且有值时各字段的来源，不赋予错误位任何借用权限。
 
 ```tenon
 pub fn lookup(x: read Bytes, y: read Bytes, missing: Bool, broken: Bool)
@@ -17,7 +17,7 @@ pub fn lookup(x: read Bytes, y: read Bytes, missing: Bool, broken: Bool)
 }
 ```
 
-[调用方](../program/optional/app.tenon)把 b 传给 x，把 a 传给 y。p 已经处理外层 Result，仍然可能缺失。
+[调用方](../program/optional/app.ten)把 b 传给 x，把 a 传给 y。p 已经处理外层 Result，仍然可能缺失。
 
 ```tenon
 val p = lib.lookup(b, a, missing, broken)?

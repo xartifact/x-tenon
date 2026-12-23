@@ -1,0 +1,3 @@
+module limits
+pub fn accept(n: U64) -> Bool { return n < 250 }
+pub fn unused(n: U64) -> U64 { return n + 1 }

@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
-import { tasks, prompt, revision } from "./tasks";
+import { replayPrompt } from "../../../compiler/agent/archive";
+import { tasks, prompt } from "./tasks";
 import { inspect, next } from "./grade";
 const path = Bun.argv[2] ?? "linking/results.jsonl";
 const rows = (await Bun.file(path).text())
@@ -15,8 +16,8 @@ for (const [i, t] of tasks.entries()) {
     assert(
       row.provider === "x-herald" && row.model === "Small" && row.thinking === "high" && row.loaded,
     );
-    assert(question && row.question === question && row.round === j + 1);
-    assert.deepEqual(row.revision, revision);
+    assert(question && row.question === replayPrompt(row.revision, question) && row.round === j + 1);
+    assert.deepEqual(row.revision, history[0].revision);
     const score = inspect(i, row.answer);
     console.log(JSON.stringify({ id: t.id, round: j + 1, ...score, usage: row.usage }));
     question = score.error ? next(i, row.answer, score.error) : "";

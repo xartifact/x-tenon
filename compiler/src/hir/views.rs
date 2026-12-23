@@ -27,7 +27,11 @@ impl Signatures {
             .enumerate()
             .filter(|(_, r)| visible(&r.name, &r.module));
         let Some((id, _)) = matches.next() else {
-            return Err(s.diagnostic(at, "unknown", "unknown view record"));
+            return Err(s.diagnostic(
+                at,
+                "unknown",
+                "unknown type in this module and its direct imports",
+            ));
         };
         if matches.next().is_some() || self.errors.iter().any(|e| visible(&e.name, &e.module)) {
             return Err(s.diagnostic(at, "ambiguous", "ambiguous view record"));

@@ -2,8 +2,8 @@ import { expect, test } from "bun:test";
 import { compile } from "./check";
 import { run } from "./run";
 import { reviewFailures } from "./review";
-const methods = await Bun.file("examples/methods.tenon").text();
-const model = await Bun.file("examples/model.tenon").text();
+const methods = await Bun.file("examples/methods.ten").text();
+const model = await Bun.file("examples/model.ten").text();
 const reject = (files: Record<string, string>, code: string) =>
   expect(compile(files)).toMatchObject({ accepted: false, error: { code } });
 test("editing a record changes its owner, generic read and method agree, resource drops once", () => {

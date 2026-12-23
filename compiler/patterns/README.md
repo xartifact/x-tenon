@@ -2,9 +2,9 @@
 
 Phase 3D · US-650 · TASK-1954 · [SPEC S08–S09](../../SPEC.md) · [路线图](../../ROADMAP.md)
 
-[stream](stream.tenon) 返回 `Result<Frame?, Fault>`。[reader](reader.tenon) 先匹配 Result，再释放只与 meta 相关的 prefix。缺失路径提前返回后，剩余路径可以解构 body。只要缺失路径也能到达解构点，检查器就拒绝这次访问。
+[stream](stream.ten) 返回 `Result<Frame?, Fault>`。[reader](reader.ten) 先匹配 Result，再释放只与 meta 相关的 prefix。缺失路径提前返回后，剩余路径可以解构 body。只要缺失路径也能到达解构点，检查器就拒绝这次访问。
 
-原生程序使用[简化的 scale](scale.tenon) 计算 raw + 5。参考前端执行[原版三模块样例](../../architecture/program/linking/)，其中 scale 使用方法、协议和泛型。两边使用同一份 reader 与 stream 词元。原生版的协议与泛型在 M4.5 验证，完整负载及六语言七条构建路径在 M4.6 复测。
+原生程序使用[简化的 scale](scale.ten) 计算 raw + 5。参考前端执行[原版三模块样例](../../architecture/program/linking/)，其中 scale 使用方法、协议和泛型。两边使用同一份 reader 与 stream 词元。原生版的协议与泛型在 M4.5 验证，完整负载及六语言七条构建路径在 M4.6 复测。
 
 | empty | failed | 退出码 | 清理顺序 |
 |---|---|---:|---|
@@ -35,7 +35,7 @@ take 表示程序显式消费，drop 表示作用域退出时自动清理。两�
 
 ```bash
 cargo build --offline --locked
-target/debug/tenon check patterns/*.tenon
+target/debug/tenon check patterns/*.ten
 cargo test --offline --locked --test patterns
 bun patterns/replay.ts | diff -u patterns/score.jsonl -
 bash verify.sh

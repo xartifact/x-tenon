@@ -6,7 +6,7 @@
 
 ## 一次接口改动如何影响调用者
 
-[stream.decode](../program/linking/stream.tenon) 返回 `Result<Frame?, Fault>`。其签名中的 `from (meta: x, body: y)` 允许 [reader.inspect](../program/linking/reader.tenon) 在成功分支提前释放 prefix，因为后续只读取来自 data 的 body。[scale.encode](../program/linking/scale.tenon) 接收读出的 U64，执行 edit 方法及泛型协议调用。
+[stream.decode](../program/linking/stream.ten) 返回 `Result<Frame?, Fault>`。其签名中的 `from (meta: x, body: y)` 允许 [reader.inspect](../program/linking/reader.ten) 在成功分支提前释放 prefix，因为后续只读取来自 data 的 body。[scale.encode](../program/linking/scale.ten) 接收读出的 U64，执行 edit 方法及泛型协议调用。
 
 | 输入 | 退出结果 | 按顺序发生的资源事件 |
 |---|---:|---|
@@ -41,7 +41,7 @@
 从 x-tenon 根目录离线复跑。
 
 ```bash
-bun check.ts architecture/program/linking/*.tenon
+bun check.ts architecture/program/linking/*.ten
 cd architecture/program
 bun linking/report.ts
 bun linking/replay.ts

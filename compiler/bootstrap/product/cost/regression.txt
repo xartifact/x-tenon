@@ -1,0 +1,11 @@
+fixed point verified, 6658 type facts
+fixed point verified, 6658 type facts
+delta: 12 revisions including relocation, retarget, prerequisite, removal and rollback matched full TSV
+12 accepted revisions: 11 frontend invocations, 11 journal readers, 7 execution summaries, zero legacy passes; self-read rollback and selective trap passed
+native interval algebra: 720 pairs of domains, 184320 point comparisons passed
+50 identical refresh/edit + 50 stale + 50 status, staging and command guards passed
+reservation, stale, malformed digest, incomplete/double commit, abort at each phase and stable slot passed
+one PID, 12 candidate indexes, 11 prior table pairs reused including rollback, 22 responses identical
+lost commit acknowledgement closes session without publishing revision 2
+frames: binary, UTF-8, empty, 1 MiB boundary, rejected inputs, unpublished failures, five-file pack passed
+bootstrap/compare02/score.jsonl: OK

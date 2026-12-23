@@ -1,0 +1,18 @@
+module scan
+pub fn start() -> U64 {
+    val data = arg(0)
+    var round = 0
+    var count = 0
+    while round < 512 {
+        var i = 0
+        while i < 16384 {
+            if byte(data, i) == 98 {
+                count = count + 1
+                if count == 251 { count = 0 }
+            }
+            i = i + 1
+        }
+        round = round + 1
+    }
+    return count
+}

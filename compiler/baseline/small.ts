@@ -1,3 +1,4 @@
+import { replayPrompt } from "../agent/archive";
 import { ask } from "../../architecture/program/pi/advanced/agent";
 import { revision, skillPath } from "../../architecture/program/frontend/tasks";
 import { root, spec } from "../../architecture/program/conformance/tasks";
@@ -49,13 +50,13 @@ if (Bun.argv[2] === "collect") {
   const tmp = mkdtempSync(join(tmpdir(), "tenon-m1-"));
   try {
     for (const r of rows) {
-      assert.deepEqual(r.revision, revision);
-      assert.equal(r.prompt, prompt);
+      replayPrompt(r.revision);
+      assert.equal(r.prompt, replayPrompt(r.revision, prompt));
       assert(r.provider === "x-herald" && r.model === "Small" && r.loaded && r.thinking === "high");
       let passed = false;
       try {
         const { source } = JSON.parse(r.answer);
-        const file = join(tmp, "ledger.tenon");
+        const file = join(tmp, "ledger.ten");
         writeFileSync(file, source);
         const p = Bun.spawnSync([cli, "check", file], { env: { PATH: "" }, timeout: 5000 });
         assert.equal(p.exitCode, 0);

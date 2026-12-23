@@ -1,0 +1,5 @@
+module demo
+pub fn start() -> U64 {
+  stdout(read(arg(0)))
+  return 0
+}

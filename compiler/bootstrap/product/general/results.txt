@@ -1,0 +1,7 @@
+{"cap": 1024, "mode": "single", "passed": {"compiler": 0, "move": 1, "evolve": 0}, "outcomes": {"truncated": 7, "format": 1, "pass": 1}, "ms": 58239.51, "medianMs": 6843.11, "piMs": 57874, "usageReported": 9, "tokens": {"input": 47957, "cacheRead": 2164, "cacheWrite": 0, "output": 8921}, "totalTokens": 59042}
+{"cap": 1024, "mode": "compose", "passed": {"compiler": 0, "move": 0, "evolve": 0}, "outcomes": {"truncated": 8, "format": 1}, "ms": 54809.67, "medianMs": 5544.52, "piMs": 54461, "usageReported": 9, "tokens": {"input": 48322, "cacheRead": 1802, "cacheWrite": 0, "output": 8865}, "totalTokens": 58989}
+{"cap": 4096, "mode": "single", "passed": {"compiler": 0, "move": 0, "evolve": 0}, "outcomes": {"format": 7, "H24": 1, "invalid target": 1}, "ms": 83431.73, "medianMs": 8921.64, "piMs": 82912, "usageReported": 9, "tokens": {"input": 49758, "cacheRead": 361, "cacheWrite": 0, "output": 14988}, "totalTokens": 65107}
+{"cap": 4096, "mode": "compose", "passed": {"compiler": 0, "move": 0, "evolve": 0}, "outcomes": {"format": 5, "truncated": 3, "mismatch": 1}, "ms": 99335.02, "medianMs": 11548.05, "piMs": 98962, "usageReported": 9, "tokens": {"input": 49763, "cacheRead": 361, "cacheWrite": 0, "output": 20888}, "totalTokens": 71012}
+single compiler median ms 235.42
+compose compiler median ms 107.328
+median reduction % 54.98 wins 10

@@ -1,0 +1,2 @@
+0 7 sites, migrated compiler reproduced original C, omitted caller check 0
+1 5 sites, migrated compiler reproduced original C, omitted caller check 13

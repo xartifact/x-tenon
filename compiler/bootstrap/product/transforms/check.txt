@@ -1,0 +1,1 @@
+6 source orders: selected via caller, 3 reachable functions, same-name isolation, locked result 12

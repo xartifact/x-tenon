@@ -2,7 +2,7 @@
 
 Phase 3D · US-650 · TASK-1953 · [SPEC S06–S07](../../SPEC.md) · [路线图](../../ROADMAP.md)
 
-[stream](stream.tenon) 返回 Frame，meta 借用 prefix，body 借用 data。[relay](relay.tenon) 通过 `from p` 逐字段转发记录。[reader](reader.tenon) 在最后一次整值调用后释放 prefix，继续解构 body 并读取字节。
+[stream](stream.ten) 返回 Frame，meta 借用 prefix，body 借用 data。[relay](relay.ten) 通过 `from p` 逐字段转发记录。[reader](reader.ten) 在最后一次整值调用后释放 prefix，继续解构 body 并读取字节。
 
 ```tenon
 val frame = stream.decode(prefix, data)
@@ -35,9 +35,9 @@ return n
 
 ```bash
 cargo build --offline --locked
-target/debug/tenon check records/*.tenon
+target/debug/tenon check records/*.ten
 out=$(mktemp -d)
-target/debug/tenon build records/*.tenon --entry reader.start -o "$out/demo" --trace-cleanup
+target/debug/tenon build records/*.ten --entry reader.start -o "$out/demo" --trace-cleanup
 "$out/demo" || echo "exit $?"
 cargo test --offline --locked --test records
 bun records/replay.ts | diff -u records/score.jsonl -
@@ -50,3 +50,17 @@ bun records/replay.ts | diff -u records/score.jsonl -
 旧参考前端对跨模块返回外部定义的记录报告 foreign_record。为对照行为，参考执行时将 forward 移到 stream 模块。原生回放保持三模块结构，核对与参考合并版相同的值、清理顺序和来源扩大诊断。
 
 本阶段支持非空、仅含 Bytes 字段的只读视图记录、直接 view Bytes 返回及具名解构。跨调用按来源根保守检查，未推导跨函数的精确字节区间。Option 和 Result 包装记录、match 与判空收窄留给 M4.4。完整三模块 102、37、91 和六语言性能复测属于 M4.6。
+
+## M8.54 · 返回类型迁移
+
+[两端回归](migration.ts)按 S06、S07 验证以下写法。
+
+| 返回形式 | 检查结果 |
+|---|---|
+| `-> view Bytes from x` | 直接借用，保留 view |
+| `-> Frame from (meta: x, body: y)` | Frame 的声明已标记 view，采用此形式 |
+| `-> view Frame from (meta: x, body: y)` | 兼容旧源码，报告 redundant_view，建议移除多余标记 |
+| `-> view U64`、`-> view P`（普通结构体） | view_type |
+| `-> Bytes` | 当前实现尚不支持拥有型字节返回 |
+
+原生 `tenon check` 通过 warnings 给出文件、限定函数名、诊断码、UTF-8 字节半开区间和替换内容。无警告时省略该字段。对含有行注释的签名只删 view 关键字，保留注释。[原生测试](../tests/records.rs)覆盖跨模块转发。参考前端目前仅支持本模块声明的视图记录直接返回。未改变返回值布局或运行时清理。

@@ -11,7 +11,7 @@
 {"id":"type","result":"type"}
 {"id":"arithmetic","result":"type"}
 {"id":"grammar","result":"grammar"}
-{"id":"mutable","result":"profile"}
+{"id":"mutable","result":"1"}
 {"trial":1,"passed":true,"entries":4,"usage":{"input":5326,"cacheRead":0,"cacheWrite":0,"output":2211}}
 {"trial":2,"passed":true,"entries":4,"usage":{"input":5326,"cacheRead":0,"cacheWrite":0,"output":1046}}
 {"trial":3,"passed":true,"entries":4,"usage":{"input":5326,"cacheRead":0,"cacheWrite":0,"output":736}}

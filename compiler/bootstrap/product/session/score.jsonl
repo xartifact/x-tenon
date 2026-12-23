@@ -1,0 +1,6 @@
+{"round":0,"mode":0,"id":"0/full","counts":[1,3,0,0],"want":2247,"pass":true,"usage":{"input":4248,"cacheRead":0,"cacheWrite":0,"output":167}}
+{"round":0,"mode":1,"id":"0/brief","counts":[1,3,0,0],"want":2247,"pass":true,"usage":{"input":1898,"cacheRead":0,"cacheWrite":0,"output":144}}
+{"round":1,"mode":1,"id":"1/brief","counts":[3,0,0,1],"want":2247,"pass":true,"usage":{"input":1897,"cacheRead":0,"cacheWrite":0,"output":249}}
+{"round":1,"mode":0,"id":"1/full","counts":[3,0,0,1],"want":2247,"pass":true,"usage":{"input":4248,"cacheRead":0,"cacheWrite":0,"output":208}}
+{"round":2,"mode":0,"id":"2/full","counts":[0,0,1,3],"want":2247,"pass":true,"usage":{"input":4248,"cacheRead":0,"cacheWrite":0,"output":366}}
+{"round":2,"mode":1,"id":"2/brief","counts":[0,0,1,3],"want":2247,"pass":true,"usage":{"input":1896,"cacheRead":0,"cacheWrite":0,"output":194}}

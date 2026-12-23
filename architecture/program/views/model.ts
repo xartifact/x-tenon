@@ -1,3 +1,4 @@
+import * as comparisons from "../comparisons";
 import { bad, none, classify, payload } from "../optional/types";
 import { flatten } from "../projections/lower";
 import { readModule, type Module, type Expr } from "../parse";
@@ -160,18 +161,19 @@ export function build(
       fail("public_origins", f.at, "declare public result origins with from");
     function expr(e: Expr): Term {
       const { at, name, args } = e;
-      if (unified && (e.op === "<" || e.op === "==" || e.op === "!=")) {
+      if (unified && (comparisons.full ? comparisons.operators.includes(e.op ?? "") : e.op === "<" || e.op === "==" || e.op === "!=")) {
         const left = expr(args![0]),
           right = expr(args![1]);
-        requireType(left, "U64", at);
-        requireType(right, "U64", at);
+        const type = comparisons.full && left.type === "Bool" && !comparisons.order.includes(e.op!) ? "Bool" : "U64";
+        requireType(left, type, at);
+        requireType(right, type, at);
         return {
           type: "Bool",
           roots: [],
           eval: (frame, s) => {
             const a = left.eval(frame, s) as bigint,
               b = right.eval(frame, s) as bigint;
-            return e.op === "<" ? a < b : e.op === "==" ? a === b : a !== b;
+            return comparisons.compare(e.op!, a, b);
           },
         };
       }

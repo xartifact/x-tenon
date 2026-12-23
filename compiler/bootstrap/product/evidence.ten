@@ -1,0 +1,39 @@
+module evidence
+
+pub fn character(code: U64) {
+    var buf = "x"
+    setByte(edit buf, 0, code)
+    stdout(buf)
+}
+
+// Print U64 without division. Build powers only up to 10^19.
+pub fn number(value: U64) {
+    var rest = value
+    var width = 20
+    var visible = false
+    while 0 < width {
+        var power = 1
+        var i = 1
+        while i < width {
+            val twice = power + power
+            val four = twice + twice
+            power = four + four + twice
+            i = i + 1
+        }
+        var digit = 0
+        var smaller = rest < power
+        while smaller == false {
+            rest = rest - power
+            smaller = rest < power
+            digit = digit + 1
+        }
+        if 0 < digit { visible = true }
+        if width == 1 { visible = true }
+        if visible { character(48 + digit) }
+        width = width - 1
+    }
+}
+
+pub fn verdict(value: Bool) {
+    if value { stdout("true") } else { stdout("false") }
+}

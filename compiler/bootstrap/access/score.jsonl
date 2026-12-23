@@ -1,0 +1,4 @@
+{"trial":1,"probes":72,"modules":10,"round":1,"failure":{"format":"JSON"}}
+{"trial":1,"probes":72,"modules":10,"round":2,"failure":null}
+{"trial":2,"probes":72,"modules":10,"round":1,"failure":null}
+{"trial":3,"probes":72,"modules":10,"round":1,"failure":null}

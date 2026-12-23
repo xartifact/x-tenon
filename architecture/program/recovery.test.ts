@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { run } from "./run";
 import { compile } from "./check";
-const recovery = await Bun.file("examples/recovery.tenon").text();
-const catalog = await Bun.file("examples/catalog.tenon").text();
+const recovery = await Bun.file("examples/recovery.ten").text();
+const catalog = await Bun.file("examples/catalog.ten").text();
 const files = { catalog, recovery };
 function probe(expression: string, out = "U64") {
   return run(

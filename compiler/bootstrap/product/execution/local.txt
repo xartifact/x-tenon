@@ -1,0 +1,8 @@
+50 identical refresh/edit + 50 stale + 50 status, staging and command guards passed
+reservation, stale, malformed digest, incomplete/double commit, abort at each phase and stable slot passed
+one PID, 12 candidate indexes, 11 prior table pairs reused including rollback, 22 responses identical
+lost commit acknowledgement closes session without publishing revision 2
+frames: binary, UTF-8, empty, 1 MiB boundary, rejected inputs, unpublished failures, five-file pack passed
+tenon: U64 overflow
+same executable, late overflow rollback, changed facts, damaged binary rebuild, four-entry cap and cleanup passed
+wrong template, snapshot, mask, truncation, trailing data and out-of-range parameter rejected

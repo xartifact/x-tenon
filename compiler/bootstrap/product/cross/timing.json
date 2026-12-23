@@ -1,0 +1,62 @@
+[
+  {
+    "id": "query/0/1",
+    "localMs": 787,
+    "modelMs": 17512
+  },
+  {
+    "id": "full/0/1",
+    "localMs": 805,
+    "modelMs": 37665
+  },
+  {
+    "id": "full/1/1",
+    "localMs": 735,
+    "modelMs": 25458
+  },
+  {
+    "id": "query/1/1",
+    "localMs": 862,
+    "modelMs": 12210
+  },
+  {
+    "id": "full/0/2",
+    "localMs": 729,
+    "modelMs": 33470
+  },
+  {
+    "id": "query/0/2",
+    "localMs": 759,
+    "modelMs": 12548
+  },
+  {
+    "id": "query/1/2",
+    "localMs": 860,
+    "modelMs": 35842
+  },
+  {
+    "id": "full/1/2",
+    "localMs": 799,
+    "modelMs": 13239
+  },
+  {
+    "id": "query/0/3",
+    "localMs": 59,
+    "modelMs": 16082
+  },
+  {
+    "id": "full/0/3",
+    "localMs": 702,
+    "modelMs": 30324
+  },
+  {
+    "id": "full/1/3",
+    "localMs": 766,
+    "modelMs": 19979
+  },
+  {
+    "id": "query/1/3",
+    "localMs": 816,
+    "modelMs": 8355
+  }
+]

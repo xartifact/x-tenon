@@ -35,13 +35,13 @@ try {
     const call = (cmd: string[]) => run(cmd, cwd, env);
     writeFileSync(join(cwd, "demo.go"), file("demo.go"));
     writeFileSync(join(cwd, "demo.rs"), file("demo.rs"));
-    writeFileSync(join(cwd, "demo.tenon"), file("../../baseline/demo.tenon"));
+    writeFileSync(join(cwd, "demo.ten"), file("../../baseline/demo.ten"));
     const warm = call([go, "build", "-x", "-o", "demo", "demo.go"]);
     const goWarm = warm.ms;
     assert(warm.err.includes("/compile ") && warm.err.includes("/link "));
     run([join(cwd, "demo")], cwd, { PATH: "" }, 42);
     const goGrowth = disk() - stdlib;
-    const check = call([cli, "check", "demo.tenon"]).ms;
+    const check = call([cli, "check", "demo.ten"]).ms;
     const rustMeta = call([rustc, "--edition=2024", "--emit=metadata", "demo.rs"]).ms;
     if (i === 19) {
       writeFileSync(

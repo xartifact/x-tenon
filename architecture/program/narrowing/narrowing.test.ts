@@ -110,7 +110,7 @@ test("only the active arm retains its backing buffer", () => {
   ]);
 });
 test("standalone examples and statement/value alternatives", async () => {
-  const load = (name: string) => Bun.file("narrowing/" + name + ".tenon").text();
+  const load = (name: string) => Bun.file("narrowing/" + name + ".ten").text();
   const g = ok(await load("guard"), await load("plain"));
   expect(g.invoke(false).value).toBe(98n);
   expect(ok(await load("enum")).invoke({ tag: "Retry", payload: 27n }).value).toBe(27n);

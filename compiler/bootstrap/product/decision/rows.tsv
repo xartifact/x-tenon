@@ -1,0 +1,94 @@
+choose.threshold=10	choose.standard=8	observe.ten=0	observe.twenty=0	observe.thirty=0	observe.forty=0	observe.fifty=0	observe.regular=8	require.unchanged=false	false
+choose.threshold=10	choose.standard=9	observe.ten=0	observe.twenty=0	observe.thirty=0	observe.forty=0	observe.fifty=0	observe.regular=9	require.unchanged=true	true
+choose.threshold=20	choose.standard=8	observe.ten=6	observe.twenty=0	observe.thirty=0	observe.forty=0	observe.fifty=0	observe.regular=8	require.unchanged=false	false
+choose.threshold=20	choose.standard=9	observe.ten=6	observe.twenty=0	observe.thirty=0	observe.forty=0	observe.fifty=0	observe.regular=9	require.unchanged=true	true
+choose.threshold=30	choose.standard=8	observe.ten=6	observe.twenty=6	observe.thirty=0	observe.forty=0	observe.fifty=0	observe.regular=8	require.unchanged=false	false
+choose.threshold=30	choose.standard=9	observe.ten=6	observe.twenty=6	observe.thirty=0	observe.forty=0	observe.fifty=0	observe.regular=9	require.unchanged=true	true
+choose.threshold=40	choose.standard=8	observe.ten=6	observe.twenty=6	observe.thirty=6	observe.forty=0	observe.fifty=0	observe.regular=8	require.unchanged=false	false
+choose.threshold=40	choose.standard=9	observe.ten=6	observe.twenty=6	observe.thirty=6	observe.forty=0	observe.fifty=0	observe.regular=9	require.unchanged=true	true
+choose.threshold=50	choose.standard=8	observe.ten=6	observe.twenty=6	observe.thirty=6	observe.forty=6	observe.fifty=0	observe.regular=8	require.unchanged=false	false
+choose.threshold=50	choose.standard=9	observe.ten=6	observe.twenty=6	observe.thirty=6	observe.forty=6	observe.fifty=0	observe.regular=9	require.unchanged=true	true
+choose.packing=3	choose.sorting=4	choose.sending=5	choose.scanning=6	observe.pack=3	observe.sort=4	observe.send=5	observe.scan=6	observe.total=7	require.single=false	false
+choose.packing=3	choose.sorting=4	choose.sending=5	choose.scanning=12	observe.pack=3	observe.sort=4	observe.send=5	observe.scan=12	observe.total=7	require.single=true	true
+choose.packing=3	choose.sorting=4	choose.sending=12	choose.scanning=6	observe.pack=3	observe.sort=4	observe.send=12	observe.scan=6	observe.total=7	require.single=true	true
+choose.packing=3	choose.sorting=4	choose.sending=12	choose.scanning=12	observe.pack=3	observe.sort=4	observe.send=12	observe.scan=12	observe.total=7	require.single=false	false
+choose.packing=3	choose.sorting=12	choose.sending=5	choose.scanning=6	observe.pack=3	observe.sort=12	observe.send=5	observe.scan=6	observe.total=15	require.single=true	true
+choose.packing=3	choose.sorting=12	choose.sending=5	choose.scanning=12	observe.pack=3	observe.sort=12	observe.send=5	observe.scan=12	observe.total=15	require.single=false	false
+choose.packing=3	choose.sorting=12	choose.sending=12	choose.scanning=6	observe.pack=3	observe.sort=12	observe.send=12	observe.scan=6	observe.total=15	require.single=false	false
+choose.packing=3	choose.sorting=12	choose.sending=12	choose.scanning=12	observe.pack=3	observe.sort=12	observe.send=12	observe.scan=12	observe.total=15	require.single=false	false
+choose.packing=12	choose.sorting=4	choose.sending=5	choose.scanning=6	observe.pack=12	observe.sort=4	observe.send=5	observe.scan=6	observe.total=16	require.single=true	true
+choose.packing=12	choose.sorting=4	choose.sending=5	choose.scanning=12	observe.pack=12	observe.sort=4	observe.send=5	observe.scan=12	observe.total=16	require.single=false	false
+choose.packing=12	choose.sorting=4	choose.sending=12	choose.scanning=6	observe.pack=12	observe.sort=4	observe.send=12	observe.scan=6	observe.total=16	require.single=false	false
+choose.packing=12	choose.sorting=4	choose.sending=12	choose.scanning=12	observe.pack=12	observe.sort=4	observe.send=12	observe.scan=12	observe.total=16	require.single=false	false
+choose.packing=12	choose.sorting=12	choose.sending=5	choose.scanning=6	observe.pack=12	observe.sort=12	observe.send=5	observe.scan=6	observe.total=24	require.single=false	false
+choose.packing=12	choose.sorting=12	choose.sending=5	choose.scanning=12	observe.pack=12	observe.sort=12	observe.send=5	observe.scan=12	observe.total=24	require.single=false	false
+choose.packing=12	choose.sorting=12	choose.sending=12	choose.scanning=6	observe.pack=12	observe.sort=12	observe.send=12	observe.scan=6	observe.total=24	require.single=false	false
+choose.packing=12	choose.sorting=12	choose.sending=12	choose.scanning=12	observe.pack=12	observe.sort=12	observe.send=12	observe.scan=12	observe.total=24	require.single=false	false
+choose.seller=2	choose.platform=0	observe.merchant=2	observe.service=0	observe.total=2	require.conserved=false	require.floor=false	false
+choose.seller=2	choose.platform=2	observe.merchant=2	observe.service=2	observe.total=4	require.conserved=false	require.floor=true	false
+choose.seller=2	choose.platform=3	observe.merchant=2	observe.service=3	observe.total=5	require.conserved=false	require.floor=true	false
+choose.seller=2	choose.platform=4	observe.merchant=2	observe.service=4	observe.total=6	require.conserved=false	require.floor=true	false
+choose.seller=2	choose.platform=5	observe.merchant=2	observe.service=5	observe.total=7	require.conserved=false	require.floor=true	false
+choose.seller=2	choose.platform=6	observe.merchant=2	observe.service=6	observe.total=8	require.conserved=false	require.floor=true	false
+choose.seller=2	choose.platform=7	observe.merchant=2	observe.service=7	observe.total=9	require.conserved=false	require.floor=true	false
+choose.seller=2	choose.platform=8	observe.merchant=2	observe.service=8	observe.total=10	require.conserved=true	require.floor=true	true
+choose.seller=3	choose.platform=0	observe.merchant=3	observe.service=0	observe.total=3	require.conserved=false	require.floor=false	false
+choose.seller=3	choose.platform=2	observe.merchant=3	observe.service=2	observe.total=5	require.conserved=false	require.floor=true	false
+choose.seller=3	choose.platform=3	observe.merchant=3	observe.service=3	observe.total=6	require.conserved=false	require.floor=true	false
+choose.seller=3	choose.platform=4	observe.merchant=3	observe.service=4	observe.total=7	require.conserved=false	require.floor=true	false
+choose.seller=3	choose.platform=5	observe.merchant=3	observe.service=5	observe.total=8	require.conserved=false	require.floor=true	false
+choose.seller=3	choose.platform=6	observe.merchant=3	observe.service=6	observe.total=9	require.conserved=false	require.floor=true	false
+choose.seller=3	choose.platform=7	observe.merchant=3	observe.service=7	observe.total=10	require.conserved=true	require.floor=true	true
+choose.seller=3	choose.platform=8	observe.merchant=3	observe.service=8	observe.total=11	require.conserved=false	require.floor=true	false
+choose.seller=4	choose.platform=0	observe.merchant=4	observe.service=0	observe.total=4	require.conserved=false	require.floor=false	false
+choose.seller=4	choose.platform=2	observe.merchant=4	observe.service=2	observe.total=6	require.conserved=false	require.floor=true	false
+choose.seller=4	choose.platform=3	observe.merchant=4	observe.service=3	observe.total=7	require.conserved=false	require.floor=true	false
+choose.seller=4	choose.platform=4	observe.merchant=4	observe.service=4	observe.total=8	require.conserved=false	require.floor=true	false
+choose.seller=4	choose.platform=5	observe.merchant=4	observe.service=5	observe.total=9	require.conserved=false	require.floor=true	false
+choose.seller=4	choose.platform=6	observe.merchant=4	observe.service=6	observe.total=10	require.conserved=true	require.floor=true	true
+choose.seller=4	choose.platform=7	observe.merchant=4	observe.service=7	observe.total=11	require.conserved=false	require.floor=true	false
+choose.seller=4	choose.platform=8	observe.merchant=4	observe.service=8	observe.total=12	require.conserved=false	require.floor=true	false
+choose.seller=6	choose.platform=0	observe.merchant=6	observe.service=0	observe.total=6	require.conserved=false	require.floor=false	false
+choose.seller=6	choose.platform=2	observe.merchant=6	observe.service=2	observe.total=8	require.conserved=false	require.floor=true	false
+choose.seller=6	choose.platform=3	observe.merchant=6	observe.service=3	observe.total=9	require.conserved=false	require.floor=true	false
+choose.seller=6	choose.platform=4	observe.merchant=6	observe.service=4	observe.total=10	require.conserved=true	require.floor=true	true
+choose.seller=6	choose.platform=5	observe.merchant=6	observe.service=5	observe.total=11	require.conserved=false	require.floor=true	false
+choose.seller=6	choose.platform=6	observe.merchant=6	observe.service=6	observe.total=12	require.conserved=false	require.floor=true	false
+choose.seller=6	choose.platform=7	observe.merchant=6	observe.service=7	observe.total=13	require.conserved=false	require.floor=true	false
+choose.seller=6	choose.platform=8	observe.merchant=6	observe.service=8	observe.total=14	require.conserved=false	require.floor=true	false
+choose.seller=7	choose.platform=0	observe.merchant=7	observe.service=0	observe.total=7	require.conserved=false	require.floor=false	false
+choose.seller=7	choose.platform=2	observe.merchant=7	observe.service=2	observe.total=9	require.conserved=false	require.floor=true	false
+choose.seller=7	choose.platform=3	observe.merchant=7	observe.service=3	observe.total=10	require.conserved=true	require.floor=true	true
+choose.seller=7	choose.platform=4	observe.merchant=7	observe.service=4	observe.total=11	require.conserved=false	require.floor=true	false
+choose.seller=7	choose.platform=5	observe.merchant=7	observe.service=5	observe.total=12	require.conserved=false	require.floor=true	false
+choose.seller=7	choose.platform=6	observe.merchant=7	observe.service=6	observe.total=13	require.conserved=false	require.floor=true	false
+choose.seller=7	choose.platform=7	observe.merchant=7	observe.service=7	observe.total=14	require.conserved=false	require.floor=true	false
+choose.seller=7	choose.platform=8	observe.merchant=7	observe.service=8	observe.total=15	require.conserved=false	require.floor=true	false
+choose.seller=8	choose.platform=0	observe.merchant=8	observe.service=0	observe.total=8	require.conserved=false	require.floor=false	false
+choose.seller=8	choose.platform=2	observe.merchant=8	observe.service=2	observe.total=10	require.conserved=true	require.floor=true	true
+choose.seller=8	choose.platform=3	observe.merchant=8	observe.service=3	observe.total=11	require.conserved=false	require.floor=true	false
+choose.seller=8	choose.platform=4	observe.merchant=8	observe.service=4	observe.total=12	require.conserved=false	require.floor=true	false
+choose.seller=8	choose.platform=5	observe.merchant=8	observe.service=5	observe.total=13	require.conserved=false	require.floor=true	false
+choose.seller=8	choose.platform=6	observe.merchant=8	observe.service=6	observe.total=14	require.conserved=false	require.floor=true	false
+choose.seller=8	choose.platform=7	observe.merchant=8	observe.service=7	observe.total=15	require.conserved=false	require.floor=true	false
+choose.seller=8	choose.platform=8	observe.merchant=8	observe.service=8	observe.total=16	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=0	observe.merchant=10	observe.service=0	observe.total=10	require.conserved=true	require.floor=false	false
+choose.seller=10	choose.platform=2	observe.merchant=10	observe.service=2	observe.total=12	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=3	observe.merchant=10	observe.service=3	observe.total=13	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=4	observe.merchant=10	observe.service=4	observe.total=14	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=5	observe.merchant=10	observe.service=5	observe.total=15	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=6	observe.merchant=10	observe.service=6	observe.total=16	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=7	observe.merchant=10	observe.service=7	observe.total=17	require.conserved=false	require.floor=true	false
+choose.seller=10	choose.platform=8	observe.merchant=10	observe.service=8	observe.total=18	require.conserved=false	require.floor=true	false
+choose.cutoff=9	choose.daily=6	choose.old=15	observe.eight=20	observe.ten=6	observe.twelve=6	observe.fifteen=6	observe.legacy=15	require.unchanged=false	false
+choose.cutoff=9	choose.daily=6	choose.old=30	observe.eight=20	observe.ten=6	observe.twelve=6	observe.fifteen=6	observe.legacy=30	require.unchanged=true	true
+choose.cutoff=9	choose.daily=12	choose.old=15	observe.eight=20	observe.ten=12	observe.twelve=12	observe.fifteen=12	observe.legacy=15	require.unchanged=false	false
+choose.cutoff=9	choose.daily=12	choose.old=30	observe.eight=20	observe.ten=12	observe.twelve=12	observe.fifteen=12	observe.legacy=30	require.unchanged=true	true
+choose.cutoff=11	choose.daily=6	choose.old=15	observe.eight=20	observe.ten=20	observe.twelve=6	observe.fifteen=6	observe.legacy=15	require.unchanged=false	false
+choose.cutoff=11	choose.daily=6	choose.old=30	observe.eight=20	observe.ten=20	observe.twelve=6	observe.fifteen=6	observe.legacy=30	require.unchanged=true	true
+choose.cutoff=11	choose.daily=12	choose.old=15	observe.eight=20	observe.ten=20	observe.twelve=12	observe.fifteen=12	observe.legacy=15	require.unchanged=false	false
+choose.cutoff=11	choose.daily=12	choose.old=30	observe.eight=20	observe.ten=20	observe.twelve=12	observe.fifteen=12	observe.legacy=30	require.unchanged=true	true
+choose.cutoff=14	choose.daily=6	choose.old=15	observe.eight=20	observe.ten=20	observe.twelve=20	observe.fifteen=6	observe.legacy=15	require.unchanged=false	false
+choose.cutoff=14	choose.daily=6	choose.old=30	observe.eight=20	observe.ten=20	observe.twelve=20	observe.fifteen=6	observe.legacy=30	require.unchanged=true	true
+choose.cutoff=14	choose.daily=12	choose.old=15	observe.eight=20	observe.ten=20	observe.twelve=20	observe.fifteen=12	observe.legacy=15	require.unchanged=false	false
+choose.cutoff=14	choose.daily=12	choose.old=30	observe.eight=20	observe.ten=20	observe.twelve=20	observe.fifteen=12	observe.legacy=30	require.unchanged=true	true

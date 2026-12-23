@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-bun check.ts examples/*.tenon >/dev/null
+bun check.ts examples/*.ten >/dev/null
 bun tests.ts
 bun test execution.test.ts recovery.test.ts failure.test.ts composition.test.ts payload.test.ts protocol.test.ts methods.test.ts read.test.ts chains.test.ts
-bun run.ts --diagnose payload.main examples/payload.tenon | diff -u payload-diagnostic.json -
+bun run.ts --diagnose payload.main examples/payload.ten | diff -u payload-diagnostic.json -
 bun composition-cost.ts | diff -u composition-cost.json -
 (cd ../core
   bun cases.ts | diff -u evidence/cases.json -
@@ -23,7 +23,7 @@ bun test pi/advanced/advanced.test.ts
 bun pi/advanced/score.ts | diff -u pi/advanced/score.jsonl -
 shasum -a 256 -c pi/chains/results.sha256
 bun pi/chains/replay.ts | diff -u pi/chains/score.jsonl -
-bun check.ts --concise ../types/temporary.tenon >/dev/null
+bun check.ts --concise ../types/temporary.ten >/dev/null
 bun test views/model.test.ts
 shasum -a 256 -c views/results.sha256
 bun views/report.ts | diff -u views/report.json -
@@ -57,9 +57,13 @@ bun conformance/replay.ts conformance/results.jsonl --legacy | diff -u conforman
 bun conformance/replay.ts | diff -u conformance/score.jsonl -
 bun test frontend/frontend.test.ts
 shasum -a 256 -c frontend/results.sha256
-bun ../../check.ts frontend/lib.tenon frontend/app.tenon | diff -u frontend/example.json -
+bun ../../check.ts frontend/lib.ten frontend/app.ten | diff -u frontend/example.json -
 bun frontend/replay.ts | diff -u frontend/score.jsonl -
 bun test linking/link.test.ts
 shasum -a 256 -c linking/results.sha256
 bun linking/report.ts | diff -u linking/report.json -
 bun linking/replay.ts | diff -u linking/score.jsonl -
+
+bun test safety/loop.test.ts safety/cleanup.test.ts
+shasum -a 256 -c safety/data.sha256
+bun safety/loop.ts | diff -u safety/score.jsonl -

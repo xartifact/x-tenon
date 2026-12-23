@@ -1,0 +1,13 @@
+module rates
+pub fn member(n: U64) -> U64
+    ensures ceiling = result < 7;
+    ensures eligible = rates.correct(n, result);
+{
+    if n < 60 { return 6 }
+    return 0
+}
+
+pub fn correct(amount: U64, fee: U64) -> Bool {
+    if amount < 60 { return fee == 6 }
+    return fee == 0
+}

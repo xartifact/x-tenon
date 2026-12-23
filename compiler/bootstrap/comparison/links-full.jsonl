@@ -1,0 +1,4 @@
+{"trial":1,"round":1,"suiteSize":18,"failure":{"error":{"code":"duplicate","column":7,"line":12,"message":"duplicate local","related":{"end":158,"start":153},"span":{"end":237,"start":232}},"bodyLine":3}}
+{"trial":1,"round":2,"suiteSize":18,"failure":{"case":1,"source":"module main import lib import other fn run(){other.f() f() lib.f()} fn f(){}\nmodule lib pub fn f(){} fn hidden(){} pub fn far(a: U64){}\nmodule other pub fn f(){} pub fn hidden(){}","expected":"0004000000330000009200000014000000000400000037000000040000004700000000040000003f0000005400000012000000","actual":"0704000000330000000000000000000000","expectedCode":0,"code":7,"error":""}}
+{"trial":2,"round":1,"suiteSize":18,"failure":null}
+{"trial":3,"round":1,"suiteSize":18,"failure":null}

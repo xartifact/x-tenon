@@ -1,0 +1,13 @@
+module policy
+import business
+decision {
+    choose cutoff = [9,11,14];
+    choose daily = [6,12];
+    choose old = [15,30];
+    observe eight = business.quota(8, cutoff, daily);
+    observe ten = business.quota(10, cutoff, daily);
+    observe twelve = business.quota(12, cutoff, daily);
+    observe fifteen = business.quota(15, cutoff, daily);
+    observe legacy = old;
+    require unchanged = legacy == 30;
+}

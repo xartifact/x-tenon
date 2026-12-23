@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tenon",
+    "medianMs": 27.964,
+    "p95Ms": 30.371,
+    "cpuMs": 27.435,
+    "MiBps": 286.085,
+    "peakMiB": 1.703,
+    "bytes": 33608
+  },
+  {
+    "id": "tenonO2",
+    "medianMs": 14.376,
+    "p95Ms": 16.178,
+    "cpuMs": 13.893,
+    "MiBps": 556.487,
+    "peakMiB": 1.688,
+    "bytes": 33608
+  },
+  {
+    "id": "go",
+    "medianMs": 18.604,
+    "p95Ms": 20.824,
+    "cpuMs": 18.181,
+    "MiBps": 430.007,
+    "peakMiB": 4.063,
+    "bytes": 2214658
+  },
+  {
+    "id": "rustc",
+    "medianMs": 17.235,
+    "p95Ms": 18.356,
+    "cpuMs": 16.748,
+    "MiBps": 464.184,
+    "peakMiB": 1.875,
+    "bytes": 470104
+  },
+  {
+    "id": "cargo",
+    "medianMs": 17.443,
+    "p95Ms": 21.303,
+    "cpuMs": 16.941,
+    "MiBps": 458.649,
+    "peakMiB": 1.875,
+    "bytes": 434416
+  },
+  {
+    "id": "zig",
+    "medianMs": 14.789,
+    "p95Ms": 19.237,
+    "cpuMs": 14.299,
+    "MiBps": 540.928,
+    "peakMiB": 1.734,
+    "bytes": 468848
+  },
+  {
+    "id": "c",
+    "medianMs": 8.978,
+    "p95Ms": 10.059,
+    "cpuMs": 8.494,
+    "MiBps": 891.094,
+    "peakMiB": 1.688,
+    "bytes": 33424
+  },
+  {
+    "id": "cpp",
+    "medianMs": 8.856,
+    "p95Ms": 9.893,
+    "cpuMs": 8.433,
+    "MiBps": 903.306,
+    "peakMiB": 1.688,
+    "bytes": 33424
+  }
+]

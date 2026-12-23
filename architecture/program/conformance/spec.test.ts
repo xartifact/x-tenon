@@ -7,6 +7,7 @@ import { bad } from "../optional/types";
 import { spec, skillPath, tasks } from "./tasks";
 import { checkAnswer } from "./replay";
 import { resolve, dirname } from "node:path";
+import { createHash } from "node:crypto";
 const [meter, packet, app, enumApp] = [...spec.matchAll(/```tenon\n([\s\S]*?)```/g)].map(
   (m) => m[1],
 );
@@ -89,4 +90,18 @@ test("the host verifier detects a behavior change despite valid syntax", () => {
       JSON.stringify({ ...files, app: files.app.replace("byte(chosen, 1)", "byte(chosen, 0)") }),
     ),
   ).toThrow();
+});
+test("archived draft inputs keep their recorded revision", async () => {
+  const path = "conformance/results.jsonl",
+    hash = (s: string) => createHash("sha256").update(s).digest("hex");
+  const before = await Bun.file(path).text();
+  const draft = await Bun.file("conformance/draft1.json").json();
+  const revision = { draft: hash(draft.spec), skill: hash(draft.skill) };
+  const rows = before
+    .trim()
+    .split("\n")
+    .map((s) => JSON.parse(s));
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) expect(row.revision).toEqual(revision);
+  expect(await Bun.file(path).text()).toBe(before);
 });

@@ -1,0 +1,9 @@
+module trial
+pub fn quota(day: U64) -> U64
+    ensures positive = 0 < result;
+    ensures ceiling = result < 21;
+{
+    if day < 8 { return 20 }
+    if 14 < day { return 5 }
+    return 12
+}

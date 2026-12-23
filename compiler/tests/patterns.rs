@@ -1,7 +1,9 @@
-use tenon::{Snapshot, check_files, mir, native};
-const STREAM: &str = include_str!("../patterns/stream.tenon");
-const READER: &str = include_str!("../patterns/reader.tenon");
-const SCALE: &str = include_str!("../patterns/scale.tenon");
+use tenon::{Snapshot, check_files};
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+use tenon::{mir, native};
+const STREAM: &str = include_str!("../patterns/stream.ten");
+const READER: &str = include_str!("../patterns/reader.ten");
+const SCALE: &str = include_str!("../patterns/scale.ten");
 const PACKET: &str = "module app
 pub enum Packet { Count(n: U64), End }
 pub fn run(packet: Packet) -> U64 {
@@ -139,13 +141,31 @@ mod execution {
         assert!(r.hir.is_some(), "{r:?} {src}");
         let p = mir::lower_with_trace(&r.hir.unwrap(), entry, true).unwrap();
         let dir = tempfile::tempdir().unwrap();
-        let input = dir.path().join("test.tenon");
+        let input = dir.path().join("test.ten");
         std::fs::write(&input, src).unwrap();
         let output = dir.path().join("demo");
         native::build(&p, &input, &output).unwrap();
         let o = std::process::Command::new(output).output().unwrap();
         assert_eq!(o.status.code(), Some(code), "{o:?} {src}");
         assert_eq!(String::from_utf8(o.stderr).unwrap(), trace, "{src}");
+    }
+    #[test]
+    fn repeat_read_or_recompute_after_edit() {
+        for (tail, exit) in [
+            ("return first+byte(p.v,0)", 130),
+            (
+                "setByte(edit x,0,66) val q=get(x) if q==none{return 1} return first+byte(q.v,0)",
+                131,
+            ),
+            ("release(take x) return first", 65),
+        ] {
+            run(
+                &observe(tail),
+                "m.start",
+                exit,
+                if exit == 65 { "take x\n" } else { "drop x\n" },
+            );
+        }
     }
     #[test]
     fn scalar_payloads_and_lazy_match_expression() {
@@ -253,4 +273,50 @@ fn matching_tag_preserves_partial_invalidation_and_prior_writes() {
     ] {
         assert_eq!(check(&changed).error.unwrap().code, "conflict");
     }
+}
+
+fn observe(tail: &str) -> String {
+    format!(
+        r#"module m
+pub view struct P {{ v:Bytes }}
+fn get(x:read Bytes)->P? {{return some(P(x))}}
+pub fn start()->U64 {{
+ var x="A"
+ val p=get(x)
+ if p==none {{return 0}}
+ val first=byte(p.v,0)
+ {tail}
+}}"#
+    )
+}
+
+#[test]
+fn presence_is_local_to_one_evaluation_and_does_not_refresh_storage() {
+    for action in ["setByte(edit x,0,66)", "release(take x)"] {
+        for later in [
+            "return byte(p.v,0)",
+            "val {v}=p return byte(v,0)",
+            "match p {none=>{return 0} some(q)=>{return byte(q.v,0)}}",
+        ] {
+            let src = observe(&format!("{action}\n {later}"));
+            let report = check(&src);
+            assert!(report.hir.is_none());
+            let err = report.error.unwrap();
+            assert_eq!((err.code, err.line), ("conflict", 9), "{src}");
+            assert_eq!(&src[err.span], "x");
+            assert!(err.related.unwrap().start >= src.find(later).unwrap());
+        }
+        let src = observe(&format!("{action} return first"));
+        assert!(check(&src).hir.is_some());
+    }
+    for change in ["", "setByte(edit x,0,66)"] {
+        let src = observe(&format!("{change} val q=get(x) return byte(q.v,0)"));
+        let err = check(&src).error.unwrap();
+        assert_eq!(err.code, "optional");
+        assert_eq!(err.span.start, src.rfind("q.v").unwrap() + 2);
+    }
+    let err = check(&observe("release(take x) val q=get(x) return first"))
+        .error
+        .unwrap();
+    assert_eq!(err.code, "moved");
 }

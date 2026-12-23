@@ -1,4 +1,4 @@
-import { revision } from "../../architecture/program/frontend/tasks";
+import { replayPrompt } from "../agent/archive";
 import { run } from "../../architecture/program/run";
 import { prompt } from "./trial";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
@@ -15,8 +15,8 @@ const cwd = mkdtempSync(join(tmpdir(), "tenon-native-"));
 function check(source: string, entry: string, expected: string, diagnostic?: string) {
   const output = join(cwd, "program");
   rmSync(output, { force: true });
-  writeFileSync(join(cwd, "test.tenon"), source);
-  const r = Bun.spawnSync([cli, "build", "test.tenon", "--entry", entry, "-o", "program"], { cwd });
+  writeFileSync(join(cwd, "test.ten"), source);
+  const r = Bun.spawnSync([cli, "build", "test.ten", "--entry", entry, "-o", "program"], { cwd });
   const status = JSON.parse(r.stdout.toString());
   if (expected === "reject") {
     assert.equal(status.error.code, diagnostic);
@@ -44,7 +44,7 @@ function check(source: string, entry: string, expected: string, diagnostic?: str
 try {
   for (const c of rows("baseline/cases.jsonl")) {
     const reject = c.status !== "ok" || c.id === "bool";
-    const code = c.id === "bool" ? "entry_type" : c.id === "mutable" ? "profile" : c.observed;
+    const code = c.id === "bool" ? "entry_type" : c.observed;
     check(
       c.text,
       "demo.start",
@@ -59,18 +59,18 @@ try {
     [1, 2, 3],
   );
   for (const row of trials) {
-    assert.deepEqual(row.revision, revision);
+    replayPrompt(row.revision);
     assert(
       row.model === "Small" &&
         row.provider === "x-herald" &&
         row.thinking === "high" &&
         row.loaded &&
-        row.prompt === prompt,
+        row.prompt === replayPrompt(row.revision, prompt),
     );
     const { source } = JSON.parse(row.answer);
-    writeFileSync(join(cwd, "test.tenon"), source);
+    writeFileSync(join(cwd, "test.ten"), source);
     const hir = JSON.parse(
-      Bun.spawnSync([cli, "check", "test.tenon"], { cwd }).stdout.toString(),
+      Bun.spawnSync([cli, "check", "test.ten"], { cwd }).stdout.toString(),
     ).hir;
     assert.deepEqual(
       hir.functions.map((f: any) => f.name),

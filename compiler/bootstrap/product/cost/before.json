@@ -1,0 +1,798 @@
+{
+  "median_ms": {
+    "edits": {
+      "build": 440.91700000000003,
+      "contract": 30.740499999999997,
+      "execute": 684.8599999999999,
+      "generate": 14.288,
+      "inspect_other": 840.5425,
+      "outside": 28.52985349999988,
+      "semantic": 10.0495,
+      "strip": 30.08,
+      "summary": 21.81,
+      "total": 2096.239041
+    },
+    "rebuild": {
+      "build": 440.91700000000003,
+      "contract": 17.793,
+      "execute": 684.8599999999999,
+      "generate": 8.507000000000001,
+      "inspect_other": 507.91999999999996,
+      "outside": 19.18183149999993,
+      "semantic": 6.0445,
+      "strip": 17.4595,
+      "summary": 21.81,
+      "total": 1720.0965824999998
+    },
+    "reuse": {
+      "build": 0.0,
+      "contract": 12.6625,
+      "execute": 0.0,
+      "generate": 5.710000000000001,
+      "inspect_other": 332.78999999999996,
+      "outside": 9.13397900000001,
+      "semantic": 4.0105,
+      "strip": 12.4315,
+      "summary": 0.0,
+      "total": 376.977416
+    }
+  },
+  "trials": [
+    [
+      {
+        "strip": 97.38,
+        "contract": 4.281,
+        "semantic": 1.565,
+        "generate": 2.661,
+        "build": 85.393,
+        "execute": 89.674,
+        "summary": 179.786,
+        "inspect_other": 922.819,
+        "outside": 330.796875,
+        "total": 1714.355875
+      },
+      {
+        "strip": 4.905,
+        "contract": 4.59,
+        "semantic": 1.013,
+        "generate": 1.331,
+        "inspect_other": 89.20599999999999,
+        "outside": 2.6527090000000157,
+        "total": 103.697709
+      },
+      {
+        "strip": 2.421,
+        "contract": 2.609,
+        "semantic": 1.011,
+        "generate": 1.491,
+        "inspect_other": 81.065,
+        "outside": 1.8652500000000032,
+        "total": 90.46225
+      },
+      {
+        "strip": 2.368,
+        "contract": 2.331,
+        "semantic": 0.974,
+        "generate": 1.289,
+        "build": 75.247,
+        "execute": 162.991,
+        "summary": 4.242,
+        "inspect_other": 79.997,
+        "outside": 3.5288329999999632,
+        "total": 332.967833
+      },
+      {
+        "strip": 3.507,
+        "contract": 3.574,
+        "semantic": 0.973,
+        "generate": 1.564,
+        "build": 73.057,
+        "execute": 85.652,
+        "summary": 3.451,
+        "inspect_other": 84.392,
+        "outside": 3.217999999999961,
+        "total": 259.388
+      },
+      {
+        "strip": 2.716,
+        "contract": 3.201,
+        "semantic": 0.973,
+        "generate": 1.318,
+        "build": 70.545,
+        "execute": 92.245,
+        "summary": 3.787,
+        "inspect_other": 81.11,
+        "outside": 3.092250000000007,
+        "total": 258.98725
+      },
+      {
+        "strip": 3.112,
+        "contract": 2.992,
+        "semantic": 1.057,
+        "generate": 1.341,
+        "build": 70.846,
+        "execute": 85.823,
+        "summary": 3.148,
+        "inspect_other": 81.144,
+        "outside": 2.9645000000000152,
+        "total": 252.4275
+      },
+      {
+        "strip": 2.906,
+        "contract": 3.018,
+        "semantic": 1.066,
+        "generate": 1.674,
+        "inspect_other": 81.335,
+        "outside": 2.248666,
+        "total": 92.247666
+      },
+      {
+        "strip": 2.811,
+        "contract": 2.801,
+        "semantic": 1.02,
+        "generate": 1.323,
+        "build": 69.85,
+        "execute": 144.635,
+        "summary": 3.982,
+        "inspect_other": 79.42800000000001,
+        "outside": 3.0539159999999583,
+        "total": 308.903916
+      },
+      {
+        "strip": 3.323,
+        "contract": 3.161,
+        "semantic": 0.925,
+        "generate": 1.499,
+        "inspect_other": 83.77600000000001,
+        "outside": 2.0980419999999924,
+        "total": 94.782042
+      },
+      {
+        "strip": 2.694,
+        "contract": 2.992,
+        "semantic": 1.038,
+        "generate": 1.52,
+        "build": 77.876,
+        "execute": 100.199,
+        "summary": 4.609,
+        "inspect_other": 108.191,
+        "outside": 3.5482909999999492,
+        "total": 302.667291
+      },
+      {
+        "outside": 0.298375,
+        "total": 0.298375
+      }
+    ],
+    [
+      {
+        "strip": 2.665,
+        "contract": 3.809,
+        "semantic": 1.032,
+        "generate": 1.389,
+        "build": 77.999,
+        "execute": 91.594,
+        "summary": 3.836,
+        "inspect_other": 93.31400000000001,
+        "outside": 38.28004200000004,
+        "total": 313.918042
+      },
+      {
+        "strip": 3.418,
+        "contract": 3.169,
+        "semantic": 1.164,
+        "generate": 1.445,
+        "inspect_other": 99.662,
+        "outside": 2.655791999999991,
+        "total": 111.513792
+      },
+      {
+        "strip": 2.866,
+        "contract": 3.241,
+        "semantic": 1.096,
+        "generate": 1.373,
+        "inspect_other": 93.81299999999999,
+        "outside": 2.5501250000000226,
+        "total": 104.939125
+      },
+      {
+        "strip": 3.088,
+        "contract": 3.301,
+        "semantic": 0.937,
+        "generate": 1.227,
+        "build": 76.625,
+        "execute": 95.011,
+        "summary": 3.666,
+        "inspect_other": 98.342,
+        "outside": 3.7631660000000124,
+        "total": 285.960166
+      },
+      {
+        "strip": 3.085,
+        "contract": 3.223,
+        "semantic": 0.957,
+        "generate": 1.498,
+        "build": 77.809,
+        "execute": 171.108,
+        "summary": 3.422,
+        "inspect_other": 93.922,
+        "outside": 3.46795800000001,
+        "total": 358.491958
+      },
+      {
+        "strip": 3.024,
+        "contract": 3.337,
+        "semantic": 1.297,
+        "generate": 1.506,
+        "build": 78.783,
+        "execute": 137.167,
+        "summary": 3.915,
+        "inspect_other": 98.4,
+        "outside": 3.8450839999999857,
+        "total": 331.274084
+      },
+      {
+        "strip": 3.455,
+        "contract": 3.899,
+        "semantic": 1.038,
+        "generate": 1.387,
+        "build": 75.681,
+        "execute": 106.26,
+        "summary": 3.422,
+        "inspect_other": 96.988,
+        "outside": 4.140332999999998,
+        "total": 296.270333
+      },
+      {
+        "strip": 3.077,
+        "contract": 3.086,
+        "semantic": 1.074,
+        "generate": 1.273,
+        "inspect_other": 84.781,
+        "outside": 2.066790999999995,
+        "total": 95.357791
+      },
+      {
+        "strip": 2.881,
+        "contract": 3.125,
+        "semantic": 1.006,
+        "generate": 1.498,
+        "build": 72.779,
+        "execute": 160.232,
+        "summary": 4.135,
+        "inspect_other": 80.032,
+        "outside": 3.211125000000038,
+        "total": 328.899125
+      },
+      {
+        "strip": 3.235,
+        "contract": 3.312,
+        "semantic": 0.978,
+        "generate": 1.498,
+        "inspect_other": 83.105,
+        "outside": 2.1305830000000014,
+        "total": 94.258583
+      },
+      {
+        "strip": 2.983,
+        "contract": 2.494,
+        "semantic": 1.093,
+        "generate": 1.543,
+        "build": 71.663,
+        "execute": 116.373,
+        "summary": 3.442,
+        "inspect_other": 87.23199999999999,
+        "outside": 2.960624999999993,
+        "total": 289.783625
+      },
+      {
+        "outside": 0.322625,
+        "total": 0.322625
+      }
+    ],
+    [
+      {
+        "strip": 2.551,
+        "contract": 2.99,
+        "semantic": 0.957,
+        "generate": 1.29,
+        "build": 91.066,
+        "execute": 89.892,
+        "summary": 3.555,
+        "inspect_other": 80.505,
+        "outside": 37.72466600000001,
+        "total": 310.530666
+      },
+      {
+        "strip": 3.092,
+        "contract": 3.384,
+        "semantic": 0.925,
+        "generate": 1.235,
+        "inspect_other": 89.205,
+        "outside": 2.296292000000008,
+        "total": 100.137292
+      },
+      {
+        "strip": 2.922,
+        "contract": 3.176,
+        "semantic": 1.024,
+        "generate": 1.31,
+        "inspect_other": 91.103,
+        "outside": 2.361542,
+        "total": 101.896542
+      },
+      {
+        "strip": 3.166,
+        "contract": 2.912,
+        "semantic": 1.069,
+        "generate": 1.431,
+        "build": 74.707,
+        "execute": 82.11,
+        "summary": 3.489,
+        "inspect_other": 87.909,
+        "outside": 3.2264999999999873,
+        "total": 260.0195
+      },
+      {
+        "strip": 3.243,
+        "contract": 3.077,
+        "semantic": 0.935,
+        "generate": 1.256,
+        "build": 76.623,
+        "execute": 90.468,
+        "summary": 3.464,
+        "inspect_other": 87.996,
+        "outside": 3.2339999999999804,
+        "total": 270.296
+      },
+      {
+        "strip": 2.903,
+        "contract": 3.429,
+        "semantic": 1.087,
+        "generate": 1.438,
+        "build": 73.044,
+        "execute": 85.464,
+        "summary": 3.462,
+        "inspect_other": 86.75699999999999,
+        "outside": 3.0487079999999764,
+        "total": 260.632708
+      },
+      {
+        "strip": 2.842,
+        "contract": 3.159,
+        "semantic": 1.042,
+        "generate": 1.214,
+        "build": 73.342,
+        "execute": 103.42,
+        "summary": 3.77,
+        "inspect_other": 86.401,
+        "outside": 3.1334580000000187,
+        "total": 278.323458
+      },
+      {
+        "strip": 3.258,
+        "contract": 10.668,
+        "semantic": 1.078,
+        "generate": 1.619,
+        "inspect_other": 83.23,
+        "outside": 2.712874999999997,
+        "total": 102.565875
+      },
+      {
+        "strip": 3.131,
+        "contract": 3.003,
+        "semantic": 0.957,
+        "generate": 1.336,
+        "build": 74.333,
+        "execute": 178.912,
+        "summary": 5.102,
+        "inspect_other": 84.73700000000001,
+        "outside": 3.575499999999977,
+        "total": 355.0865
+      },
+      {
+        "strip": 3.743,
+        "contract": 4.088,
+        "semantic": 0.943,
+        "generate": 1.572,
+        "inspect_other": 89.516,
+        "outside": 2.338374999999985,
+        "total": 102.200375
+      },
+      {
+        "strip": 2.424,
+        "contract": 2.549,
+        "semantic": 0.948,
+        "generate": 1.487,
+        "build": 72.364,
+        "execute": 84.037,
+        "summary": 3.775,
+        "inspect_other": 80.254,
+        "outside": 2.8619999999999663,
+        "total": 250.7
+      },
+      {
+        "outside": 0.237125,
+        "total": 0.237125
+      }
+    ],
+    [
+      {
+        "strip": 2.839,
+        "contract": 2.958,
+        "semantic": 1.107,
+        "generate": 1.622,
+        "build": 74.221,
+        "execute": 151.101,
+        "summary": 3.965,
+        "inspect_other": 87.165,
+        "outside": 35.86683399999998,
+        "total": 360.844834
+      },
+      {
+        "strip": 3.207,
+        "contract": 3.219,
+        "semantic": 0.963,
+        "generate": 1.625,
+        "inspect_other": 85.69500000000001,
+        "outside": 2.3283330000000007,
+        "total": 97.037333
+      },
+      {
+        "strip": 2.654,
+        "contract": 3.008,
+        "semantic": 1.047,
+        "generate": 1.264,
+        "inspect_other": 82.71700000000001,
+        "outside": 2.0305409999999853,
+        "total": 92.720541
+      },
+      {
+        "strip": 2.987,
+        "contract": 3.772,
+        "semantic": 0.948,
+        "generate": 1.525,
+        "build": 70.72,
+        "execute": 161.26,
+        "summary": 3.562,
+        "inspect_other": 80.015,
+        "outside": 3.208833000000027,
+        "total": 327.997833
+      },
+      {
+        "strip": 2.883,
+        "contract": 2.961,
+        "semantic": 1.08,
+        "generate": 1.533,
+        "build": 73.954,
+        "execute": 150.78,
+        "summary": 3.406,
+        "inspect_other": 95.862,
+        "outside": 3.795332999999971,
+        "total": 336.254333
+      },
+      {
+        "strip": 3.37,
+        "contract": 3.241,
+        "semantic": 0.996,
+        "generate": 1.411,
+        "build": 71.729,
+        "execute": 91.415,
+        "summary": 3.253,
+        "inspect_other": 84.06700000000001,
+        "outside": 3.183540999999991,
+        "total": 262.665541
+      },
+      {
+        "strip": 2.772,
+        "contract": 2.633,
+        "semantic": 1.018,
+        "generate": 1.489,
+        "build": 71.403,
+        "execute": 158.204,
+        "summary": 3.953,
+        "inspect_other": 79.708,
+        "outside": 3.2211659999999824,
+        "total": 324.401166
+      },
+      {
+        "strip": 3.405,
+        "contract": 3.461,
+        "semantic": 1.054,
+        "generate": 1.595,
+        "inspect_other": 83.55,
+        "outside": 2.2740830000000045,
+        "total": 95.339083
+      },
+      {
+        "strip": 2.354,
+        "contract": 2.441,
+        "semantic": 1.023,
+        "generate": 1.326,
+        "build": 71.56,
+        "execute": 88.283,
+        "summary": 3.484,
+        "inspect_other": 82.44200000000001,
+        "outside": 2.9592079999999896,
+        "total": 255.872208
+      },
+      {
+        "strip": 3.001,
+        "contract": 2.829,
+        "semantic": 0.942,
+        "generate": 1.2,
+        "inspect_other": 77.693,
+        "outside": 2.003208000000015,
+        "total": 87.668208
+      },
+      {
+        "strip": 2.803,
+        "contract": 2.647,
+        "semantic": 0.986,
+        "generate": 1.453,
+        "build": 76.605,
+        "execute": 100.515,
+        "summary": 3.96,
+        "inspect_other": 79.692,
+        "outside": 2.9154159999999933,
+        "total": 271.576416
+      },
+      {
+        "outside": 0.239417,
+        "total": 0.239417
+      }
+    ],
+    [
+      {
+        "strip": 2.447,
+        "contract": 3.043,
+        "semantic": 1.077,
+        "generate": 1.284,
+        "build": 73.34,
+        "execute": 124.512,
+        "summary": 3.5,
+        "inspect_other": 84.047,
+        "outside": 37.343958999999984,
+        "total": 330.593959
+      },
+      {
+        "strip": 2.885,
+        "contract": 3.066,
+        "semantic": 0.988,
+        "generate": 1.294,
+        "inspect_other": 82.126,
+        "outside": 2.205874999999992,
+        "total": 92.564875
+      },
+      {
+        "strip": 2.536,
+        "contract": 2.33,
+        "semantic": 1.036,
+        "generate": 1.527,
+        "inspect_other": 83.593,
+        "outside": 1.8125419999999934,
+        "total": 92.834542
+      },
+      {
+        "strip": 2.937,
+        "contract": 2.833,
+        "semantic": 1.013,
+        "generate": 1.651,
+        "build": 73.915,
+        "execute": 162.295,
+        "summary": 3.799,
+        "inspect_other": 81.832,
+        "outside": 3.049082999999996,
+        "total": 333.324083
+      },
+      {
+        "strip": 3.355,
+        "contract": 3.133,
+        "semantic": 0.976,
+        "generate": 1.547,
+        "build": 71.679,
+        "execute": 85.82,
+        "summary": 3.297,
+        "inspect_other": 84.879,
+        "outside": 3.1053330000000017,
+        "total": 257.791333
+      },
+      {
+        "strip": 3.034,
+        "contract": 3.103,
+        "semantic": 1.02,
+        "generate": 1.255,
+        "build": 73.766,
+        "execute": 95.677,
+        "summary": 3.348,
+        "inspect_other": 82.50000000000001,
+        "outside": 2.8450839999999857,
+        "total": 266.548084
+      },
+      {
+        "strip": 2.98,
+        "contract": 3.097,
+        "semantic": 0.961,
+        "generate": 1.296,
+        "build": 73.797,
+        "execute": 88.847,
+        "summary": 3.451,
+        "inspect_other": 80.791,
+        "outside": 2.96237499999998,
+        "total": 258.182375
+      },
+      {
+        "strip": 2.8,
+        "contract": 3.022,
+        "semantic": 1.008,
+        "generate": 1.526,
+        "inspect_other": 80.427,
+        "outside": 1.8852080000000058,
+        "total": 90.668208
+      },
+      {
+        "strip": 2.731,
+        "contract": 2.789,
+        "semantic": 0.962,
+        "generate": 1.256,
+        "build": 78.783,
+        "execute": 137.931,
+        "summary": 4.071,
+        "inspect_other": 80.439,
+        "outside": 3.15216700000002,
+        "total": 312.114167
+      },
+      {
+        "strip": 3.426,
+        "contract": 2.957,
+        "semantic": 0.994,
+        "generate": 1.438,
+        "inspect_other": 84.05199999999999,
+        "outside": 2.1606250000000102,
+        "total": 95.027625
+      },
+      {
+        "strip": 2.556,
+        "contract": 2.611,
+        "semantic": 1.071,
+        "generate": 1.208,
+        "build": 74.33,
+        "execute": 127.605,
+        "summary": 3.62,
+        "inspect_other": 80.949,
+        "outside": 2.941332999999986,
+        "total": 296.891333
+      },
+      {
+        "outside": 0.250333,
+        "total": 0.250333
+      }
+    ],
+    [
+      {
+        "strip": 2.634,
+        "contract": 2.961,
+        "semantic": 1.025,
+        "generate": 1.39,
+        "build": 73.93,
+        "execute": 81.818,
+        "summary": 3.386,
+        "inspect_other": 84.09599999999999,
+        "outside": 35.938334000000026,
+        "total": 287.178334
+      },
+      {
+        "strip": 2.842,
+        "contract": 2.71,
+        "semantic": 0.919,
+        "generate": 1.277,
+        "inspect_other": 77.807,
+        "outside": 2.038374999999988,
+        "total": 87.593375
+      },
+      {
+        "strip": 2.614,
+        "contract": 2.298,
+        "semantic": 0.971,
+        "generate": 1.514,
+        "inspect_other": 78.639,
+        "outside": 5.330124999999995,
+        "total": 91.366125
+      },
+      {
+        "strip": 2.669,
+        "contract": 2.815,
+        "semantic": 1.044,
+        "generate": 1.663,
+        "build": 70.855,
+        "execute": 84.289,
+        "summary": 3.034,
+        "inspect_other": 77.77300000000001,
+        "outside": 2.823457999999988,
+        "total": 246.965458
+      },
+      {
+        "strip": 2.748,
+        "contract": 2.738,
+        "semantic": 0.944,
+        "generate": 1.547,
+        "build": 71.672,
+        "execute": 164.865,
+        "summary": 3.886,
+        "inspect_other": 80.252,
+        "outside": 3.1697920000000295,
+        "total": 331.821792
+      },
+      {
+        "strip": 3.236,
+        "contract": 3.338,
+        "semantic": 1.05,
+        "generate": 1.479,
+        "build": 70.974,
+        "execute": 85.569,
+        "summary": 3.124,
+        "inspect_other": 80.373,
+        "outside": 3.0998749999999973,
+        "total": 252.242875
+      },
+      {
+        "strip": 2.924,
+        "contract": 3.035,
+        "semantic": 1.034,
+        "generate": 1.251,
+        "build": 71.179,
+        "execute": 105.89,
+        "summary": 3.557,
+        "inspect_other": 78.17699999999999,
+        "outside": 3.097000000000037,
+        "total": 270.144
+      },
+      {
+        "strip": 3.306,
+        "contract": 3.276,
+        "semantic": 1.073,
+        "generate": 1.389,
+        "inspect_other": 83.28000000000002,
+        "outside": 2.142040999999992,
+        "total": 94.466041
+      },
+      {
+        "strip": 2.968,
+        "contract": 2.525,
+        "semantic": 1.015,
+        "generate": 1.271,
+        "build": 71.89,
+        "execute": 84.889,
+        "summary": 3.416,
+        "inspect_other": 84.298,
+        "outside": 2.9310839999999985,
+        "total": 255.203084
+      },
+      {
+        "strip": 2.719,
+        "contract": 3.036,
+        "semantic": 0.971,
+        "generate": 1.424,
+        "inspect_other": 80.338,
+        "outside": 1.9996249999999947,
+        "total": 90.487625
+      },
+      {
+        "strip": 2.781,
+        "contract": 3.017,
+        "semantic": 1.028,
+        "generate": 1.513,
+        "build": 70.961,
+        "execute": 108.913,
+        "summary": 3.741,
+        "inspect_other": 82.94099999999999,
+        "outside": 2.941500000000019,
+        "total": 277.8365
+      },
+      {
+        "outside": 0.276625,
+        "total": 0.276625
+      }
+    ]
+  ]
+}

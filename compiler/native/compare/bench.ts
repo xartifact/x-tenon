@@ -34,12 +34,12 @@ if (wide) assert.equal(profile, "result", "extra language sources require the re
 const plans = [
   {
     id: "tenon",
-    file: "demo.tenon",
-    text: src(views ? `../../${profile}/demo.tenon` : "../../baseline/demo.tenon"),
+    file: "demo.ten",
+    text: src(views ? `../../${profile}/demo.ten` : "../../baseline/demo.ten"),
     build: [
       cli,
       "build",
-      "demo.tenon",
+      "demo.ten",
       "--entry",
       views ? "packet.start" : "demo.start",
       "-o",

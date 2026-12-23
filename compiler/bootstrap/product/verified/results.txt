@@ -1,0 +1,3 @@
+swaps calls/tokens before 12 40713 after 6 5706
+all calls/tokens before 21 54106 after 12 11304
+9 locked builds regenerated identical C, 3 deferred

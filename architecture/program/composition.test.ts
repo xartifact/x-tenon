@@ -3,8 +3,8 @@ import { run } from "./run";
 import { compile } from "./check";
 import { reviewFailures } from "./review";
 
-const services = await Bun.file("examples/services.tenon").text();
-const startup = await Bun.file("examples/startup.tenon").text();
+const services = await Bun.file("examples/services.ten").text();
+const startup = await Bun.file("examples/startup.ten").text();
 const base = { services, startup };
 function call(name: string, id: number, files = base) {
   const type = name === "detailed" ? "StartupError" : "AppError";
@@ -154,7 +154,7 @@ test("cross-module consumer needs no rule or source errors for the public contra
 });
 
 test("one cross-module projection from a composed source is exhaustive in either load order", async () => {
-  const facade = await Bun.file("examples/facade.tenon").text();
+  const facade = await Bun.file("examples/facade.ten").text();
   for (const files of [
     { facade, ...base },
     { ...base, facade },

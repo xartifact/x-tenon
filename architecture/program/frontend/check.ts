@@ -1,3 +1,4 @@
+import * as comparisons from "../comparisons";
 import { readModule, type Module, type Stmt, type Expr } from "../parse";
 import { Fault, printFn } from "../../syntax/parse";
 import { compile } from "../check";
@@ -44,7 +45,7 @@ function features(m: Module) {
     ordinary = !!(m.extensions.size || m.protocols.size || m.implementations.length);
   function expression(e: Expr) {
     if (["?.", "?:"].includes(e.op ?? "")) borrowed = true;
-    if (e.op === "!=" || (e.op === "==" && e.args?.[1]?.name === "none")) branches = true;
+    if ((e.op === "!=" && !comparisons.full) || (["==", "!="].includes(e.op ?? "") && e.args?.[1]?.name === "none")) branches = true;
     for (const child of e.args ?? []) expression(child);
     if (e.base) expression(e.base);
   }

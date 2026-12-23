@@ -4,8 +4,8 @@ import { recognize, productionCount } from "./grammar";
 import { spec } from "../conformance/tasks";
 import { bad } from "../optional/types";
 const load = (path: string) => Bun.file(path).text();
-const lib = await load("frontend/lib.tenon"),
-  app = await load("frontend/app.tenon");
+const lib = await load("frontend/lib.ten"),
+  app = await load("frontend/app.ten");
 const [meter, packet, client, enumeration] = [...spec.matchAll(/```tenon\n([\s\S]*?)```/g)].map(
   (r) => r[1],
 );
@@ -91,21 +91,42 @@ test("ordinary strings and comments cannot select the view checker", () => {
   const c = checkFiles({
     x: 'module a // view struct Pair\nfn f() { val s = "view struct Pair // match ?. ?:" }',
   });
-  expect(c).toMatchObject({ status: "ok", engine: "ordinary" });
+  expect(c).toMatchObject({
+    status: "unsupported",
+    engine: "ordinary",
+    error: { code: "profile", message: "literal requires a target type" },
+  });
+});
+test("a string literal with no target use has no default type", () => {
+  expect(
+    checkFiles({ x: 'module a fn f() -> U64 { val s = "hi" return 1 }' }),
+  ).toMatchObject({
+    status: "unsupported",
+    engine: "ordinary",
+    error: { code: "profile", message: "literal requires a target type" },
+  });
+  expect(
+    checkFiles({
+      x: 'module a fn finish(self: take String) {} fn f() -> U64 { val label = "done" take label.finish() return 1 }',
+    }),
+  ).toMatchObject({ status: "ok", engine: "ordinary" });
+  expect(
+    checkFiles({ x: 'module a fn eat(x: take String) {} fn f() { eat(take "hi") }' }),
+  ).toMatchObject({ status: "ok", engine: "ordinary" });
 });
 test("historical examples remain checkable. Unsupported features stay visible", async () => {
   for (const dir of ["optional", "records", "projections", "narrowing"]) {
-    const c = checkFiles({ a: await load(dir + "/app.tenon"), b: await load(dir + "/lib.tenon") });
+    const c = checkFiles({ a: await load(dir + "/app.ten"), b: await load(dir + "/lib.ten") });
     expect(c.status).toBe("ok");
   }
   for (const path of [
-    "examples/methods.tenon",
-    "examples/failure.tenon",
-    "../types/temporary.tenon",
+    "examples/methods.ten",
+    "examples/failure.ten",
+    "../types/temporary.ten",
   ]) {
     expect(checkFiles({ x: await load(path) }).status).toBe("ok");
   }
-  expect(checkFiles({ x: await load("examples/payload.tenon") })).toMatchObject({
+  expect(checkFiles({ x: await load("examples/payload.ten") })).toMatchObject({
     status: "unsupported",
     error: { code: "extension" },
   });
@@ -129,10 +150,10 @@ test("historical examples remain checkable. Unsupported features stay visible", 
 });
 test("root CLI distinguishes checked, invalid, unsupported and input errors", () => {
   for (const [paths, exit] of [
-    [["frontend/app.tenon", "frontend/lib.tenon"], 0],
-    [["frontend/app.tenon"], 1],
-    [["examples/payload.tenon"], 2],
-    [["frontend/missing.tenon"], 3],
+    [["frontend/app.ten", "frontend/lib.ten"], 0],
+    [["frontend/app.ten"], 1],
+    [["examples/payload.ten"], 2],
+    [["frontend/missing.ten"], 3],
   ] as const) {
     const p = Bun.spawnSync([process.execPath, "../../check.ts", ...paths]);
     expect(p.exitCode).toBe(exit);

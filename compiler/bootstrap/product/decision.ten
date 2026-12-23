@@ -1,0 +1,297 @@
+module decision
+import lexer
+import header
+import evidence
+
+fn symbol(src: read Bytes, at: U64, name: read Bytes) -> Bool {
+    return header.matches(src, at, name)
+}
+
+fn invalid(src: read Bytes, at: U64) -> U64 {
+    stderr("invalid decision near ")
+    if at < len(src) { stderr(slice(src, at, header.wordEnd(src, at))) }
+    return 2
+}
+
+fn decimal(s: read Bytes) -> U64 {
+    if 3 < len(s) { return 256 }
+    if 1 < len(s) { if byte(s, 0) == 48 { return 256 } }
+    var i = 0
+    var n = 0
+    while i < len(s) {
+        val d = byte(s, i)
+        if d < 48 { return 256 }
+        if 57 < d { return 256 }
+        val two = n + n
+        val four = two + two
+        n = four + four + two + d - 48
+        i = i + 1
+    }
+    return n
+}
+
+fn safe(src: read Bytes, at: U64) -> Bool {
+    val operators = "( ) . , + - == != < true false"
+    val forbidden = "arg read stdout stderr byte setByte zeros len slice moveBytes evidence"
+    val token = slice(src, at, header.wordEnd(src, at))
+    if header.contains(operators, token) { return true }
+    val b = byte(token, 0)
+    if 47 < b { if b < 58 { return true } }
+    if header.identifier(src, at) == false { return false }
+    if byte(token, 0) == 122 { if 1 < len(token) { if byte(token, 1) == 122 { return false } } }
+    return header.contains(forbidden, token) == false
+}
+
+fn validate(src: read Bytes) -> U64 {
+    val moduleWord = "module"
+    val policyWord = "policy"
+    val importWord = "import"
+    val runtime = "evidence"
+    val decisionWord = "decision"
+    val openBlock = "{"
+    val closeBlock = "}"
+    val chooseWord = "choose"
+    val observeWord = "observe"
+    val requireWord = "require"
+    val endField = ";"
+    val equals = "="
+    val openList = "["
+    val closeList = "]"
+    val comma = ","
+    val keywords = "choose require observe decision"
+    if lexer.valid(src) == false { return 2 }
+    var i = lexer.skip(src, 0)
+    if symbol(src, i, moduleWord) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    if symbol(src, i, policyWord) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    while symbol(src, i, importWord) {
+        i = header.next(src, i)
+        if header.identifier(src, i) == false { return invalid(src, i) }
+        if symbol(src, i, runtime) { return invalid(src, i) }
+        if symbol(src, i, decisionWord) { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    if symbol(src, i, decisionWord) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    if symbol(src, i, openBlock) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    val first = i
+    var stage = 0
+    var product = 1
+    var fields = 0
+    var axes = 0
+    while i < len(src) {
+        if symbol(src, i, closeBlock) {
+            if stage != 3 { return invalid(src, i) }
+            if header.next(src, i) != len(src) { return invalid(src, i) }
+            return 0
+        }
+        var kind = 0
+        if symbol(src, i, chooseWord) { kind = 1 }
+        if symbol(src, i, observeWord) { kind = 2 }
+        if symbol(src, i, requireWord) { kind = 3 }
+        if kind == 0 { return invalid(src, i) }
+        if kind < stage { return invalid(src, i) }
+        if stage + 1 < kind { return invalid(src, i) }
+        stage = kind
+        fields = fields + 1
+        if 32 < fields { return invalid(src, i) }
+        val decl = i
+        i = header.next(src, i)
+        if header.identifier(src, i) == false { return invalid(src, i) }
+        val name = slice(src, i, header.wordEnd(src, i))
+        if safe(src, i) == false { return invalid(src, i) }
+        if header.contains(keywords, name) { return invalid(src, i) }
+        var prev = first
+        while prev < decl {
+            if symbol(src, header.next(src, prev), name) { return invalid(src, i) }
+            while symbol(src, prev, endField) == false { prev = header.next(src, prev) }
+            prev = header.next(src, prev)
+        }
+        i = header.next(src, i)
+        if symbol(src, i, equals) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if kind == 1 {
+            axes = axes + 1
+            if 4 < axes { return invalid(src, i) }
+            if symbol(src, i, openList) == false { return invalid(src, i) }
+            i = header.next(src, i)
+            var total = 0
+            var last = 0
+            var more = true
+            while more {
+                if i == len(src) { return invalid(src, i) }
+                val n = decimal(slice(src, i, header.wordEnd(src, i)))
+                if 255 < n { return invalid(src, i) }
+                if n < last { return invalid(src, i) }
+                last = n + 1
+                total = total + product
+                if 256 < total { return invalid(src, i) }
+                i = header.next(src, i)
+                if symbol(src, i, closeList) { product = total more = false }
+                if symbol(src, i, closeList) { i = header.next(src, i) } else {
+                    if symbol(src, i, comma) == false { return invalid(src, i) }
+                    i = header.next(src, i)
+                    if symbol(src, i, closeList) { return invalid(src, i) }
+                    if symbol(src, i, endField) { return invalid(src, i) }
+                }
+            }
+        } else {
+            if symbol(src, i, endField) { return invalid(src, i) }
+            while symbol(src, i, endField) == false {
+                if i == len(src) { return invalid(src, i) }
+                if safe(src, i) == false { return invalid(src, i) }
+                i = header.next(src, i)
+            }
+        }
+        if symbol(src, i, endField) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    return invalid(src, i)
+}
+
+fn loop(src: read Bytes, at: U64, name: read Bytes) {
+    val right = "]"
+    val comma = ","
+    val first = header.next(src, at)
+    var i = first
+    var count = 0
+    while symbol(src, i, right) == false {
+        if symbol(src, i, comma) == false { count = count + 1 }
+        i = header.next(src, i)
+    }
+    stdout(" var zz")
+    stdout(name)
+    stdout(" = 0 while zz")
+    stdout(name)
+    stdout(" < ")
+    evidence.number(count)
+    stdout(" { var ")
+    stdout(name)
+    stdout(" = 0 ")
+    i = first
+    var index = 0
+    while symbol(src, i, right) == false {
+        if symbol(src, i, comma) == false {
+            stdout(" if zz")
+            stdout(name)
+            stdout(" == ")
+            evidence.number(index)
+            stdout(" { ")
+            stdout(name)
+            stdout(" = ")
+            stdout(slice(src, i, header.wordEnd(src, i)))
+            stdout(" } ")
+            index = index + 1
+        }
+        i = header.next(src, i)
+    }
+    stdout(" zz")
+    stdout(name)
+    stdout(" = zz")
+    stdout(name)
+    stdout(" + 1 ")
+}
+
+fn lower(src: read Bytes, selective: Bool) {
+    val decisionWord = "decision"
+    val chooseWord = "choose"
+    val requireWord = "require"
+    val endField = ";"
+    val closeBlock = "}"
+    var i = lexer.skip(src, 0)
+    while symbol(src, i, decisionWord) == false { i = header.next(src, i) }
+    stdout(slice(src, 0, i))
+    stdout(" import evidence pub fn start() -> U64 { ")
+    if selective { stdout(" val zzmask = arg(0) ") }
+    i = header.next(src, header.next(src, i))
+    val first = i
+    var depth = 0
+    while symbol(src, i, closeBlock) == false {
+        val key = header.next(src, i)
+        val name = slice(src, key, header.wordEnd(src, key))
+        val expr = header.next(src, header.next(src, key))
+        var stop = expr
+        while symbol(src, stop, endField) == false { stop = header.next(src, stop) }
+        if symbol(src, i, chooseWord) {
+            loop(src, expr, name)
+            depth = depth + 1
+        } else {
+            val rule = symbol(src, i, requireWord)
+            var guard = false
+            if selective {
+                if rule { guard = true } else { stdout(" var zzpos = 0 ") }
+            }
+            if guard {
+                stdout(" var ")
+                stdout(name)
+                stdout(" = true if byte(zzmask, zzpos) == 49 { ")
+            } else { stdout(" val ") }
+            stdout(name)
+            stdout(" = ")
+            stdout(slice(src, expr, stop))
+            if guard { stdout(" } zzpos = zzpos + 1 ") }
+        }
+        evidence.character(10)
+        i = header.next(src, stop)
+    }
+    i = first
+    stdout(" var zzpass = true ")
+    if selective { stdout(" zzpos = 0 ") }
+    while symbol(src, i, closeBlock) == false {
+        val key = header.next(src, i)
+        val name = slice(src, key, header.wordEnd(src, key))
+        var guard = false
+        if selective { guard = symbol(src, i, requireWord) }
+        if guard { stdout(" if byte(zzmask, zzpos) == 49 { ") }
+        stdout(" stdout(")
+        evidence.character(34)
+        stdout(slice(src, i, header.wordEnd(src, i)))
+        stdout(".")
+        stdout(name)
+        stdout("=")
+        evidence.character(34)
+        stdout(") ")
+        if symbol(src, i, requireWord) {
+            stdout(" evidence.verdict(")
+            stdout(name)
+            stdout(") if ")
+            stdout(name)
+            stdout(" == false { zzpass = false } ")
+        } else {
+            stdout(" evidence.number(")
+            stdout(name)
+            stdout(") ")
+        }
+        stdout(" evidence.character(9) ")
+        if guard { stdout(" } zzpos = zzpos + 1 ") }
+        while symbol(src, i, endField) == false { i = header.next(src, i) }
+        i = header.next(src, i)
+    }
+    stdout(" evidence.verdict(zzpass) evidence.character(10) ")
+    while 0 < depth {
+        stdout(" } ")
+        depth = depth - 1
+    }
+    stdout(" return 0 }")
+    evidence.character(10)
+}
+
+pub fn start() -> U64 {
+    val option = "--selective"
+    if header.equal(arg(0), option) {
+        val policy = read(arg(1))
+        if 16384 < len(policy) { return 2 }
+        val checked = validate(policy)
+        if checked != 0 { return checked }
+        lower(policy, true)
+        return 0
+    }
+    val src = read(arg(0))
+    if 16384 < len(src) { return 2 }
+    val status = validate(src)
+    if status != 0 { return status }
+    lower(src, false)
+    return 0
+}

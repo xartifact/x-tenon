@@ -1,9 +1,9 @@
 import { analyze } from "./check";
 import assert from "node:assert/strict";
 
-const app = await Bun.file("examples/app.tenon").text();
-const catalog = await Bun.file("examples/catalog.tenon").text();
-const ownership = await Bun.file("examples/ownership.tenon").text();
+const app = await Bun.file("examples/app.ten").text();
+const catalog = await Bun.file("examples/catalog.ten").text();
+const ownership = await Bun.file("examples/ownership.ten").text();
 const result = analyze({ app, catalog, ownership });
 assert(result.accepted && result.reports);
 const traces = (fn: string) => result.reports!.find((r) => r.fn === fn)!.traces;

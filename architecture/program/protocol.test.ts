@@ -2,7 +2,7 @@ import { test, expect } from "bun:test";
 import { compile } from "./check";
 import { agentReport, run } from "./run";
 import { reviewFailures } from "./review";
-const model = await Bun.file("examples/model.tenon").text();
+const model = await Bun.file("examples/model.ten").text();
 const reject = (text: string, code: string) =>
   expect(compile({ model: text })).toMatchObject({ accepted: false, error: { code } });
 test("one generic projection for record, ordinary enum and owned error", () => {
@@ -31,7 +31,7 @@ test("derived and explicit implementations feed generic code and diagnostic expo
   expect(run({ model: src }, "model.probe")).toMatchObject({ value: "NET002" });
 });
 test("read-only generic call does not consume a captured error or its resource", async () => {
-  const payload = await Bun.file("examples/payload.tenon").text();
+  const payload = await Bun.file("examples/payload.ten").text();
   const src =
     payload +
     `

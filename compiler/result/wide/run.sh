@@ -2,8 +2,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 d=result/wide
+
+checksum() {
+  if command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$@"
+  else
+    sha256sum "$@"
+  fi
+}
+
 if [[ $# == 0 ]]; then
-  (cd "$d" && shasum -a 256 -c data.sha256)
+  (cd "$d" && checksum -c data.sha256)
   bun "$d/report.ts" | diff -u "$d/summary.json" -
   bun "$d/page.ts" | diff -u "$d/compare.html" -
   exit

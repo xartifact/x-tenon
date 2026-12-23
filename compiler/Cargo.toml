@@ -3,7 +3,7 @@ resolver = "3"
 
 [package]
 name = "tenon"
-version = "0.1.0-dev"
+version = "0.2.0"
 edition = "2024"
 publish = false
 
@@ -16,3 +16,8 @@ tempfile = { version = "3.27.0", default-features = false }
 [profile.dev]
 debug = 0
 incremental = false
+
+# Alternative compiler builds for TASK-2062. Default stays on the draft grammar.
+[features]
+comparison-hints = []
+comparison-full = ["comparison-hints"]

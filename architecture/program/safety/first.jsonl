@@ -1,0 +1,3 @@
+{"trial":1,"passed":false,"usage":{"input":5384,"cacheRead":13,"cacheWrite":0,"output":1046}}
+{"trial":2,"passed":true,"usage":{"input":5396,"cacheRead":0,"cacheWrite":0,"output":580}}
+{"trial":3,"passed":false,"usage":{"input":5398,"cacheRead":0,"cacheWrite":0,"output":1431}}

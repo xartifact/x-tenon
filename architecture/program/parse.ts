@@ -1,3 +1,4 @@
+import * as comparisons from "./comparisons";
 import type { Requirement, Implementation, Binding } from "./protocol";
 import { parse, Fault, type Data, type Fn } from "../syntax/parse";
 export type Expr = {
@@ -52,7 +53,7 @@ export function readModule(
   optional = false,
   branching = false,
 ): Module {
-  const ts = [...src.matchAll(/\/\/[^\n]*|->|==|!=|=>|[A-Za-z_]\w*|\d+|"[^"\n]*"|\S/g)].filter(
+  const ts = [...src.matchAll(comparisons.tokens(/\/\/[^\n]*|->|==|!=|=>|[A-Za-z_]\w*|\d+|"[^"\n]*"|\S/g))].filter(
     (t) => !t[0].startsWith("//"),
   );
   let i = 0;
@@ -171,9 +172,10 @@ export function readModule(
       need(":");
       return { at: start, name: "?:", op: "?:", args: [left, expr()] };
     }
-    if (!["<", "=="].includes(peek()) && !(branching && peek() === "!=")) return left;
+    if (comparisons.full ? !comparisons.operators.includes(peek()) :
+      !["<", "=="].includes(peek()) && !(branching && peek() === "!=")) return left;
     const op = ts[i++][0];
-    return { at: left.at, name: op, op, args: [left, sum()] };
+    return { at: comparisons.full ? ts[i-1].index! : left.at, name: op, op, args: [left, sum()] };
   }
   function patterns(asValue: boolean): Arm[] {
     const arms: Arm[] = [];

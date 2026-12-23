@@ -1,0 +1,331 @@
+module exports
+import lexer
+import header
+
+fn exported(src: read Bytes, at: U64) -> Bool {
+    val visible = "pub"
+    if header.matches(src, at, visible) == false { return false }
+    val name = header.next(src, header.next(src, at))
+    val open = header.next(src, name)
+    val paren = "("
+    if header.matches(src, open, paren) == false { return false }
+    val first = header.next(src, open)
+    val receiver = "self"
+    if header.matches(src, first, receiver) == false { return false }
+    return mode(src, header.next(src, header.next(src, first)))
+}
+
+fn mode(src: read Bytes, at: U64) -> Bool {
+    val modes = "read edit take"
+    return header.contains(modes, slice(src, at, header.wordEnd(src, at)))
+}
+
+fn nominal(src: read Bytes, at: U64) -> Bool {
+    if at == len(src) { return false }
+    val b = byte(src, at)
+    if b < 65 { return false }
+    return b < 91
+}
+
+// EOF is a valid cursor. The only failure cursor is one past EOF.
+fn invalid(src: read Bytes, at: U64) -> U64 {
+    stderr("invalid declaration near ")
+    if at == len(src) {
+        stderr("EOF")
+    } else {
+        stderr(slice(src, at, header.wordEnd(src, at)))
+    }
+    return len(src) + 1
+}
+
+fn parameters(src: read Bytes, start: U64, unique: Bool) -> U64 {
+    val lt = "<"
+    val gt = ">"
+    val colon = ":"
+    val open = "("
+    val close = ")"
+    val comma = ","
+    var i = start
+    val generic = header.matches(src, i, lt)
+    if generic {
+        i = header.next(src, i)
+        if nominal(src, i) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if header.matches(src, i, colon) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if nominal(src, i) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if header.matches(src, i, gt) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    if header.matches(src, i, open) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    if header.matches(src, i, close) { return header.next(src, i) }
+    val first = i
+    val scalars = "U64 Bool"
+    val buffer = "Bytes"
+    while i < len(src) {
+        if header.identifier(src, i) == false { return invalid(src, i) }
+        // Earlier types start uppercase and access modes are reserved.
+        if unique {
+            val param = slice(src, i, header.wordEnd(src, i))
+            if header.contains(slice(src, first, i), param) { return invalid(src, i) }
+        }
+        i = header.next(src, i)
+        if header.matches(src, i, colon) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        val explicit = mode(src, i)
+        if explicit { i = header.next(src, i) }
+        if nominal(src, i) == false { return invalid(src, i) }
+        if generic == false {
+            if explicit {
+                if header.contains(scalars, slice(src, i, header.wordEnd(src, i))) { return invalid(src, i) }
+            } else {
+                if header.matches(src, i, buffer) { return invalid(src, i) }
+            }
+        }
+        i = header.next(src, i)
+        if header.matches(src, i, close) { return header.next(src, i) }
+        if header.matches(src, i, comma) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    return invalid(src, i)
+}
+
+fn origins(src: read Bytes, start: U64) -> U64 {
+    val open = "("
+    val close = ")"
+    val colon = ":"
+    val comma = ","
+    val dot = "."
+    val pipe = "|"
+    var i = start
+    val named = header.matches(src, i, open)
+    if named { i = header.next(src, i) }
+    var field = named
+    while i < len(src) {
+        if field {
+            if header.identifier(src, i) == false { return invalid(src, i) }
+            i = header.next(src, i)
+            if header.matches(src, i, colon) == false { return invalid(src, i) }
+            i = header.next(src, i)
+        }
+        if header.identifier(src, i) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if header.matches(src, i, dot) {
+            i = header.next(src, i)
+            if header.identifier(src, i) == false { return invalid(src, i) }
+            i = header.next(src, i)
+        }
+        field = false
+        if header.matches(src, i, pipe) == false {
+            if named == false { return i }
+            if header.matches(src, i, close) { return header.next(src, i) }
+            if header.matches(src, i, comma) == false { return invalid(src, i) }
+            field = true
+        }
+        i = header.next(src, i)
+    }
+    return invalid(src, i)
+}
+
+pub fn signature(src: read Bytes, name: U64) -> U64 {
+    return scanSignature(src, name, true)
+}
+
+pub fn scanSignature(src: read Bytes, name: U64, unique: Bool) -> U64 {
+    if header.identifier(src, name) == false { return invalid(src, name) }
+    var i = parameters(src, header.next(src, name), unique)
+    if len(src) < i { return i }
+    val brace = "{"
+    if header.matches(src, i, brace) { return i }
+    val arrow = "->"
+    if header.matches(src, i, arrow) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    val res = "Result"
+    val opt = "Option"
+    val lt = "<"
+    val gt = ">"
+    val comma = ","
+    val marker = "?"
+    val viewToken = "view"
+    val fallible = header.matches(src, i, res)
+    if fallible {
+        i = header.next(src, i)
+        if header.matches(src, i, lt) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    val optional = header.matches(src, i, opt)
+    if optional {
+        i = header.next(src, i)
+        if header.matches(src, i, lt) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    if header.matches(src, i, viewToken) {
+        if optional { return invalid(src, i) }
+        if fallible { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    if nominal(src, i) == false { return invalid(src, i) }
+    i = header.next(src, i)
+    if optional {
+        if header.matches(src, i, gt) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    } else {
+        if header.matches(src, i, marker) { i = header.next(src, i) }
+    }
+    if fallible {
+        if header.matches(src, i, comma) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if nominal(src, i) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if header.matches(src, i, gt) == false { return invalid(src, i) }
+        i = header.next(src, i)
+    }
+    val origin = "from"
+    if header.matches(src, i, origin) { return origins(src, header.next(src, i)) }
+    return i
+}
+
+pub fn afterBody(src: read Bytes, start: U64) -> U64 {
+    val open = "{"
+    val close = "}"
+    if header.matches(src, start, open) == false { return invalid(src, start) }
+    var i = header.next(src, start)
+    var depth = 1
+    while i < len(src) {
+        if header.matches(src, i, open) { depth = depth + 1 }
+        if header.matches(src, i, close) { depth = depth - 1 }
+        i = header.next(src, i)
+        if depth == 0 { return i }
+    }
+    return invalid(src, i)
+}
+
+// Rescan only validated top-level declarations, skipping nested bodies.
+fn seen(src: read Bytes, begin: U64, stop: U64, target: read Bytes) -> Bool {
+    val keyword = "fn"
+    val open = "{"
+    var i = begin
+    while i < stop {
+        if header.matches(src, i, keyword) {
+            if header.matches(src, header.next(src, i), target) { return true }
+        }
+        if header.matches(src, i, open) {
+            i = afterBody(src, i)
+        } else {
+            i = header.next(src, i)
+        }
+    }
+    return false
+}
+
+pub fn dataBody(src: read Bytes, at: U64, visible: Bool) -> U64 {
+    val implementation = "impl"
+    val binding = "for"
+    val viewToken = "view"
+    val record = "struct"
+    val data = "struct trait enum"
+    var i = at
+    if visible {
+        if header.matches(src, i, viewToken) {
+            i = header.next(src, i)
+            if header.matches(src, i, record) == false { return invalid(src, i) }
+        }
+        if header.contains(data, slice(src, i, header.wordEnd(src, i))) == false { return invalid(src, i) }
+    } else {
+        if header.matches(src, i, implementation) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if nominal(src, i) == false { return invalid(src, i) }
+        i = header.next(src, i)
+        if header.matches(src, i, binding) == false { return invalid(src, i) }
+    }
+    i = header.next(src, i)
+    if nominal(src, i) == false { return invalid(src, i) }
+    return header.next(src, i)
+}
+
+fn emit(owner: read Bytes, member: read Bytes) {
+    stdout("use ")
+    stdout(owner)
+    stdout(".")
+    stdout(member)
+    stdout(" ")
+}
+
+fn duplicate(member: read Bytes) -> Bool {
+    stderr("duplicate function ")
+    stderr(member)
+    return false
+}
+
+fn declarations(src: read Bytes, owner: read Bytes, begin: U64, publish: Bool) -> Bool {
+    val publicWord = "pub"
+    val keyword = "fn"
+    var i = begin
+    while i < len(src) {
+        val at = i
+        val visible = header.matches(src, i, publicWord)
+        if visible { i = header.next(src, i) }
+        if header.matches(src, i, keyword) {
+            val name = header.next(src, i)
+            i = signature(src, name)
+            if len(src) < i { return false }
+            val member = slice(src, name, header.wordEnd(src, name))
+            if publish {
+                if exported(src, at) {
+                    emit(owner, member)
+                }
+            } else {
+                if seen(src, begin, at, member) {
+                    return duplicate(member)
+                }
+            }
+        } else {
+            i = dataBody(src, i, visible)
+            if len(src) < i { return false }
+        }
+        i = afterBody(src, i)
+        if len(src) < i { return false }
+    }
+    return true
+}
+
+pub fn bodyStart(src: read Bytes) -> U64 {
+    val intro = "module"
+    val dependency = "import"
+    val activation = "use"
+    val dot = "."
+    val first = lexer.skip(src, 0)
+    if header.matches(src, first, intro) == false { return len(src) + 1 }
+    val name = header.next(src, first)
+    if header.identifier(src, name) == false { return len(src) + 1 }
+    var i = header.next(src, name)
+    while header.matches(src, i, dependency) {
+        i = header.next(src, i)
+        if header.identifier(src, i) == false { return len(src) + 1 }
+        i = header.next(src, i)
+    }
+    while header.matches(src, i, activation) {
+        i = header.next(src, i)
+        if header.identifier(src, i) == false { return len(src) + 1 }
+        i = header.next(src, i)
+        if header.matches(src, i, dot) == false { return len(src) + 1 }
+        i = header.next(src, i)
+        if header.identifier(src, i) == false { return len(src) + 1 }
+        i = header.next(src, i)
+    }
+    return i
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if lexer.valid(src) == false { return 8 }
+    val i = bodyStart(src)
+    if len(src) < i { return 1 }
+    val name = header.next(src, lexer.skip(src, 0))
+    val owner = slice(src, name, header.wordEnd(src, name))
+    if declarations(src, owner, i, false) == false { return 1 }
+    if declarations(src, owner, i, true) == false { return 1 }
+    return 0
+}

@@ -1,0 +1,33 @@
+module cleanup
+import catalog
+
+fn consume(payload: take String, id: U64) {}
+fn keep(s: read String) {}
+
+fn validate(id: U64) -> Result<U64, LookupError> {
+    val found = try catalog.lookup(id)
+    match found {
+        some(user) => { return ok(user.id) }
+        none => { return ok(0) }
+    }
+}
+
+fn batch(limit: U64) -> Result<U64, LookupError> {
+    var id = 0
+    while id < limit {
+        id = id + 1
+        val payload = "row"
+        consume(take payload, try validate(id))
+    }
+    return ok(id)
+}
+
+fn success() -> Result<U64, LookupError> { return batch(3) }
+
+fn failure() -> Result<U64, LookupError> {
+    val buffer = "buffer"
+    val payload = "row"
+    keep(read buffer)
+    consume(take payload, try validate(0))
+    return ok(1)
+}

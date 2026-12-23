@@ -1,0 +1,5 @@
+{"trial":1,"round":1,"suiteSize":63,"failure":{"error":{"code":"mode","column":7,"line":82,"message":"expected Edit argument","span":{"end":1946,"start":1942}},"bodyLine":14}}
+{"trial":1,"round":2,"suiteSize":63,"failure":null}
+{"trial":2,"round":1,"suiteSize":63,"failure":null}
+{"trial":3,"round":1,"suiteSize":63,"failure":{"error":{"code":"mode","column":13,"line":82,"message":"expected Edit argument","span":{"end":2003,"start":1999}},"bodyLine":14}}
+{"trial":3,"round":2,"suiteSize":63,"failure":null}

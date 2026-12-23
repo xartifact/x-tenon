@@ -1,0 +1,5 @@
+tree 14 "var" 10/10
+expr 18 "edit " 10/10
+exports 7 "next" 10/10
+bindings 4 "table" 10/10
+insert delete transpose replace, ambiguous binding/function, partial fix, short name and limit passed

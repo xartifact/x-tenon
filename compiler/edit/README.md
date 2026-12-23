@@ -4,12 +4,12 @@ MS-043 · US-649 · TASK-1948 · [S03、S05、S06](../../SPEC.md) · [只读视�
 
 结论适用于单文件、无参、直线控制流的字节程序。为验证权限模型，原型增加两个实验内建调用。名称和接口未冻结，SPEC、EBNF 及原有 Small 问答不变。
 
-- `setByte(edit owner, index, value)` 在指定字节上进行独占写入，要求拥有者绑定为 var。index 是 U64 字面量或局部标量。value 还可直接使用 byte 调用。只读视图没有写权限。
+- `setByte(edit owner, index, value)` 在指定字节上进行独占写入，要求拥有者绑定为 var。index 在 [TASK-2048](../bootstrap/index/README.md) 中扩展为 U64 表达式。value 还可直接使用 byte 调用。只读视图没有写权限。
 - `moveBytes(take owner)` 将原存储移交给新绑定。原位置和旧视图随之失效。新绑定用 val 可读取和移交，用 var 还可写入。此操作只改变静态绑定，不复制载荷。
 
 ## 为什么两次写入的顺序不同
 
-[完整示例](demo.tenon)中，榫占三个 UTF-8 字节。tail 对应根区间 [3,6)，field 是它的子视图，对应 [4,5)。创建 field 后不再使用 tail。
+[完整示例](demo.ten)中，榫占三个 UTF-8 字节。tail 对应根区间 [3,6)，field 是它的子视图，对应 [4,5)。创建 field 后不再使用 tail。
 
 ```tenon
 var data = "榫ABC"
@@ -46,7 +46,7 @@ return result
 
 ```bash
 bash verify.sh
-target/debug/tenon build edit/demo.tenon --entry packet.start -o target/edited && target/edited
+target/debug/tenon build edit/demo.ten --entry packet.start -o target/edited && target/edited
 echo "$?"
 trial=$(mktemp)
 bun native/compare/bench.ts target/debug/tenon 20 edit > "$trial"

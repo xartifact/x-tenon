@@ -1,0 +1,34 @@
+module frames
+import tree
+
+// The shell supplies $# separately so an empty or missing path cannot end the list.
+pub fn start() -> U64 {
+    val digits = arg(0)
+    if len(digits) == 0 { return 2 }
+    if 6 < len(digits) { return 2 }
+    var n = 0
+    var i = 0
+    while i < len(digits) {
+        val ch = byte(digits, i)
+        if ch < 48 { return 2 }
+        if 57 < ch { return 2 }
+        val twice = n + n
+        val four = twice + twice
+        n = four + four + twice + ch - 48
+        i = i + 1
+    }
+    if n < 2 { return 2 }
+    var size = zeros(4)
+    var total = 0
+    i = 0
+    while i < n {
+        i = i + 1
+        val data = read(arg(i))
+        total = total + 4 + len(data)
+        if 1048576 < total { return 3 }
+        tree.put(edit size, 0, len(data))
+        stdout(size)
+        stdout(data)
+    }
+    return 0
+}

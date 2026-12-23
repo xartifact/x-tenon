@@ -14,7 +14,7 @@ function output(...cmd:string[]){
 const disk=(path:string)=>parseInt(output("du","-sk",path))*1024;
 const rustc=output("rustup","which","rustc"),cargo=output("rustup","which","cargo"),go=join(output("go","env","GOROOT"),"bin/go");
 const commands={
- tenon:[cli,"build","reader.tenon","stream.tenon","scale.tenon","--entry","reader.start","-o","demo"],
+ tenon:[cli,"build","reader.ten","stream.ten","scale.ten","--entry","reader.start","-o","demo"],
  go:[go,"build","-o","demo","."],
  rustc:[rustc,"--edition=2024","demo.rs","-o","demo"],
  cargo:[cargo,"build","--offline","--quiet"],
@@ -41,7 +41,7 @@ function trial(id:Id,index:number){
  const env={...process.env,GOCACHE:join(shared,"go"),GOWORK:"off",GOENV:"off",GOTOOLCHAIN:"local",GOFLAGS:"",GOPROXY:"off",CARGO_HOME:join(shared,"cargo"),CARGO_TARGET_DIR:join(cwd,"target"),CARGO_BUILD_BUILD_DIR:join(cwd,"target"),RUSTC:rustc,RUSTFLAGS:"",RUSTC_WRAPPER:"",ZIG_GLOBAL_CACHE_DIR:join(shared,"zig"),ZIG_LOCAL_CACHE_DIR:join(cwd,".zig-cache"),CLANG_MODULE_CACHE_PATH:join(shared,"clang")};
  const bin=join(cwd,id==="cargo"?"target/debug/demo":id==="zig"?"zig-out/bin/demo":"demo");
  const ext=dir==="rust"?"rs":dir;
- const reader=join(cwd,id==="tenon"?"reader.tenon":"demo."+ext);
+ const reader=join(cwd,id==="tenon"?"reader.ten":"demo."+ext);
  const scale=join(cwd,(id==="go"?"scale/":"")+"scale."+ext);
  const header=id==="c"?join(cwd,"scale.h"):id==="cpp"?join(cwd,"scale.hpp"):null;
  const original=read(reader);

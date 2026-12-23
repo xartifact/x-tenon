@@ -11,7 +11,7 @@ function run(cmd: string[], exit = 0) {
 try {
   const sdk = run(["xcrun", "--sdk", "macosx", "--show-sdk-path"]);
   const triple = run(["clang", "-dumpmachine"]);
-  const file = join(import.meta.dir, "demo.tenon");
+  const file = join(import.meta.dir, "demo.ten");
   const size = statSync(file).size;
   writeFileSync(
     join(cwd, "host.rs"),

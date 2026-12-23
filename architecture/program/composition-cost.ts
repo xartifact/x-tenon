@@ -2,8 +2,8 @@ import { run } from "./run";
 import { compile } from "./check";
 import assert from "node:assert/strict";
 
-const services = await Bun.file("examples/services.tenon").text();
-const original = await Bun.file("examples/startup.tenon").text();
+const services = await Bun.file("examples/services.ten").text();
+const original = await Bun.file("examples/startup.ten").text();
 const tokens = (s: string) =>
   s.match(/\/\/[^\n]*|->|==|=>|[A-Za-z_]\w*|\d+|"[^"\n]*"|\S/g)?.filter((t) => !t.startsWith("//"))
     .length ?? 0;
@@ -13,7 +13,10 @@ for (const name of ["manual", "adapters", "initialize", "detailed"]) {
   let header = original
     .split("\n")
     .filter(
-      (line) => line.startsWith(signature) || (name === "initialize" && line.startsWith("map ")),
+      (line) =>
+        line.startsWith(signature) ||
+        line.startsWith("fn keep") ||
+        (name === "initialize" && line.startsWith("map ")),
     )
     .join("\n");
   const source = name === "adapters" ? "initialize" : name;

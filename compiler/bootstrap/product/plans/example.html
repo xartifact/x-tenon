@@ -1,0 +1,203 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenon · 审阅一次跨文件改名</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#20352d;font:16px/1.6 system-ui,sans-serif}
+main{margin:auto;max-width:980px;padding:40px 5%}header{border-top:4px solid #146752;padding-top:18px}
+h1{font-size:clamp(24px,5vw,40px);margin:14px 0}h2{font-size:22px;margin:6px 0}
+small{color:#476a60;font-weight:600}section{background:white;border:1px solid #d3e0db;padding:22px;border-radius:12px;margin:24px 0}
+blockquote{margin:16px 0;border-left:3px solid #c2d7ce;padding-left:16px;white-space:pre-wrap}
+code,pre{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:10px 12px;margin:2px 0;background:#f4f6f5}pre.del{background:#fff0ed;color:#843125}
+pre.add{background:#e5f6ee;color:#075742}summary{cursor:pointer;margin-top:16px}
+b{color:#16634e}details{margin-top:20px}p{overflow-wrap:anywhere}
+</style><main><header><small>TENON　/　0.2　/　MS-077</small>
+<h1>同一函数，两次审阅</h1>真实 Small 提案与模拟用户事件回放。仅展示已归档记录，未写入工作树。</header>
+<section><small>版本 1  ·  已撤回 </small>
+<h2><code> shop.price </code> → <b> initialQuote </b></h2>
+<blockquote> I&#x27;d like shop.price to be called initialQuote. </blockquote>
+<p>入口 <code> app.start </code>　修改 2 个文件　其余文件保持原样</p>
+<p><strong> main </strong></p>
+<pre class="">@@ -1 +1 @@</pre>
+<pre class="del">-module app import shop import fees pub fn start()-&gt;U64{return shop.price(4) + shop.price(9)}</pre>
+<pre class="add">+module app import shop import fees pub fn start()-&gt;U64{return shop.initialQuote(4) + shop.initialQuote(9)}</pre>
+<p><strong> store </strong></p>
+<pre class="">@@ -1 +1 @@</pre>
+<pre class="del">-module shop pub fn price(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}</pre>
+<pre class="add">+module shop pub fn initialQuote(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}</pre>
+<p><b>冷编译与预览生成的 C 一致。</b>本次无参数运行前后退出码均为 25 ，标准输出与错误输出一致。这不能证明其他输入下的行为。</p>
+<details><summary>查看快照、确认编号与完整 JSON</summary><pre> {
+  &quot;approvalId&quot;: &quot;b9541458f503b0542385a3cfd905206e1e9b6048811f5bdc11053a1073d224c8&quot;,
+  &quot;changes&quot;: [
+    {
+      &quot;after&quot;: &quot;b76e0f14ed879e62236216eb4d188465512a380812fdd18bb6f73546501c0245&quot;,
+      &quot;before&quot;: &quot;fdd59e476fb511ab1fc9dd99f23ec507dcd97457861fd9d02a65f4a3d5664700&quot;,
+      &quot;diff&quot;: [
+        &quot;--- main\n&quot;,
+        &quot;+++ main\n&quot;,
+        &quot;@@ -1 +1 @@\n&quot;,
+        &quot;-module app import shop import fees pub fn start()-&gt;U64{return shop.price(4) + shop.price(9)}&quot;,
+        &quot;+module app import shop import fees pub fn start()-&gt;U64{return shop.initialQuote(4) + shop.initialQuote(9)}&quot;
+      ],
+      &quot;file&quot;: &quot;main&quot;
+    },
+    {
+      &quot;after&quot;: &quot;7f0bac1a07e26587de36c1c355bd7a90a9027091021d79cf15e5e460e7c4be1f&quot;,
+      &quot;before&quot;: &quot;0c78f5c2fd4ea7f2b31f7125f416ee3ca84ce3fc08615c0cec004324abd89651&quot;,
+      &quot;diff&quot;: [
+        &quot;--- store\n&quot;,
+        &quot;+++ store\n&quot;,
+        &quot;@@ -1 +1 @@\n&quot;,
+        &quot;-module shop pub fn price(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}&quot;,
+        &quot;+module shop pub fn initialQuote(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}&quot;
+      ],
+      &quot;file&quot;: &quot;store&quot;
+    }
+  ],
+  &quot;coldC&quot;: [
+    &quot;be70a57472822e138578ce43d7301e6dbe103aebe533a80c9950bda8d08044a1&quot;,
+    &quot;8bfbba1cc8e156905e0bc33c282a4eb98b177c48b15e5a4d1a1e52139640accc&quot;
+  ],
+  &quot;coldMatchesOverlay&quot;: true,
+  &quot;compiler&quot;: &quot;319c1f4f83980e83d59db0c66df9dc5ac84a2a1995bdd3da8ae9b4d39c249186&quot;,
+  &quot;entry&quot;: &quot;app.start&quot;,
+  &quot;files&quot;: [
+    [
+      &quot;main&quot;,
+      &quot;fdd59e476fb511ab1fc9dd99f23ec507dcd97457861fd9d02a65f4a3d5664700&quot;
+    ],
+    [
+      &quot;store&quot;,
+      &quot;0c78f5c2fd4ea7f2b31f7125f416ee3ca84ce3fc08615c0cec004324abd89651&quot;
+    ],
+    [
+      &quot;rates&quot;,
+      &quot;5422360f32e0d69df03cf1f4665f91fdda085a3d88376b2f0ec5914240603251&quot;
+    ]
+  ],
+  &quot;nonce&quot;: &quot;c96ecb768c53cd86c525ce3c37c92b32&quot;,
+  &quot;operations&quot;: [
+    {
+      &quot;args&quot;: [
+        &quot;initialQuote&quot;
+      ],
+      &quot;op&quot;: &quot;rename&quot;,
+      &quot;target&quot;: &quot;shop.price&quot;
+    }
+  ],
+  &quot;request&quot;: &quot;I&#x27;d like shop.price to be called initialQuote.&quot;,
+  &quot;requiresApproval&quot;: true,
+  &quot;sample&quot;: [
+    [
+      25,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+    ],
+    [
+      25,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+    ]
+  ],
+  &quot;sampleEqual&quot;: true,
+  &quot;schema&quot;: &quot;tenon.preview/0.2&quot;,
+  &quot;snapshots&quot;: [
+    &quot;b1fa0da110df447da0817d32961a920ea73022df2cfadc7c74119e18c01472ca&quot;,
+    &quot;a3ba5352eac05f859d27de4fb0c6d290332c8ebcac6f6e028af79121557f2965&quot;
+  ]
+} </pre></details></section>
+<section><small>版本 2  ·  模拟确认，交付文件集 </small>
+<h2><code> shop.price </code> → <b> finalQuote </b></h2>
+<blockquote> I&#x27;d like shop.price to be called initialQuote.
+Actually, use finalQuote instead of initialQuote. </blockquote>
+<p>入口 <code> app.start </code>　修改 2 个文件　其余文件保持原样</p>
+<p><strong> main </strong></p>
+<pre class="">@@ -1 +1 @@</pre>
+<pre class="del">-module app import shop import fees pub fn start()-&gt;U64{return shop.price(4) + shop.price(9)}</pre>
+<pre class="add">+module app import shop import fees pub fn start()-&gt;U64{return shop.finalQuote(4) + shop.finalQuote(9)}</pre>
+<p><strong> store </strong></p>
+<pre class="">@@ -1 +1 @@</pre>
+<pre class="del">-module shop pub fn price(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}</pre>
+<pre class="add">+module shop pub fn finalQuote(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}</pre>
+<p><b>冷编译与预览生成的 C 一致。</b>本次无参数运行前后退出码均为 25 ，标准输出与错误输出一致。这不能证明其他输入下的行为。</p>
+<details><summary>查看快照、确认编号与完整 JSON</summary><pre> {
+  &quot;approvalId&quot;: &quot;d5593da939bbb3cf7122f78f849c42212212ac501e6bd7d255acf0baafb21f3a&quot;,
+  &quot;changes&quot;: [
+    {
+      &quot;after&quot;: &quot;8b9f328ca8f7d5e36f0f225ea1904943523a8827456a3e33cd15e6a58427cd4f&quot;,
+      &quot;before&quot;: &quot;fdd59e476fb511ab1fc9dd99f23ec507dcd97457861fd9d02a65f4a3d5664700&quot;,
+      &quot;diff&quot;: [
+        &quot;--- main\n&quot;,
+        &quot;+++ main\n&quot;,
+        &quot;@@ -1 +1 @@\n&quot;,
+        &quot;-module app import shop import fees pub fn start()-&gt;U64{return shop.price(4) + shop.price(9)}&quot;,
+        &quot;+module app import shop import fees pub fn start()-&gt;U64{return shop.finalQuote(4) + shop.finalQuote(9)}&quot;
+      ],
+      &quot;file&quot;: &quot;main&quot;
+    },
+    {
+      &quot;after&quot;: &quot;8238f36c5e64ae79ea464bc14c1ef10e7908589eccdfe411ad61820012bc2c0f&quot;,
+      &quot;before&quot;: &quot;0c78f5c2fd4ea7f2b31f7125f416ee3ca84ce3fc08615c0cec004324abd89651&quot;,
+      &quot;diff&quot;: [
+        &quot;--- store\n&quot;,
+        &quot;+++ store\n&quot;,
+        &quot;@@ -1 +1 @@\n&quot;,
+        &quot;-module shop pub fn price(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}&quot;,
+        &quot;+module shop pub fn finalQuote(n: U64)-&gt;U64{return n + 6} fn idle()-&gt;U64{return 1}&quot;
+      ],
+      &quot;file&quot;: &quot;store&quot;
+    }
+  ],
+  &quot;coldC&quot;: [
+    &quot;be70a57472822e138578ce43d7301e6dbe103aebe533a80c9950bda8d08044a1&quot;,
+    &quot;c81cd7346406736858194788e3ccfe8fc87d0b187da4b17e2aea9cc257bbe9c8&quot;
+  ],
+  &quot;coldMatchesOverlay&quot;: true,
+  &quot;compiler&quot;: &quot;319c1f4f83980e83d59db0c66df9dc5ac84a2a1995bdd3da8ae9b4d39c249186&quot;,
+  &quot;entry&quot;: &quot;app.start&quot;,
+  &quot;files&quot;: [
+    [
+      &quot;main&quot;,
+      &quot;fdd59e476fb511ab1fc9dd99f23ec507dcd97457861fd9d02a65f4a3d5664700&quot;
+    ],
+    [
+      &quot;store&quot;,
+      &quot;0c78f5c2fd4ea7f2b31f7125f416ee3ca84ce3fc08615c0cec004324abd89651&quot;
+    ],
+    [
+      &quot;rates&quot;,
+      &quot;5422360f32e0d69df03cf1f4665f91fdda085a3d88376b2f0ec5914240603251&quot;
+    ]
+  ],
+  &quot;nonce&quot;: &quot;fa91c856c45f0c6bb459c5b8e840377d&quot;,
+  &quot;operations&quot;: [
+    {
+      &quot;args&quot;: [
+        &quot;finalQuote&quot;
+      ],
+      &quot;op&quot;: &quot;rename&quot;,
+      &quot;target&quot;: &quot;shop.price&quot;
+    }
+  ],
+  &quot;request&quot;: &quot;I&#x27;d like shop.price to be called initialQuote.\nActually, use finalQuote instead of initialQuote.&quot;,
+  &quot;requiresApproval&quot;: true,
+  &quot;sample&quot;: [
+    [
+      25,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+    ],
+    [
+      25,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+      &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+    ]
+  ],
+  &quot;sampleEqual&quot;: true,
+  &quot;schema&quot;: &quot;tenon.preview/0.2&quot;,
+  &quot;snapshots&quot;: [
+    &quot;b1fa0da110df447da0817d32961a920ea73022df2cfadc7c74119e18c01472ca&quot;,
+    &quot;7c882fd97173413dcb9cf248895c1bae4ccbf88ff779bd66bc80a3bec05022be&quot;
+  ]
+} </pre></details></section>
+</main></html>

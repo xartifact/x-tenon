@@ -1,7 +1,11 @@
+pub mod apply;
 pub mod hir;
 pub mod mir;
 pub mod native;
-mod parse;
+pub(crate) mod parse;
+pub mod preview;
+pub mod prove;
+pub mod store;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::ops::Range;
@@ -30,6 +34,9 @@ impl Snapshot {
     pub fn text(&self) -> &str {
         &self.text
     }
+    pub fn file(&self) -> &str {
+        &self.file
+    }
     pub fn id(&self) -> &str {
         &self.id
     }
@@ -43,6 +50,7 @@ impl Snapshot {
             column,
             span,
             related: None,
+            extension: None,
         }
     }
     pub fn check(&self) -> Report {
@@ -53,6 +61,7 @@ impl Snapshot {
 pub fn check_files(files: &[Snapshot]) -> Report {
     if files.is_empty() {
         return Report {
+            warnings: vec![],
             file: None,
             snapshot: None,
             status: Status::InputError,
@@ -63,6 +72,7 @@ pub fn check_files(files: &[Snapshot]) -> Report {
                 column: 1,
                 span: 0..0,
                 related: None,
+                extension: None,
             }),
             hir: None,
         };
@@ -79,8 +89,10 @@ pub fn check_files(files: &[Snapshot]) -> Report {
         }
         format!("sha256:{:x}", hash.finalize())
     };
-    match hir::check(ordered) {
+    let mut warnings = vec![];
+    match hir::check(ordered, &mut warnings) {
         Ok(module) => Report {
+            warnings,
             file: (files.len() == 1).then(|| files[0].file.clone()),
             snapshot: Some(snapshot),
             status: Status::Ok,
@@ -88,6 +100,7 @@ pub fn check_files(files: &[Snapshot]) -> Report {
             error: None,
         },
         Err((s, e)) => Report {
+            warnings,
             file: Some(s.file.clone()),
             snapshot: Some(snapshot),
             status: if e.code == "profile" {
@@ -101,12 +114,13 @@ pub fn check_files(files: &[Snapshot]) -> Report {
     }
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Copy, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Status {
     Ok,
     Invalid,
     Unsupported,
+    Unknown,
     InputError,
     BuildError,
 }
@@ -115,14 +129,14 @@ impl Status {
         match self {
             Self::Ok => 0,
             Self::Invalid => 1,
-            Self::Unsupported => 2,
+            Self::Unsupported | Self::Unknown => 2,
             Self::InputError => 3,
             Self::BuildError => 4,
         }
     }
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct Diagnostic {
     pub code: &'static str,
     pub message: String,
@@ -131,6 +145,24 @@ pub struct Diagnostic {
     pub span: Range<usize>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub related: Option<Range<usize>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extension: Option<Box<ExtensionIssue>>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ExtensionIssue {
+    pub reason: &'static str,
+    pub target: String,
+    pub constraint: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evidence: Option<DeclarationSite>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct DeclarationSite {
+    pub kind: &'static str,
+    pub file: String,
+    pub span: Range<usize>,
 }
 impl Diagnostic {
     fn related(mut self, span: Range<usize>) -> Self {
@@ -140,7 +172,19 @@ impl Diagnostic {
 }
 
 #[derive(Debug, Serialize)]
+pub struct Migration {
+    pub file: String,
+    #[serde(rename = "fn")]
+    pub function: String,
+    pub code: &'static str,
+    pub span: Range<usize>,
+    pub replacement: String,
+}
+
+#[derive(Debug, Serialize)]
 pub struct Report {
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub warnings: Vec<Migration>,
     pub file: Option<String>,
     pub snapshot: Option<String>,
     pub status: Status,
@@ -148,6 +192,64 @@ pub struct Report {
     pub error: Option<Diagnostic>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hir: Option<hir::Module>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct Binding {
+    pub module: String,
+    pub function: String,
+    pub name: String,
+    pub mutable: bool,
+    #[serde(rename = "type")]
+    pub ty: hir::Type,
+    pub span: Range<usize>,
+    pub file: String,
+}
+
+#[derive(Debug, Serialize)]
+pub struct QueryReport {
+    pub snapshot: Option<String>,
+    pub status: Status,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub error: Option<Diagnostic>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bindings: Option<Vec<Binding>>,
+}
+
+pub fn query_files(files: &[Snapshot]) -> QueryReport {
+    let report = check_files(files);
+    let bindings = report.hir.as_ref().map(|module| {
+        let mut bindings = Vec::new();
+        for function in &module.functions {
+            let file = module
+                .modules
+                .iter()
+                .find(|m| m.name == function.module)
+                .expect("function module is declared")
+                .file
+                .clone();
+            for value in &function.values {
+                if let hir::Op::Bind { mutable, name, .. } = &value.op {
+                    bindings.push(Binding {
+                        module: function.module.clone(),
+                        function: function.name.clone(),
+                        name: name.clone(),
+                        mutable: *mutable,
+                        ty: value.ty,
+                        span: value.span.clone(),
+                        file: file.clone(),
+                    });
+                }
+            }
+        }
+        bindings
+    });
+    QueryReport {
+        snapshot: report.snapshot,
+        status: report.status,
+        error: report.error,
+        bindings,
+    }
 }
 
 #[cfg(test)]

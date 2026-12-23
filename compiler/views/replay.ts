@@ -1,4 +1,4 @@
-import { revision } from "../../architecture/program/frontend/tasks";
+import { replayPrompt } from "../agent/archive";
 import { build } from "../../architecture/program/views/model";
 import { prompt } from "./trial";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
@@ -17,7 +17,7 @@ assert.deepEqual(
 );
 const cwd = mkdtempSync(join(tmpdir(), "tenon-views-"));
 const binary = join(cwd, "demo");
-const canonical = readFileSync("views/demo.tenon", "utf8");
+const canonical = readFileSync("views/demo.ten", "utf8");
 const tokens = (s: string) => s.match(/"[^"]*"|\w+|->|\S/g);
 function execute(source: string, expected: number) {
   const reference = build({ packet: source }, "unified");
@@ -27,8 +27,8 @@ function execute(source: string, expected: number) {
   assert.equal(r.stats.slices, 2);
   assert.equal(r.stats.owners, 1);
   assert.deepEqual(r.stats.events, ["take data"]);
-  writeFileSync(join(cwd, "packet.tenon"), source);
-  const cmd = [cli, "build", "packet.tenon", "--entry", "packet.start", "-o", "demo"];
+  writeFileSync(join(cwd, "packet.ten"), source);
+  const cmd = [cli, "build", "packet.ten", "--entry", "packet.start", "-o", "demo"];
   const result = Bun.spawnSync(cmd, { cwd });
   assert.equal(result.exitCode, 0, result.stdout.toString());
   const run = Bun.spawnSync([binary], { cwd, env: { PATH: "" } });
@@ -40,9 +40,9 @@ try {
   const early = canonical
     .replace("    release(take data)\n", "")
     .replace("    val n", "    release(take data)\n    val n");
-  writeFileSync(join(cwd, "packet.tenon"), early);
+  writeFileSync(join(cwd, "packet.ten"), early);
   const failed = Bun.spawnSync(
-    [cli, "build", "packet.tenon", "--entry", "packet.start", "-o", "demo"],
+    [cli, "build", "packet.ten", "--entry", "packet.start", "-o", "demo"],
     { cwd, env: { PATH: "" } },
   );
   assert.equal(failed.exitCode, 1);
@@ -56,13 +56,13 @@ try {
   );
   console.log(JSON.stringify({ early: diag }));
   for (const row of rows) {
-    assert.deepEqual(row.revision, revision);
+    replayPrompt(row.revision);
     assert(
       row.model === "Small" &&
         row.provider === "x-herald" &&
         row.thinking === "high" &&
         row.loaded &&
-        row.prompt === prompt,
+        row.prompt === replayPrompt(row.revision, prompt),
     );
     const { source } = JSON.parse(row.answer);
     assert.deepEqual(tokens(source), tokens(canonical));

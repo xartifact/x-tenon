@@ -3,7 +3,7 @@ import { revision, skillPath } from "../../architecture/program/frontend/tasks";
 import { root, spec } from "../../architecture/program/conformance/tasks";
 import { readFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
-export const source=(name:string)=>readFileSync(join(import.meta.dir,"tenon",name+".tenon"),"utf8").trim();
+export const source=(name:string)=>readFileSync(join(import.meta.dir,"tenon",name+".ten"),"utf8").trim();
 export const reader=source("reader").split("pub fn start")[0].trim();
 export const widened=source("stream").replace("body: y","body: x | y");
 export const prompt=spec+"\n"+readFileSync(join(root,"grammar.ebnf"),"utf8")+`

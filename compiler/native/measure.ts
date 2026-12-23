@@ -17,13 +17,13 @@ function summary(samples: number[]) {
   return { first, median: (samples[9] + samples[10]) / 2, p95: samples[18], samples };
 }
 try {
-  copyFileSync("baseline/demo.tenon", join(cwd, "demo.tenon"));
+  copyFileSync("baseline/demo.ten", join(cwd, "demo.ten"));
   const check = [],
     build = [],
     launch = [];
   for (let i = 0; i < 21; i++) {
-    check.push(sample([cli, "check", "demo.tenon"]));
-    build.push(sample([cli, "build", "demo.tenon", "--entry", "demo.start", "-o", "demo"]));
+    check.push(sample([cli, "check", "demo.ten"]));
+    build.push(sample([cli, "build", "demo.ten", "--entry", "demo.start", "-o", "demo"]));
     launch.push(sample([join(cwd, "demo")], 42));
   }
   const repeat = Array.from({ length: 21 }, () => sample([join(cwd, "demo")], 42));

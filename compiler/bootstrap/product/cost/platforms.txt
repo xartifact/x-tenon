@@ -1,0 +1,71 @@
+macOS-arm64
+kit: identical rebuilt CLI, six resolved expr.node calls across two files
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+2: migrated compiler fixed point and original C reproduced
+3: migrated compiler fixed point and original C reproduced
+Linux-x86_64
+kit: identical rebuilt CLI, six resolved expr.node calls across two files
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+2: migrated compiler fixed point and original C reproduced
+3: migrated compiler fixed point and original C reproduced
+macOS-arm64
+fcad48cf6da8f478f3cc609a1eaca69b22f44f32413fbd09b2413f00284b54b9  result
+Linux-x86_64
+fcad48cf6da8f478f3cc609a1eaca69b22f44f32413fbd09b2413f00284b54b9  result
+impact, frontend, checked, plan, frames and kernel binaries reproduced. 12 revisions, 6 rejections and 4 status reads identical across platforms
+macOS-arm64
+{"failed":79,"contracts":{"ceiling":[[12,86]],"nonzero":[[0,2],[255,255]],"fixed":[[0,2],[12,86],[255,255]]}}
+Linux-x86_64
+{"failed":79,"contracts":{"ceiling":[[12,86]],"nonzero":[[0,2],[255,255]],"fixed":[[0,2],[12,86],[255,255]]}}
+encoder object reproduced, 100 runs and late trap per platform, native JSON identical
+macOS-arm64
+3bcf196e7b31741ce508f343712d795756771f11da31a561466b4d20632058a9  -
+79 distinct failed inputs, 158 violations; default, full, three compiler-free repeats, stale bytes, underflow and audit verified
+Linux-x86_64
+3bcf196e7b31741ce508f343712d795756771f11da31a561466b4d20632058a9  -
+79 distinct failed inputs, 158 violations; default, full, three compiler-free repeats, stale bytes, underflow and audit verified
+compact rebuilt identically within each platform; full rows and summaries identical across platforms
+macOS-arm64
+inline: two named postconditions, isolated n=60 counterexample, six invalid programs suppressed
+purity: unrelated logging accepted, direct, transitive and predicate effects blocked
+rates samples=5 failures=0/0 (auto/all)
+trial samples=8 failures=0/0 (auto/all)
+edges samples=5 failures=0/0 (auto/all)
+early samples=5 failures=1/1 (auto/all)
+late samples=5 failures=1/1 (auto/all)
+zero samples=8 failures=4/7 (auto/all)
+hidden samples=256 failures=1/1 (auto/all)
+035bef2050ee8fa935ce2ad9ad989d657bb06076a2fe2e9a72793ca5b1667e40  samples
+1698e8c895c8531e390edfd85fc47de4ec56808f8d3c7c5f65762472545d1cf1  full
+e96fd085c4dddfa3f2c74b49717836b413b179aa1f714453d9da7a84d6210cc7  lowered
+Linux-x86_64
+inline: two named postconditions, isolated n=60 counterexample, six invalid programs suppressed
+purity: unrelated logging accepted, direct, transitive and predicate effects blocked
+rates samples=5 failures=0/0 (auto/all)
+trial samples=8 failures=0/0 (auto/all)
+edges samples=5 failures=0/0 (auto/all)
+early samples=5 failures=1/1 (auto/all)
+late samples=5 failures=1/1 (auto/all)
+zero samples=8 failures=4/7 (auto/all)
+hidden samples=256 failures=1/1 (auto/all)
+035bef2050ee8fa935ce2ad9ad989d657bb06076a2fe2e9a72793ca5b1667e40  samples
+1698e8c895c8531e390edfd85fc47de4ec56808f8d3c7c5f65762472545d1cf1  full
+e96fd085c4dddfa3f2c74b49717836b413b179aa1f714453d9da7a84d6210cc7  lowered
+both native analyzers reproduced, identical lowered rates and automatic/exhaustive evidence hashes
+macOS-arm64
+decision execution: 56 combinations, 6 accepted, stable import order, type/name failures and unsatisfiable domain checked
+decision execution: inclusive 256 candidate boundary
+decision execution: stronger floor changes 6 to 4, observations and conservation unchanged
+decision execution: late underflow suppressed partial evidence
+dfc2ca18c393613406d14f6523572819acbb1829723f34e96320f18d371b733a  lowered
+7cf88e1ad45a35975a6407b61b4f8ea437e5079c7aac2254ed4c75ccd620c8a7  actual
+Linux-x86_64
+decision execution: 56 combinations, 6 accepted, stable import order, type/name failures and unsatisfiable domain checked
+decision execution: inclusive 256 candidate boundary
+decision execution: stronger floor changes 6 to 4, observations and conservation unchanged
+decision execution: late underflow suppressed partial evidence
+dfc2ca18c393613406d14f6523572819acbb1829723f34e96320f18d371b733a  lowered
+7cf88e1ad45a35975a6407b61b4f8ea437e5079c7aac2254ed4c75ccd620c8a7  actual
+both decision binaries reproduced locally, lowering and 94 rows identical across platforms

@@ -1,0 +1,126 @@
+module facts
+import tree
+import header
+import links
+
+// 0 unseen, 1 reachable but pending, 2 checked. Absolute declaration offsets
+// are identities only within this immutable input. No recursion in analysis.
+pub fn inputEnd(src: read Bytes, param: U64) -> U64 {
+    val ty = header.next(src, header.next(src, param))
+    val scalar = "U64"
+    if header.matches(src, ty, scalar) { return ty }
+    val borrow = "read"
+    val buffer = "Bytes"
+    if header.matches(src, ty, borrow) {
+        val item = header.next(src, ty)
+        if header.matches(src, item, buffer) { return item }
+    }
+    return 0
+}
+
+// Inputs have already passed the whole-program type and ownership checker.
+// Admit only a single return with bound reads, numeric constants, byte
+// reads, +/- and calls whose own summaries are known. No reorder or copy.
+fn inspect(src: read Bytes, name: U64, nodes: read Bytes, marks: edit Bytes, moving: Bool) -> U64 {
+    val param = header.next(src, header.next(src, name))
+    val ty = inputEnd(src, param)
+    if ty == 0 { return 0 }
+    val result = header.next(src, header.next(src, header.next(src, ty)))
+    val scalar = "U64"
+    if header.matches(src, result, scalar) == false { return 0 }
+    val end = tree.get(nodes, 5)
+    if end < 53 { return 0 }
+    if byte(nodes, 13) != 20 { return 0 }
+    var returned = false
+    if byte(nodes, end - 10) != 21 { return 0 }
+    var pending = false
+    var i = 23
+    while i < end - 10 {
+        val tag = byte(nodes, i)
+        val at = tree.get(nodes, i + 2)
+        val origin = tree.get(nodes, i + 6)
+        var allowed = tag == 5
+        if tag == 10 {
+            if returned { return 0 }
+            allowed = true
+        }
+        if tag == 13 {
+            if returned { return 0 }
+            returned = true
+            allowed = true
+        }
+        if tag == 1 {
+            if header.identifier(src, at) {
+                // bindings.resolve has resolved every identifier. Only the
+                // parameter and immutable local declarations are in scope.
+                allowed = origin == param
+                if param < origin { allowed = origin < at }
+            } else {
+                if 47 < byte(src, at) { allowed = byte(src, at) < 58 }
+            }
+        }
+        if tag == 3 { allowed = origin == param }
+        if tag == 2 {
+            if moving { return 0 }
+            if origin == 0 { return 0 }
+            if byte(marks, origin) != 2 {
+                if byte(marks, origin) == 0 { setByte(edit marks, origin, 3) }
+                pending = true
+            }
+            allowed = true
+        }
+        if allowed == false { return 0 }
+        i = i + 10
+    }
+    if returned == false { return 0 }
+    if pending { return 1 }
+    return tree.get(nodes, end - 8) + 1
+}
+
+pub fn closure(pack: read Bytes, index: read Bytes, longest: U64, target: U64, moving: Bool, row: edit Bytes) -> U64 {
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    var marks = zeros(len(pack))
+    setByte(edit marks, target, 1)
+    var checked = 0
+    var rounds = 0
+    while rounds < 32 {
+        var slot = 1
+        while slot < len(index) {
+            val id = tree.get(index, slot + 4)
+            if byte(marks, id) == 1 {
+                if tree.get(index, slot + 8) != 1 { return 0 }
+                val file = tree.get(index, slot)
+                val src = slice(pack, file, file + tree.get(pack, file - 4))
+                val code = links.checkBody(pack, index, slot, edit nodes, edit table, edit stack, edit row, true)
+                if code != 0 { return 0 }
+                val stop = inspect(src, id - file, nodes, edit marks, moving)
+                if stop == 0 { return 0 }
+                if 1 < stop {
+                    checked = checked + 1
+                    if id == target {
+                        tree.put(edit row, 9, checked)
+                        return stop
+                    }
+                    setByte(edit marks, id, 4)
+                }
+            }
+            slot = slot + 13
+        }
+        // Commit discoveries and summaries together, independent of file order.
+        slot = 1
+        while slot < len(index) {
+            val key = tree.get(index, slot + 4)
+            if byte(marks, key) == 3 { setByte(edit marks, key, 1) }
+            if byte(marks, key) == 4 { setByte(edit marks, key, 2) }
+            slot = slot + 13
+        }
+        rounds = rounds + 1
+    }
+    // A cycle or an analysis budget exhaustion cannot authorize an edit.
+    return 0
+}
+

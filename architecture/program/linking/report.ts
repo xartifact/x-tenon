@@ -36,7 +36,7 @@ export function renames() {
       [2, 1, 0],
     ]) {
       const inputs = Object.fromEntries(
-        order.map((index, i) => ["slot" + i + ".tenon", modules[index]]),
+        order.map((index, i) => ["slot" + i + ".ten", modules[index]]),
       );
       const c = checkFiles(inputs);
       assert(c.invokeBranch);
@@ -53,14 +53,14 @@ export function renames() {
           assert.deepEqual(r.scalarCalls, failed || absent ? [] : [group[2] + "." + group[9]]);
           paths++;
         }
-      const file = "slot" + order.indexOf(1) + ".tenon";
+      const file = "slot" + order.indexOf(1) + ".ten";
       const expanded = checkFiles({
         ...inputs,
         [file]: transform(stream.replace("body: y", "body: x | y")),
       });
       assert.equal(expanded.status, "invalid");
       assert.equal(expanded.error?.code, "conflict");
-      assert.equal(expanded.error?.file, "slot" + order.indexOf(0) + ".tenon");
+      assert.equal(expanded.error?.file, "slot" + order.indexOf(0) + ".ten");
     }
     checks.push({ entry, orders: 6, paths, invalidations: 6 });
   }

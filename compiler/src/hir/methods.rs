@@ -33,22 +33,75 @@ impl Signatures {
         s: &Snapshot,
         module: &mut SourceModule,
         m: &parse::Module,
+        units: &std::collections::BTreeMap<&str, (&Snapshot, parse::Module)>,
     ) -> Checked<()> {
         for (owner, member) in &m.extensions {
             let dep = &s.text()[owner.clone()];
             let name = &s.text()[member.clone()];
             let key = format!("{dep}.{name}");
-            if !module.imports.iter().any(|x| x == dep)
-                || module.extensions.contains(&key)
-                || !self.functions[dep]
-                    .get(name)
-                    .is_some_and(|f| f.public && f.method)
-            {
-                return Err(s.diagnostic(
+            let issue = if !module.imports.iter().any(|x| x == dep) {
+                Some((
+                    "not_imported",
+                    "Use a directly imported source. Imports precede all use declarations.",
+                ))
+            } else if module.extensions.contains(&key) {
+                Some((
+                    "duplicate",
+                    "Keep the first activation. Other sources may activate the same name.",
+                ))
+            } else {
+                match self.functions[dep].get(name) {
+                    None => Some((
+                        "missing",
+                        "Check the name against the source module's public methods.",
+                    )),
+                    Some(f) if !f.public => Some((
+                        "private",
+                        "A private declaration cannot be activated outside its module.",
+                    )),
+                    Some(f) if !f.method => Some((
+                        "not_method",
+                        "Only non-generic methods with a non-value first self parameter can be activated.",
+                    )),
+                    _ => None,
+                }
+            };
+            if let Some((reason, constraint)) = issue {
+                let site = |kind, file: &Snapshot, span: &Span| crate::DeclarationSite {
+                    kind,
+                    file: file.file().into(),
+                    span: span.clone(),
+                };
+                let evidence = if reason == "duplicate" {
+                    module
+                        .extensions
+                        .iter()
+                        .position(|k| k == &key)
+                        .map(|i| site("first_use", s, &m.extensions[i].1))
+                } else {
+                    units.get(dep).map(|(file, source)| {
+                        match source
+                            .functions
+                            .iter()
+                            .find(|f| &file.text()[f.name.clone()] == name)
+                        {
+                            Some(f) => site("function", file, &f.name),
+                            None => site("module", file, &source.name),
+                        }
+                    })
+                };
+                let mut error = s.diagnostic(
                     member.clone(),
                     "extension_import",
                     "expected a unique imported public method",
-                ));
+                );
+                error.extension = Some(Box::new(crate::ExtensionIssue {
+                    reason,
+                    target: key,
+                    constraint,
+                    evidence,
+                }));
+                return Err(error);
             }
             module.extensions.push(key);
         }

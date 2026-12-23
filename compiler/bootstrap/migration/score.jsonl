@@ -1,0 +1,12 @@
+{"trial":1,"detailed":false,"full":false,"usage":{"input":5757,"cacheRead":0,"cacheWrite":0,"output":14060},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":1,"detailed":false,"full":true,"usage":{"input":5804,"cacheRead":0,"cacheWrite":0,"output":6098},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":1,"detailed":true,"full":false,"usage":{"input":5808,"cacheRead":0,"cacheWrite":0,"output":20787},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":1,"detailed":true,"full":true,"usage":{"input":5856,"cacheRead":0,"cacheWrite":0,"output":3956},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":2,"detailed":false,"full":false,"usage":{"input":5757,"cacheRead":0,"cacheWrite":0,"output":13550},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":2,"detailed":false,"full":true,"usage":{"input":5804,"cacheRead":0,"cacheWrite":0,"output":3953},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":2,"detailed":true,"full":false,"usage":{"input":5810,"cacheRead":0,"cacheWrite":0,"output":8747},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":2,"detailed":true,"full":true,"usage":{"input":5855,"cacheRead":0,"cacheWrite":0,"output":5091},"fenced":false,"failure":"format","strict":false}
+{"trial":3,"detailed":false,"full":false,"usage":{"input":5757,"cacheRead":0,"cacheWrite":0,"output":7472},"fenced":false,"failure":"format","strict":false}
+{"trial":3,"detailed":false,"full":true,"usage":{"input":5803,"cacheRead":0,"cacheWrite":0,"output":15194},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}
+{"trial":3,"detailed":true,"full":false,"usage":{"input":5809,"cacheRead":0,"cacheWrite":0,"output":26488},"fenced":false,"failure":"format","strict":false}
+{"trial":3,"detailed":true,"full":true,"usage":{"input":5855,"cacheRead":0,"cacheWrite":0,"output":9783},"fenced":false,"compiled":true,"unrelated":false,"valid":true,"behavior":"ok","pass":true,"strict":true}

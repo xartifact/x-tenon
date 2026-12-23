@@ -1,0 +1,27 @@
+macOS-arm64
+kit: identical rebuilt CLI, six resolved expr.node calls across two files
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+2: migrated compiler fixed point and original C reproduced
+3: migrated compiler fixed point and original C reproduced
+Linux-x86_64
+kit: identical rebuilt CLI, six resolved expr.node calls across two files
+0: migrated compiler fixed point and original C reproduced
+1: migrated compiler fixed point and original C reproduced
+2: migrated compiler fixed point and original C reproduced
+3: migrated compiler fixed point and original C reproduced
+macOS-arm64
+decision execution: 56 combinations, 6 accepted, stable import order, type/name failures and unsatisfiable domain checked
+decision execution: inclusive 256 candidate boundary
+decision execution: stronger floor changes 6 to 4, observations and conservation unchanged
+decision execution: late underflow suppressed partial evidence
+dfc2ca18c393613406d14f6523572819acbb1829723f34e96320f18d371b733a  lowered
+7cf88e1ad45a35975a6407b61b4f8ea437e5079c7aac2254ed4c75ccd620c8a7  actual
+Linux-x86_64
+decision execution: 56 combinations, 6 accepted, stable import order, type/name failures and unsatisfiable domain checked
+decision execution: inclusive 256 candidate boundary
+decision execution: stronger floor changes 6 to 4, observations and conservation unchanged
+decision execution: late underflow suppressed partial evidence
+dfc2ca18c393613406d14f6523572819acbb1829723f34e96320f18d371b733a  lowered
+7cf88e1ad45a35975a6407b61b4f8ea437e5079c7aac2254ed4c75ccd620c8a7  actual
+both decision binaries reproduced locally, lowering and 94 rows identical across platforms

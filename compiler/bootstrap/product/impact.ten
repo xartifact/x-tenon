@@ -1,0 +1,120 @@
+module impact
+import lexer
+import header
+import tree
+import links
+import evidence
+
+// Only the generated policy has val statements for the observed result and
+// predicates. Record half-open source ranges so whitespace in other statements
+// and the absolute position of a declaration never enter its identity.
+fn fields(src: read Bytes, file: U64) -> U64 {
+    val binding = "val"
+    val mask = "zzmask"
+    val done = "zzpass"
+    val variable = "var"
+    var i = lexer.skip(src, 0)
+    var active = false
+    while i < len(src) {
+        var boundary = header.matches(src, i, binding)
+        if active {
+            if header.matches(src, i, variable) { boundary = true }
+        }
+        if boundary {
+            if header.matches(src, header.next(src, i), mask) { boundary = false }
+        }
+        if boundary {
+            if active {
+                evidence.number(file + i)
+                evidence.character(10)
+                if header.matches(src, header.next(src, i), done) { return 0 }
+            }
+            active = true
+            val name = header.next(src, i)
+            stdout("R ")
+            stdout(slice(src, name, header.wordEnd(src, name)))
+            stdout(" ")
+            evidence.number(file + name)
+            stdout(" ")
+        }
+        i = header.next(src, i)
+    }
+    return 3
+}
+
+pub fn start() -> U64 {
+    val pack = read(arg(0))
+    if 1048576 < len(pack) { return 3 }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = links.prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    val writer = 8 + tree.get(pack, 0)
+    var slot = 1
+    while slot < end {
+        val id = tree.get(index, slot + 4)
+        val file = tree.get(index, slot)
+        if file != writer {
+            val src = slice(pack, file, file + tree.get(pack, file - 4))
+            val code = links.checkBody(pack, slice(index, 0, end), slot, edit nodes, edit table, edit stack, edit row, true)
+            if code != 0 { return code }
+            val stop = tree.get(nodes, 5)
+            val emitted = report(src, file, id, nodes, 13, stop)
+            if emitted != 0 { return emitted }
+        }
+        slot = slot + 13
+    }
+    return 0
+}
+
+pub fn report(src: read Bytes, file: U64, id: U64, nodes: read Bytes, begin: U64, stop: U64) -> U64 {
+    if file == 4 {
+        val parsed = fields(src, file)
+        if parsed != 0 { return parsed }
+    } else {
+        val owner = header.next(src, lexer.skip(src, 0))
+        stdout("F ")
+        stdout(slice(src, owner, header.wordEnd(src, owner)))
+        stdout(".")
+        stdout(slice(src, id - file, header.wordEnd(src, id - file)))
+        stdout(" ")
+        evidence.number(id)
+        stdout(" ")
+        evidence.number(file + tree.get(nodes, stop - 8) + 1)
+        evidence.character(10)
+    }
+    var i = begin
+    while i < stop {
+        val tag = byte(nodes, i)
+        val at = tree.get(nodes, i + 2)
+        var origin = tree.get(nodes, i + 6)
+        var call = tag == 2
+        if tag == 8 { call = true }
+        if file == 4 {
+            if tag == 1 {
+                if header.identifier(src, at) {
+                    call = true
+                    origin = origin + file
+                }
+            }
+        }
+        if call {
+            if origin != 0 {
+                stdout("E ")
+                evidence.number(at + file)
+                stdout(" ")
+                evidence.number(origin)
+                evidence.character(10)
+            }
+        }
+        i = i + 10
+    }
+    return 0
+}

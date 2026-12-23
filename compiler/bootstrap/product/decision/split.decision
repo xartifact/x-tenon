@@ -1,0 +1,12 @@
+module policy
+import rates
+import reserve
+decision {
+    choose seller = [2,3,4,6,7,8,10];
+    choose platform = [0,2,3,4,5,6,7,8];
+    observe merchant = rates.share(seller);
+    observe service = reserve.share(platform);
+    observe total = merchant + service;
+    require conserved = total == 10;
+    require floor = 1 < service;
+}

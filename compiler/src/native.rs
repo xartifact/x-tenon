@@ -1,4 +1,4 @@
-use crate::hir::Mode;
+use crate::hir::{Channel, Mode};
 use crate::mir::{Argument, Arithmetic, Operand, Program, Terminator};
 use std::{fmt::Write, fs, path::Path, process::Command};
 
@@ -19,6 +19,15 @@ fn literal(data: &str) -> String {
     bytes
 }
 
+fn needs_bounds(program: &Program) -> bool {
+    program.blocks().iter().any(|b| {
+        matches!(
+            b,
+            Terminator::Byte(..) | Terminator::Slice(..) | Terminator::Store(..)
+        )
+    })
+}
+
 pub fn llvm(program: &Program) -> String {
     let mut ir = String::from(
         "declare {i64, i1} @llvm.uadd.with.overflow.i64(i64, i64)\ndeclare {i64, i1} @llvm.usub.with.overflow.i64(i64, i64)\ndeclare i32 @dprintf(i32, ptr, ...)\n",
@@ -37,10 +46,124 @@ pub fn llvm(program: &Program) -> String {
     }
     ir.push_str("declare void @exit(i32) noreturn\n");
     let all = std::iter::once(program).chain(program.helpers().iter().map(|(_, p)| p));
-    if all.clone().any(|p| !p.events().is_empty()) {
+    if all
+        .clone()
+        .any(|p| p.blocks().iter().any(|b| matches!(b, Terminator::Arg(_))))
+    {
+        ir.push_str(
+            "@tenon_argc = internal global i64 0\n@tenon_argv = internal global ptr null\n",
+        );
+    }
+    if all.clone().any(|p| {
+        !p.events().is_empty()
+            || p.blocks().iter().any(|b| {
+                matches!(
+                    b,
+                    Terminator::Stdio(..) | Terminator::Arg(_) | Terminator::ReadFile(_)
+                )
+            })
+    }) {
         ir.push_str("declare i64 @write(i32, ptr, i64)\n");
     }
-    if all.clone().any(|p| !p.data().is_empty()) {
+    let allocates = all
+        .clone()
+        .any(|p| p.blocks().iter().any(|b| matches!(b, Terminator::Zeros(_))));
+    if allocates {
+        ir.push_str("declare ptr @calloc(i64, i64)\n");
+        writeln!(
+            ir,
+            "@allocation = private constant {}",
+            literal("tenon: buffer allocation failed\n\0")
+        )
+        .unwrap();
+    }
+    if allocates
+        || all.clone().any(|p| {
+            p.blocks()
+                .iter()
+                .any(|b| matches!(b, Terminator::ReadFile(_)))
+        })
+    {
+        ir.push_str("declare void @free(ptr)\n");
+    }
+    if all.clone().any(|p| {
+        p.blocks()
+            .iter()
+            .any(|b| matches!(b, Terminator::ReadFile(_)))
+    }) {
+        let errno_fn = if cfg!(target_os = "linux") {
+            "__errno_location"
+        } else {
+            "__error"
+        };
+        ir.push_str(&format!("declare i32 @open(ptr, i32, ...)\ndeclare i64 @read(i32, ptr, i64)\ndeclare i32 @close(i32)\ndeclare i32 @fstat(i32, ptr)\ndeclare ptr @malloc(i64)\ndeclare ptr @realloc(ptr, i64)\ndeclare ptr @memcpy(ptr, ptr, i64)\ndeclare ptr @{errno_fn}()\n"));
+        writeln!(
+            ir,
+            "@missing_file = private constant {}",
+            literal("missing file\0")
+        )
+        .unwrap();
+        writeln!(
+            ir,
+            "@unreadable_file = private constant {}",
+            literal("unreadable file\0")
+        )
+        .unwrap();
+        writeln!(
+            ir,
+            "@truncated_file = private constant {}",
+            literal("truncated file\0")
+        )
+        .unwrap();
+        // One descriptor per synchronous read. Never retry a failed close.
+        ir.push_str(
+            r#"@close_failed = private constant [13 x i8] c"\0Aclose failed"
+define internal void @tenon_close(i32 %fd, ptr %buf, i32 %primary) {
+entry:
+  %rc = call i32 @close(i32 %fd)
+  %failed = icmp ne i32 %rc, 0
+  %prior = icmp ne i32 %primary, 0
+  %abort = or i1 %prior, %failed
+  br i1 %abort, label %dispose, label %done
+done:
+  ret void
+dispose:
+  call void @free(ptr %buf)
+  br i1 %prior, label %report, label %closeonly
+closeonly:
+  %msg = getelementptr i8, ptr @close_failed, i64 1
+  call i64 @write(i32 2, ptr %msg, i64 12)
+  call void @exit(i32 6)
+  unreachable
+report:
+  %short = icmp eq i32 %primary, 5
+  %text = select i1 %short, ptr @truncated_file, ptr @unreadable_file
+  %len = select i1 %short, i64 14, i64 15
+  call i64 @write(i32 2, ptr %text, i64 %len)
+  br i1 %failed, label %secondary, label %stop
+secondary:
+  call i64 @write(i32 2, ptr @close_failed, i64 13)
+  br label %stop
+stop:
+  call void @exit(i32 %primary)
+  unreachable
+}
+"#,
+        );
+    }
+    if all
+        .clone()
+        .any(|p| p.blocks().iter().any(|b| matches!(b, Terminator::Arg(_))))
+    {
+        ir.push_str("declare i64 @strlen(ptr)\n");
+        writeln!(
+            ir,
+            "@missing_argument = private constant {}",
+            literal("missing argument\0")
+        )
+        .unwrap();
+    }
+    if all.clone().any(needs_bounds) {
         writeln!(
             ir,
             "@bounds = private constant {}",
@@ -79,6 +202,16 @@ fn view_layout(count: usize) -> String {
 }
 fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
     let prefix = helper.map(|i| format!("f{i}_")).unwrap_or_default();
+    let has_arg = program
+        .blocks()
+        .iter()
+        .chain(
+            program
+                .helpers()
+                .iter()
+                .flat_map(|(_, p)| p.blocks().iter()),
+        )
+        .any(|b| matches!(b, Terminator::Arg(_)));
 
     let written = &program.written;
     // Bound the inline initializer and total stack payload including alignment.
@@ -146,8 +279,35 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
             .unwrap_or_else(|| "{ i64, i64 }".into());
         writeln!(ir, "define internal {result} @fn{i}({params}) {{\nentry:").unwrap();
     } else {
-        ir.push_str("define i32 @main() {\nentry:\n");
+        ir.push_str("define i32 @main(i32 %argc, ptr %argv) {\nentry:\n");
+        if has_arg {
+            ir.push_str(
+                "  %argc64 = zext i32 %argc to i64\n  store i64 %argc64, ptr @tenon_argc\n  store ptr %argv, ptr @tenon_argv\n",
+            );
+        }
     }
+    // Each site executes at most once per frame. Ownership can move into
+    // synchronous calls but owned buffers cannot escape a function return.
+    let allocations: Vec<_> = program
+        .blocks()
+        .iter()
+        .enumerate()
+        .filter_map(|(id, b)| {
+            matches!(b, Terminator::Zeros(_) | Terminator::ReadFile(_)).then_some(id)
+        })
+        .collect();
+    for id in &allocations {
+        writeln!(
+            ir,
+            "  %heap{id} = alloca ptr\n  store ptr null, ptr %heap{id}"
+        )
+        .unwrap();
+    }
+    let dispose = |ir: &mut String, label: &str| {
+        for n in allocations.iter().rev() {
+            writeln!(ir,"  %drop{label}_{n} = load ptr, ptr %heap{n}\n  call void @free(ptr %drop{label}_{n})").unwrap();
+        }
+    };
     for root in &guarded {
         writeln!(
             ir,
@@ -155,11 +315,57 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
         )
         .unwrap();
     }
+    // Static storage belongs to the activation, never to the back edge.
+    // Initializers remain at the original program point on each iteration.
+    let mut repeated = vec![false; program.blocks().len()];
+    let mut first = usize::MAX;
+    for (id, b) in program.blocks().iter().enumerate().rev() {
+        if let Terminator::Repeat(header) = b {
+            first = first.min(*header);
+        }
+        repeated[id] = id >= first;
+        if id == first {
+            first = usize::MAX;
+        }
+        match *b {
+            Terminator::Slot(view) => {
+                let ty = if view { "{ptr,i64}" } else { "i64" };
+                writeln!(ir, "  %match{id} = alloca {ty}").unwrap();
+            }
+            Terminator::Fallback(..) => writeln!(ir, "  %slot{id} = alloca i64").unwrap(),
+            Terminator::Buffer(n) if stack[n] => writeln!(
+                ir,
+                "  %p{id} = alloca [{} x i8], align 1",
+                program.data()[n].len()
+            )
+            .unwrap(),
+            _ => {}
+        }
+    }
     ir.push_str("  br label %bb0\n");
     for (id, block) in program.blocks().iter().enumerate() {
         writeln!(ir, "bb{id}:").unwrap();
         let next = id + 1;
+        if matches!(
+            block,
+            Terminator::Return(..) | Terminator::ReturnViews(..) | Terminator::Tagged(..)
+        ) && !allocations.is_empty()
+        {
+            dispose(ir, &id.to_string());
+        }
         match *block {
+            Terminator::Zeros(length) => {
+                writeln!(ir, "  %len{id} = add i64 {}, 0
+  %large{id} = icmp ugt i64 %len{id}, 4294967295
+  br i1 %large{id}, label %allocation_failed, label %alloc{id}
+alloc{id}:
+  %zero{id} = icmp eq i64 %len{id}, 0
+  %capacity{id} = select i1 %zero{id}, i64 1, i64 %len{id}
+  %p{id} = call ptr @calloc(i64 %capacity{id}, i64 1)
+  store ptr %p{id}, ptr %heap{id}
+  %allocbad{id} = icmp eq ptr %p{id}, null
+  br i1 %allocbad{id}, label %allocation_failed, label %bb{next}",operand(length)).unwrap();
+            }
             Terminator::Ref(_)=>writeln!(ir,"  br label %bb{next}").unwrap(),
             Terminator::Parameter(n, Mode::Value) => {
                 writeln!(ir, "  %v{id} = add i64 %arg{n}, 0\n  br label %bb{next}").unwrap();
@@ -175,10 +381,8 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
                 writeln!(ir,"  %p{id} = extractvalue {layout} %views{call}, {field}, 0\n  %len{id} = extractvalue {layout} %views{call}, {field}, 1\n  br label %bb{next}").unwrap();
             }
             Terminator::EmptyView=>writeln!(ir,"  %p{id} = getelementptr i8, ptr null, i64 0\n  %len{id} = add i64 0, 0\n  br label %bb{next}").unwrap(),
-            Terminator::Slot(view)=>{
-                let ty=if view{"{ptr,i64}"}else{"i64"};
-                writeln!(ir,"  %match{id} = alloca {ty}\n  br label %bb{next}").unwrap();
-            }
+            Terminator::Slot(_)=>writeln!(ir,"  br label %bb{next}").unwrap(),
+            Terminator::Rearm(root)=>writeln!(ir,"  store i1 true, ptr %live{root}\n  br label %bb{next}").unwrap(),
             Terminator::Save(slot,v)=>writeln!(ir,"  store i64 {}, ptr %match{slot}\n  br label %bb{next}",operand(v)).unwrap(),
             Terminator::Load(slot)=>writeln!(ir,"  %v{id} = load i64, ptr %match{slot}\n  br label %bb{next}").unwrap(),
             Terminator::SaveView(slot,v)=>writeln!(ir,"  %tmp{id} = insertvalue {{ptr,i64}} zeroinitializer, ptr %p{v}, 0\n  %desc{id} = insertvalue {{ptr,i64}} %tmp{id}, i64 %len{v}, 1\n  store {{ptr,i64}} %desc{id}, ptr %match{slot}\n  br label %bb{next}").unwrap(),
@@ -235,8 +439,7 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
             Terminator::Fallback(tag, v, target) => {
                 writeln!(
                     ir,
-                    "  %slot{id} = alloca i64
-  store i64 {}, ptr %slot{id}
+                    "  store i64 {}, ptr %slot{id}
   %present{id} = icmp eq i64 {}, 0
   br i1 %present{id}, label %bb{target}, label %bb{next}",
                     operand(v),
@@ -275,13 +478,16 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
                     Predicate::Equal => "eq",
                     Predicate::NotEqual => "ne",
                     Predicate::Less => "ult",
+                    Predicate::Greater => "ugt",
+                    Predicate::LessEqual => "ule",
+                    Predicate::GreaterEqual => "uge",
                 };
                 writeln!(ir,"  %cmp{id} = icmp {op} i64 {}, {}\n  %v{id} = zext i1 %cmp{id} to i64\n  br label %bb{next}",operand(left),operand(right)).unwrap();
             }
             Terminator::Branch(cond, otherwise) => {
                 writeln!(ir,"  %cond{id} = icmp ne i64 {}, 0\n  br i1 %cond{id}, label %bb{next}, label %bb{otherwise}",operand(cond)).unwrap();
             }
-            Terminator::Jump(target) => writeln!(ir, "  br label %bb{target}").unwrap(),
+            Terminator::Jump(target) | Terminator::Repeat(target) => writeln!(ir, "  br label %bb{target}").unwrap(),
             Terminator::Event(index) => {
                 let event = &program.events()[index];
                 let root = event.root;
@@ -303,8 +509,7 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
                 let len = data.len();
                 writeln!(
                     ir,
-                    "  %p{id} = alloca [{len} x i8], align 1
-  store {}, ptr %p{id}, align 1
+                    "  store {}, ptr %p{id}, align 1
   %len{id} = add i64 0, {len}
   br label %bb{next}",
                     literal(data)
@@ -312,6 +517,9 @@ fn emit(ir: &mut String, program: &Program, helper: Option<usize>) {
                 .unwrap();
             }
             Terminator::Buffer(n) => {
+                if written[n] && repeated[id] {
+                    writeln!(ir,"  store {}, ptr @{prefix}buffer{n}, align 1",literal(&program.data()[n])).unwrap();
+                }
                 writeln!(
                     ir,
                     "  %p{id} = getelementptr i8, ptr @{prefix}buffer{n}, i64 0
@@ -337,6 +545,7 @@ slice{id}:
                 )
                 .unwrap();
             }
+            Terminator::Length(base)=>writeln!(ir,"  %v{id} = add i64 %len{base}, 0\n  br label %bb{next}").unwrap(),
             Terminator::Byte(base, index) => {
                 let offset = operand(index);
                 writeln!(
@@ -366,6 +575,170 @@ write{id}:
   %byte{id} = trunc i64 {byte} to i8
   store i8 %byte{id}, ptr %address{id}, align 1
   br label %bb{next}"
+                )
+                .unwrap();
+            }
+            Terminator::Arg(index) => {
+                writeln!(
+                    ir,
+                    "  %argc{id} = load i64, ptr @tenon_argc
+  %argv{id} = load ptr, ptr @tenon_argv
+  %hasarg{id} = icmp ugt i64 %argc{id}, 0
+  %limit{id} = sub i64 %argc{id}, 1
+  %within{id} = icmp ult i64 {}, %limit{id}
+  %valid{id} = and i1 %hasarg{id}, %within{id}
+  br i1 %valid{id}, label %argok{id}, label %argmissing{id}
+argok{id}:
+  %idx{id} = add i64 {}, 1
+  %slot{id} = getelementptr ptr, ptr %argv{id}, i64 %idx{id}
+  %p{id} = load ptr, ptr %slot{id}
+  %len{id} = call i64 @strlen(ptr %p{id})
+  br label %bb{next}
+argmissing{id}:
+  call i64 @write(i32 2, ptr @missing_argument, i64 16)
+  call void @exit(i32 2)
+  unreachable",
+                    operand(index),
+                    operand(index)
+                )
+                .unwrap();
+            }
+            Terminator::ReadFile(base) => {
+                let mode_offset: i64 = if cfg!(target_os = "linux") { 24 } else { 4 };
+                let size_offset: i64 = if cfg!(target_os = "linux") { 48 } else { 96 };
+                let errno_fn = if cfg!(target_os = "linux") {
+                    "__errno_location"
+                } else {
+                    "__error"
+                };
+                writeln!(
+                    ir,
+                    "  %rplen{id} = add i64 %len{base}, 1
+  %rpath{id} = alloca i8, i64 %rplen{id}, align 1
+  %rcopy{id} = call ptr @memcpy(ptr %rpath{id}, ptr %p{base}, i64 %len{base})
+  %rnulptr{id} = getelementptr i8, ptr %rpath{id}, i64 %len{base}
+  store i8 0, ptr %rnulptr{id}, align 1
+  %rfd{id} = call i32 (ptr, i32, ...) @open(ptr %rpath{id}, i32 0)
+  %ropenbad{id} = icmp slt i32 %rfd{id}, 0
+  br i1 %ropenbad{id}, label %ropenfail{id}, label %ropened{id}
+ropenfail{id}:
+  %rerrloc{id} = call ptr @{errno_fn}()
+  %rerrno{id} = load i32, ptr %rerrloc{id}
+  %rnotfound{id} = icmp eq i32 %rerrno{id}, 2
+  br i1 %rnotfound{id}, label %rmissing{id}, label %runreadable{id}
+rmissing{id}:
+  call i64 @write(i32 2, ptr @missing_file, i64 12)
+  call void @exit(i32 3)
+  unreachable
+runreadable{id}:
+  call i64 @write(i32 2, ptr @unreadable_file, i64 15)
+  call void @exit(i32 4)
+  unreachable
+ropened{id}:
+  %rst{id} = alloca [144 x i8], align 8
+  %rfstat{id} = call i32 @fstat(i32 %rfd{id}, ptr %rst{id})
+  %rstatbad{id} = icmp ne i32 %rfstat{id}, 0
+  br i1 %rstatbad{id}, label %runreadableclose{id}, label %rstatok{id}
+rstatok{id}:
+  %rmodeptr{id} = getelementptr i8, ptr %rst{id}, i64 {mode_offset}
+  %rmode{id} = load i16, ptr %rmodeptr{id}, align 2
+  %rmodetype{id} = and i16 %rmode{id}, 61440
+  %risdir{id} = icmp eq i16 %rmodetype{id}, 16384
+  br i1 %risdir{id}, label %runreadableclose{id}, label %rsizeok{id}
+rsizeok{id}:
+  %rsizeptr{id} = getelementptr i8, ptr %rst{id}, i64 {size_offset}
+  %rsize{id} = load i64, ptr %rsizeptr{id}, align 8
+  %rnonempty{id} = icmp ugt i64 %rsize{id}, 0
+  %rcap0{id} = select i1 %rnonempty{id}, i64 %rsize{id}, i64 1
+  %rbuf0{id} = call ptr @malloc(i64 %rcap0{id})
+  %rmallocbad{id} = icmp eq ptr %rbuf0{id}, null
+  br i1 %rmallocbad{id}, label %runreadableclose{id}, label %rinit{id}
+rinit{id}:
+  %rhave0{id} = alloca i64
+  store i64 0, ptr %rhave0{id}
+  %rcap0s{id} = alloca i64
+  store i64 %rcap0{id}, ptr %rcap0s{id}
+  %rbufs{id} = alloca ptr
+  store ptr %rbuf0{id}, ptr %rbufs{id}
+  br label %rloop{id}
+rloop{id}:
+  %rhave{id} = load i64, ptr %rhave0{id}
+  %rcap{id} = load i64, ptr %rcap0s{id}
+  %rbuf{id} = load ptr, ptr %rbufs{id}
+  %rrest{id} = sub i64 %rcap{id}, %rhave{id}
+  %rfull{id} = icmp eq i64 %rrest{id}, 0
+  br i1 %rfull{id}, label %rgrow{id}, label %rread{id}
+rgrow{id}:
+  %rnewcap{id} = mul i64 %rcap{id}, 2
+  %rrealloc{id} = call ptr @realloc(ptr %rbuf{id}, i64 %rnewcap{id})
+  %rreallocbad{id} = icmp eq ptr %rrealloc{id}, null
+  br i1 %rreallocbad{id}, label %rfreereadfail{id}, label %rgrown{id}
+rgrown{id}:
+  store i64 %rnewcap{id}, ptr %rcap0s{id}
+  store ptr %rrealloc{id}, ptr %rbufs{id}
+  br label %rloop{id}
+rread{id}:
+  %raddr{id} = getelementptr i8, ptr %rbuf{id}, i64 %rhave{id}
+  %rn{id} = call i64 @read(i32 %rfd{id}, ptr %raddr{id}, i64 %rrest{id})
+  %rneg{id} = icmp slt i64 %rn{id}, 0
+  br i1 %rneg{id}, label %rfreereadfail{id}, label %rreadok{id}
+rreadok{id}:
+  %rnext{id} = add i64 %rhave{id}, %rn{id}
+  store i64 %rnext{id}, ptr %rhave0{id}
+  %reof{id} = icmp eq i64 %rn{id}, 0
+  br i1 %reof{id}, label %rfinish{id}, label %rloop{id}
+rfinish{id}:
+  %rhavefin{id} = load i64, ptr %rhave0{id}
+  %rshort{id} = icmp ult i64 %rhavefin{id}, %rsize{id}
+  br i1 %rshort{id}, label %rtruncated{id}, label %rcomplete{id}
+rcomplete{id}:
+  %rpout{id} = load ptr, ptr %rbufs{id}
+  call void @tenon_close(i32 %rfd{id}, ptr %rpout{id}, i32 0)
+  store ptr %rpout{id}, ptr %heap{id}
+  %rlenout{id} = load i64, ptr %rhave0{id}
+  %p{id} = getelementptr i8, ptr %rpout{id}, i64 0
+  %len{id} = add i64 %rlenout{id}, 0
+  br label %bb{next}
+rtruncated{id}:
+  %rtbuf{id} = load ptr, ptr %rbufs{id}
+  call void @tenon_close(i32 %rfd{id}, ptr %rtbuf{id}, i32 5)
+  unreachable
+rfreereadfail{id}:
+  %rfailbuf{id} = load ptr, ptr %rbufs{id}
+  call void @tenon_close(i32 %rfd{id}, ptr %rfailbuf{id}, i32 4)
+  unreachable
+runreadableclose{id}:
+  call void @tenon_close(i32 %rfd{id}, ptr null, i32 4)
+  unreachable"
+                )
+                .unwrap();
+            }
+            Terminator::Stdio(channel, base) => {
+                let fd = match channel {
+                    Channel::Stdout => 1,
+                    Channel::Stderr => 2,
+                };
+                writeln!(
+                    ir,
+                    "  %offset{id} = alloca i64
+  store i64 0, ptr %offset{id}
+  %empty{id} = icmp eq i64 %len{base}, 0
+  br i1 %empty{id}, label %bb{next}, label %stdio{id}
+stdio{id}:
+  %done{id} = load i64, ptr %offset{id}
+  %rest{id} = sub i64 %len{base}, %done{id}
+  %addr{id} = getelementptr i8, ptr %p{base}, i64 %done{id}
+  %n{id} = call i64 @write(i32 {fd}, ptr %addr{id}, i64 %rest{id})
+  %bad{id} = icmp sle i64 %n{id}, 0
+  br i1 %bad{id}, label %stdiofail{id}, label %stdiook{id}
+stdiook{id}:
+  %new{id} = add i64 %done{id}, %n{id}
+  store i64 %new{id}, ptr %offset{id}
+  %more{id} = icmp ult i64 %new{id}, %len{base}
+  br i1 %more{id}, label %stdio{id}, label %bb{next}
+stdiofail{id}:
+  call void @exit(i32 75)
+  unreachable"
                 )
                 .unwrap();
             }
@@ -419,15 +792,20 @@ range{id}:
             }
         }
     }
+    if program
+        .blocks()
+        .iter()
+        .any(|b| matches!(b, Terminator::Zeros(_)))
+    {
+        ir.push_str("allocation_failed:\n");
+        dispose(ir, "fail");
+        ir.push_str("  call i32 (i32, ptr, ...) @dprintf(i32 2, ptr @allocation)\n  call void @exit(i32 76)\n  unreachable\n");
+    }
     let stores = program
         .blocks()
         .iter()
         .any(|b| matches!(b, Terminator::Store(..)));
-    let checks = stores
-        || program
-            .blocks()
-            .iter()
-            .any(|b| matches!(b, Terminator::Byte(..) | Terminator::Slice(..)));
+    let checks = needs_bounds(program);
     for (tag, code) in [
         ("overflow", 70),
         ("underflow", 70),
@@ -442,6 +820,7 @@ range{id}:
             "{tag}:\n  call i32 (i32, ptr, ...) @dprintf(i32 2, ptr @{tag})"
         )
         .unwrap();
+        dispose(ir, tag);
         if helper.is_some() {
             writeln!(ir, "  call void @exit(i32 {code})\n  unreachable").unwrap();
         } else {
@@ -469,20 +848,39 @@ pub struct Toolchain {
     pub sdk: String,
     pub version: String,
 }
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Profile {
+    #[default]
+    Debug,
+    Release,
+}
+
 impl Toolchain {
     pub fn detect() -> Result<Self, String> {
-        if !cfg!(all(target_os = "macos", target_arch = "aarch64")) {
+        let macos = cfg!(all(target_os = "macos", target_arch = "aarch64"));
+        let linux = cfg!(all(target_os = "linux", target_arch = "x86_64"));
+        if !macos && !linux {
             return Err("expected macOS arm64".into());
         }
         let target = command(Command::new("clang").arg("-dumpmachine"))?;
-        if !target.starts_with("arm64-apple-")
-            || !target
+        let prefix = if macos {
+            "arm64-apple-"
+        } else {
+            "x86_64-pc-linux-"
+        };
+        if !target.starts_with(prefix)
+            || !target[prefix.len()..]
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || b".-".contains(&b))
         {
             return Err("unexpected host target".into());
         }
-        let sdk = command(Command::new("xcrun").args(["--sdk", "macosx", "--show-sdk-path"]))?;
+        let sdk = if macos {
+            command(Command::new("xcrun").args(["--sdk", "macosx", "--show-sdk-path"]))?
+        } else {
+            String::new()
+        };
         let version = command(Command::new("clang").arg("--version"))?
             .lines()
             .next()
@@ -496,10 +894,21 @@ impl Toolchain {
     }
     fn clang(&self) -> Command {
         let mut c = Command::new("clang");
-        c.args(["-target", &self.target, "-isysroot", &self.sdk]);
+        c.args(["-target", &self.target]);
+        if !self.sdk.is_empty() {
+            c.args(["-isysroot", &self.sdk]);
+        }
         c
     }
     pub fn object(&self, program: &Program, dir: &Path) -> Result<(), String> {
+        self.object_with_profile(program, dir, Profile::Debug)
+    }
+    fn object_with_profile(
+        &self,
+        program: &Program,
+        dir: &Path,
+        profile: Profile,
+    ) -> Result<(), String> {
         let source = dir.join("main.ll");
         fs::write(
             &source,
@@ -508,6 +917,10 @@ impl Toolchain {
         .map_err(|e| e.to_string())?;
         command(
             self.clang()
+                .arg(match profile {
+                    Profile::Debug => "-O0",
+                    Profile::Release => "-O2",
+                })
                 .arg("-c")
                 .arg(source)
                 .arg("-o")
@@ -526,6 +939,14 @@ pub fn build_files(
     program: &Program,
     sources: &[impl AsRef<Path>],
     output: &Path,
+) -> Result<Toolchain, Failure> {
+    build_files_with_profile(program, sources, output, Profile::Debug)
+}
+pub fn build_files_with_profile(
+    program: &Program,
+    sources: &[impl AsRef<Path>],
+    output: &Path,
+    profile: Profile,
 ) -> Result<Toolchain, Failure> {
     let io = |e: std::io::Error| Failure("output", e.to_string());
     let parent = output
@@ -560,7 +981,7 @@ pub fn build_files(
         .tempdir_in(parent)
         .map_err(io)?;
     tools
-        .object(program, dir.path())
+        .object_with_profile(program, dir.path(), profile)
         .map_err(|e| Failure("object", e))?;
     let binary = dir.path().join("program");
     command(
@@ -576,6 +997,7 @@ pub fn build_files(
 }
 #[cfg(test)]
 mod tests {
+    #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
     use super::*;
     #[test]
     #[cfg(all(target_os = "macos", target_arch = "aarch64"))]

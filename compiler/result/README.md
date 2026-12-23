@@ -1,6 +1,6 @@
 # M3.5 · 可选值、错误传播与三条原生出口
 
-MS-043 · US-649 · TASK-1950 · [规范 S08](../../SPEC.md) · [上一轮分支清理](../flow/README.md) · [完整程序](demo.tenon)
+MS-043 · US-649 · TASK-1950 · [规范 S08](../../SPEC.md) · [上一轮分支清理](../flow/README.md) · [完整程序](demo.ten)
 
 ## 运行示例
 
@@ -8,7 +8,7 @@ MS-043 · US-649 · TASK-1950 · [规范 S08](../../SPEC.md) · [上一轮分支
 
 ```bash
 cargo build --locked --manifest-path compiler/Cargo.toml
-compiler/target/debug/tenon build compiler/result/demo.tenon --entry packet.start -o compiler/target/result --trace-cleanup &&
+compiler/target/debug/tenon build compiler/result/demo.ten --entry packet.start -o compiler/target/result --trace-cleanup &&
   compiler/target/result
 echo "$?"
 ```

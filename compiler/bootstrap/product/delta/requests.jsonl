@@ -1,0 +1,21 @@
+{"base":0,"files":{"0":"bad"},"op":"edit"}
+{"base":1,"files":{"3":"bad"},"op":"edit"}
+{"base":1,"files":{"2":"// \u524d\u79fb\nmodule limits\npub fn accept(n: U64) -> Bool { return n < 250 }\npub fn unused(n: U64) -> U64 { return n + 1 }\n"},"op":"edit"}
+{"base":2,"files":{"2":"module limits\npub fn accept(n: U64) -> Bool { return n < 250 }\npub fn unused(n: U64) -> U64 { return n + 2 }\n"},"op":"edit"}
+{"base":3,"files":{"2":"module limits\npub fn accept(n: U64) -> Bool { return n < 245 }\npub fn unused(n: U64) -> U64 { return n + 1 }\n"},"op":"edit"}
+{"base":4,"files":{"0":"module shop\nimport rules\npub fn price(n: U64) -> U64\n    ensures ceiling = rules.accept(result);\n    ensures floor = 5 < result;\n    ensures preferred = ceiling == true;\n{\n    return rules.price(n)\n}\n"},"op":"edit"}
+{"base":5,"files":{"0":"module shop\nimport rules\npub fn price(n: U64) -> U64\n    ensures ceiling = rules.accept(result);\n    ensures floor = 5 < result;\n    ensures preferred = ceiling == false;\n{\n    return rules.price(n)\n}\n"},"op":"edit"}
+{"base":6,"files":{"0":"module invalid","2":"module limits\npub fn accept(n: U64) -> Bool { return n < 250 }\npub fn unused(n: U64) -> U64 { return n + 1 }\n"},"op":"edit"}
+{"op":"status"}
+{"base":6,"files":{"2":"module limits\npub fn accept(n: U64) -> Bool { stdout(\"noise\") return n < 245 }\npub fn unused(n: U64) -> U64 { return n + 1 }\n"},"op":"edit"}
+{"op":"status"}
+{"base":6,"files":{"1":"module rules\nimport limits\npub fn price(n: U64) -> U64 { return n - 1 }\npub fn accept(n: U64) -> Bool { return limits.accept(n) }\n"},"op":"edit"}
+{"op":"status"}
+{"base":6,"files":{"0":"module shop\nimport rules\npub fn price(n: U64) -> U64\n    ensures ceiling = rules.missing(result);\n    ensures floor = 5 < result;\n    ensures preferred = ceiling == false;\n{\n    return rules.price(n)\n}\n"},"op":"edit"}
+{"op":"status"}
+{"base":6,"files":{"1":"module rules\nimport limits\npub fn price(n: U64) -> U64 { return n }\npub fn accept(n: U64) -> Bool { return limits.other(n) }\n","2":"module limits\npub fn accept(n: U64) -> Bool { return n < 250 }\npub fn unused(n: U64) -> U64 { return n + 1 }\n\npub fn other(n: U64) -> Bool { return n < 245 }"},"op":"edit"}
+{"base":7,"files":{"2":"module limits\npub fn accept(n: U64) -> Bool { return n < 255 }\npub fn unused(n: U64) -> U64 { return n + 1 }\n\npub fn other(n: U64) -> Bool { return n < 245 }"},"op":"edit"}
+{"base":8,"files":{"1":"module rules\nimport limits\npub fn price(n: U64) -> U64 { return n + 1 }\npub fn accept(n: U64) -> Bool { return limits.other(n) }\n"},"op":"edit"}
+{"base":9,"files":{"0":"module shop\nimport rules\npub fn price(n: U64) -> U64\n    ensures ceiling = rules.accept(result);\n    ensures preferred = ceiling == false;\n{\n    return rules.price(n)\n}\n"},"op":"edit"}
+{"base":10,"op":"refresh"}
+{"base":11,"op":"refresh"}

@@ -6,7 +6,7 @@
 
 ## 判空后为什么可以直接访问
 
-[查询库](../program/narrowing/plain.tenon)返回 Pair?。在[调用方](../program/narrowing/guard.tenon)中，缺失分支已经退出，继续执行到 byte 时 p 一定有值。
+[查询库](../program/narrowing/plain.ten)返回 Pair?。在[调用方](../program/narrowing/guard.ten)中，缺失分支已经退出，继续执行到 byte 时 p 一定有值。
 
 ```tenon
 val p = lib.lookup(b, a, missing)
@@ -59,9 +59,9 @@ pub fn run(status: Status) -> U64 {
 }
 ```
 
-[枚举示例](../program/narrowing/enum.tenon)中，k 和 d 只在各自分支可用。一个迁移错误同时重复 Hit 并遗漏 Retry，单次诊断给出 `duplicate Hit, missing Retry`。
+[枚举示例](../program/narrowing/enum.ten)中，k 和 d 只在各自分支可用。一个迁移错误同时重复 Hit 并遗漏 Retry，单次诊断给出 `duplicate Hit, missing Retry`。
 
-[嵌套示例](../program/narrowing/app.tenon)读取[返回 Result 的查询](../program/narrowing/lib.tenon)。外层按 ok(item) 与 err(e) 处理，内层按 some(q) 与 none 处理。只有 some 分支绑定借用记录 q。该例将错误明确映射为本地状态码 91。若只需传播错误，继续采用 ADR-054 的后缀问号。
+[嵌套示例](../program/narrowing/app.ten)读取[返回 Result 的查询](../program/narrowing/lib.ten)。外层按 ok(item) 与 err(e) 处理，内层按 some(q) 与 none 处理。只有 some 分支绑定借用记录 q。该例将错误明确映射为本地状态码 91。若只需传播错误，继续采用 ADR-054 的后缀问号。
 
 | 路径 | 返回值 | [执行事件](../program/narrowing/example.jsonl) |
 | --- | ---: | --- |

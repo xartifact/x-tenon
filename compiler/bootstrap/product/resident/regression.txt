@@ -1,0 +1,8 @@
+old: conform passed the sample but differs from the merged name
+current: asks for name, accepts explicit follow-up, exit 19 unchanged
+decision: 94 complete rows, 21 prior behaviors, tamper rejected
+compact: strict and fence-tolerant Small scores replayed
+JSON: 5 full domains reconstructed, 5 malformed streams suppressed
+two pinned sessions x64, JSON/TSV equivalence, drift, malformed frames, EOF, late trap passed
+resident: independent TSV oracle, isolated workers and direct fact replay passed
+bootstrap/compare02/score.jsonl: OK

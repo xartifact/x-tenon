@@ -1,0 +1,15 @@
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  second/compiler.c
+d7c4075f8dd9334dee30abc5857caf58c35f5f7bda58c85ab58d89943089cc7d  second/tenon
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  third/compiler.c
+d7c4075f8dd9334dee30abc5857caf58c35f5f7bda58c85ab58d89943089cc7d  third/tenon
+fixed point verified, 6658 type facts
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  second/compiler.c
+d7c4075f8dd9334dee30abc5857caf58c35f5f7bda58c85ab58d89943089cc7d  second/tenon
+d8e924836f49cc32074a8c17a7d177a97ea8fe753760abd232817a047a8203fb  third/compiler.c
+d7c4075f8dd9334dee30abc5857caf58c35f5f7bda58c85ab58d89943089cc7d  third/tenon
+fixed point verified, 6658 type facts
+tenon: functions 0/4 reused
+tenon: emit hit
+tenon: emit miss
+tenon: functions 3/4 reused
+proof reuse: rejected publish left cache empty, locked hit, local change 3/4, incompatible signature rejected

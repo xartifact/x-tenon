@@ -1,8 +1,10 @@
 use std::{fs, process::Command};
-use tenon::{Snapshot, check_files, mir, native};
-const FAULTS: &str = include_str!("../modules/faults.tenon");
-const PACKET: &str = include_str!("../modules/packet.tenon");
-const READER: &str = include_str!("../modules/reader.tenon");
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+use tenon::native;
+use tenon::{Snapshot, check_files, mir};
+const FAULTS: &str = include_str!("../modules/faults.ten");
+const PACKET: &str = include_str!("../modules/packet.ten");
+const READER: &str = include_str!("../modules/reader.ten");
 fn check(src: &[&str]) -> tenon::Report {
     let inputs: Vec<_> = src
         .iter()
@@ -15,9 +17,9 @@ fn check(src: &[&str]) -> tenon::Report {
 #[test]
 fn order_paths_and_content() {
     let paths = [
-        "modules/reader.tenon",
-        "modules/packet.tenon",
-        "modules/faults.tenon",
+        "modules/reader.ten",
+        "modules/packet.ten",
+        "modules/faults.ten",
     ];
     let invoke = |order: [usize; 3]| {
         let p = Command::new(env!("CARGO_BIN_EXE_tenon"))
@@ -185,7 +187,7 @@ fn same_names_scalar_helpers_and_entry_selection() {
     let out = dir.path().join("run");
     for (entry, code) in [("c.f", 91), ("b.f", 90), ("a.f", 71)] {
         let p = mir::lower(&m, entry).unwrap();
-        native::build(&p, "modules/reader.tenon".as_ref(), &out).unwrap();
+        native::build(&p, "modules/reader.ten".as_ref(), &out).unwrap();
         assert_eq!(
             Command::new(&out).output().unwrap().status.code(),
             Some(code)

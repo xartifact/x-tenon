@@ -1,8 +1,8 @@
+import { replayPrompt } from "../agent/archive";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { revision } from "../../architecture/program/frontend/tasks";
 import { prompt, source } from "./trial";
 import { repair } from "./repair";
 const cli = resolve(Bun.argv[2] ?? "target/debug/tenon");
@@ -13,7 +13,7 @@ async function records(file: string) {
     .map((line) => JSON.parse(line))
     .sort((a, b) => a.trial - b.trial);
   for (const r of rows) {
-    assert.deepEqual(r.revision, revision);
+    replayPrompt(r.revision);
     assert(
       r.loaded &&
         r.provider === "x-herald" &&
@@ -38,11 +38,11 @@ const tokens = (s: string) => s.match(/"[^"]*"|\w+|->|\S/g);
 try {
   writeFileSync(join(cwd, "lib"), source("buffer"));
   for (const r of rows) {
-    assert.equal(r.prompt, prompt);
+    assert.equal(r.prompt, replayPrompt(r.revision, prompt));
     const fix = fixes.find((f) => f.trial === r.trial);
     if (fix) {
       assert.throws(() => JSON.parse(r.answer), SyntaxError);
-      assert.equal(fix.question, repair(r.answer, fix.diagnostic));
+      assert.equal(fix.question, replayPrompt(fix.revision, repair(r.answer, fix.diagnostic)));
       assert.deepEqual(
         JSON.parse(r.answer.replace(/^```json\n|\n```$/g, "")),
         JSON.parse(fix.answer),

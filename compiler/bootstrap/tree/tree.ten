@@ -1,0 +1,196 @@
+module tree
+import header
+import lexer
+import names
+
+// One node is a little-endian U32 source byte offset.
+pub fn put(data: edit Bytes, at: U64, value: U64) {
+    var n = value
+    var high = 0
+    while 16777215 < n { high = high + 1 n = n - 16777216 }
+    var mid = 0
+    while 65535 < n { mid = mid + 1 n = n - 65536 }
+    var low = 0
+    while 255 < n { low = low + 1 n = n - 256 }
+    setByte(edit data, at, n)
+    setByte(edit data, at + 1, low)
+    setByte(edit data, at + 2, mid)
+    setByte(edit data, at + 3, high)
+}
+
+fn scale(n: U64) -> U64 {
+    val a = n + n
+    val b = a + a
+    val c = b + b
+    val d = c + c
+    val e = d + d
+    val f = e + e
+    val g = f + f
+    return g + g
+}
+
+pub fn get(data: read Bytes, at: U64) -> U64 {
+    val mid = scale(byte(data, at + 3)) + byte(data, at + 2)
+    val low = scale(mid) + byte(data, at + 1)
+    return scale(low) + byte(data, at)
+}
+
+fn earlier(src: read Bytes, data: read Bytes, a: U64, b: U64) -> Bool {
+    val x = get(data, a)
+    val y = get(data, b)
+    val end = lexer.tokenEnd(src, x)
+    val stop = lexer.tokenEnd(src, y)
+    var i = x
+    var j = y
+    while i < end {
+        if j == stop { return false }
+        val l = byte(src, i)
+        val r = byte(src, j)
+        if l != r { return l < r }
+        i = i + 1
+        j = j + 1
+    }
+    if j < stop { return true }
+    return x < y
+}
+
+fn swap(data: edit Bytes, a: U64, b: U64) {
+    var i = 0
+    while i < 4 {
+        val x = byte(data, a + i)
+        val y = byte(data, b + i)
+        setByte(edit data, a + i, y)
+        setByte(edit data, b + i, x)
+        i = i + 1
+    }
+}
+
+fn sift(src: read Bytes, data: edit Bytes, start: U64, end: U64) {
+    var i = start
+    while i < end {
+        var child = i + i + 4
+        if child < end {
+            if child + 4 < end {
+                if earlier(src, data, child, child + 4) { child = child + 4 }
+            }
+            if earlier(src, data, i, child) {
+                swap(edit data, i, child)
+                i = child
+            } else { i = end }
+        } else { i = end }
+    }
+}
+
+fn sort(src: read Bytes, data: edit Bytes, size: U64) {
+    var i = size
+    while 0 < i {
+        i = i - 4
+        sift(src, edit data, i, size)
+    }
+    var end = size
+    while 4 < end {
+        end = end - 4
+        swap(edit data, 0, end)
+        sift(src, edit data, 0, end)
+    }
+}
+
+// In-order traversal without recursion. A complete tree of at most
+// 2^30-1 entries needs at most 30 pending nodes, four bytes apiece.
+fn layout(data: read Bytes, out: edit Bytes, size: U64) {
+    var stack = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    var top = 0
+    var node = 0
+    var i = 0
+    while i < size {
+        while node < size {
+            put(edit stack, top, node)
+            top = top + 4
+            node = node + node + 4
+        }
+        top = top - 4
+        node = get(stack, top)
+        var j = 0
+        while j < 4 {
+            setByte(edit out, node + j, byte(data, i + j))
+            j = j + 1
+        }
+        i = i + 4
+        node = node + node + 8
+    }
+}
+
+// Validated header or flat inventory. Capacity is supplied by the caller.
+// Return bytes written or a sentinel outside the supported table range.
+pub fn build(src: read Bytes, data: edit Bytes, out: edit Bytes, local: Bool) -> U64 {
+    val failure = 4294967295
+    if failure < len(src) { return failure }
+    val keyword = "import"
+    var i = lexer.skip(src, 0)
+    if local {
+        val intro = "module"
+        if header.matches(src, i, intro) == false { return failure }
+        i = header.next(src, i)
+        if i == len(src) { return failure }
+        i = header.next(src, i)
+    }
+    var size = 0
+    while i < len(src) {
+        if local {
+            if header.matches(src, i, keyword) {
+                i = header.next(src, i)
+                if i == len(src) { return failure }
+            } else { i = len(src) }
+        }
+        if i < len(src) {
+            if len(data) < size + 4 { return failure }
+            if len(out) < size + 4 { return failure }
+            if failure < size + 4 { return failure }
+            put(edit data, size, i)
+            size = size + 4
+            i = header.next(src, i)
+        }
+    }
+    sort(src, edit data, size)
+    layout(data, edit out, size)
+    return size
+}
+
+// Compare both immutable snapshots before reading even one node.
+pub fn verify(src: read Bytes, available: read Bytes, oldSrc: read Bytes, oldAvailable: read Bytes, global: read Bytes, local: read Bytes) -> U64 {
+    if header.equal(src, oldSrc) == false { return 6 }
+    if header.equal(available, oldAvailable) == false { return 7 }
+    return names.resolve(src, available, global, local, true)
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    // Each valid import occupies more than four bytes in the input.
+    var work = zeros(len(src))
+    var out = zeros(len(src))
+    val size = build(src, edit work, edit out, true)
+    if size == 4294967295 { return 1 }
+    stdout(slice(out, 0, size))
+    return 0
+}
+
+// Rebuild both tables for a standalone check. The host experiment can reuse
+// either table and presents the corresponding old texts to verify.
+pub fn checkPair() -> U64 {
+    val src = read(arg(0))
+    val available = read(arg(1))
+    // N one-byte names need at least 2N-1 bytes including separators.
+    val capacity = len(available) + len(available) + 2
+    var size = capacity
+    if size < len(src) { size = len(src) }
+    var work = zeros(size)
+    var global = zeros(capacity)
+    var local = zeros(len(src))
+    val g = build(available, edit work, edit global, false)
+    if g == 4294967295 { return 1 }
+    val n = build(src, edit work, edit local, true)
+    if n == 4294967295 { return 1 }
+    val result = verify(src, available, src, available, slice(global, 0, g), slice(local, 0, n))
+    if result == 0 { return 0 }
+    return 2
+}

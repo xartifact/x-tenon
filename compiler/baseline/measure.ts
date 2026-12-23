@@ -4,7 +4,7 @@ import { join } from "node:path";
 import assert from "node:assert/strict";
 const tmp = mkdtempSync(join(tmpdir(), "tenon-check-"));
 try {
-  for (const f of ["Cargo.toml", "Cargo.lock", "src", "baseline/demo.tenon"])
+  for (const f of ["Cargo.toml", "Cargo.lock", "src", "baseline/demo.ten"])
     cpSync(f, join(tmp, f), { recursive: true });
   const target = join(tmp, "target");
   const bin = join(target, "debug/tenon");
@@ -32,7 +32,7 @@ try {
   );
   const edited = build();
   const samples = Array.from({ length: 21 }, () =>
-    time([bin, "check", "baseline/demo.tenon"], { PATH: "" }),
+    time([bin, "check", "baseline/demo.ten"], { PATH: "" }),
   );
   const first = samples.shift();
   samples.sort((a, b) => a - b);

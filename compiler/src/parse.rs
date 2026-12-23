@@ -14,6 +14,7 @@ pub struct Mapping {
 pub struct Variant {
     pub name: Span,
     pub payload: bool,
+    pub end: usize,
 }
 pub struct Implementation {
     pub bound: Span,
@@ -50,6 +51,7 @@ pub struct Function {
     pub public: bool,
     pub name: Span,
     pub result: Option<Span>,
+    pub view: Option<Span>,
     pub optional: bool,
     pub error: Option<Span>,
     pub body: Vec<Statement>,
@@ -68,9 +70,11 @@ pub enum Statement {
     Unpack(Vec<Span>, Span),
     Invoke(Atom),
     Return(Span, Expression),
+    While(Span, Expression, Vec<Statement>),
+    Update(Span, Expression),
     If(Span, Expression, Vec<Statement>, Vec<Statement>),
     Local(Span, Expression, bool),
-    SetByte(Span, Span, Atom),
+    SetByte(Span, Box<Expression>, Atom),
     Release(Span),
 }
 #[derive(Clone)]
@@ -87,8 +91,8 @@ pub enum Atom {
     Scalar(Span),
     Literal(Span),
     Move(Span),
-    Slice(Span, Option<Span>, Span, Span),
-    Byte(Span, Option<Span>, Span),
+    Slice(Span, Option<Span>, Box<Expression>, Box<Expression>),
+    Byte(Span, Option<Span>, Box<Expression>),
 }
 #[derive(Clone)]
 pub struct Expression {
@@ -131,9 +135,11 @@ fn lex(text: &str) -> Vec<Span> {
                 .count()
         } else if ch.is_ascii_digit() {
             s.bytes().take_while(u8::is_ascii_digit).count()
-        } else if ["->", "==", "!=", "=>", "?.", "?:"]
-            .iter()
-            .any(|k| s.starts_with(k))
+        } else if (cfg!(feature = "comparison-hints")
+            && (s.starts_with("<=") || s.starts_with(">=")))
+            || ["->", "==", "!=", "=>", "?.", "?:"]
+                .iter()
+                .any(|k| s.starts_with(k))
         {
             2
         } else {
@@ -192,18 +198,6 @@ impl Parser<'_> {
             Err(self.err("expected lowercase identifier"))
         }
     }
-    fn index(&mut self) -> Checked<Span> {
-        if self
-            .peek()
-            .as_bytes()
-            .first()
-            .is_some_and(u8::is_ascii_digit)
-        {
-            Ok(self.next())
-        } else {
-            self.ident()
-        }
-    }
     fn nominal(&mut self) -> Checked<Span> {
         if self
             .peek()
@@ -217,7 +211,16 @@ impl Parser<'_> {
         }
     }
     fn atom(&mut self) -> Checked<Atom> {
-        let mut atom = if let Some(mode) = self.mode() {
+        let mut atom = if self.peek() == "read"
+            && self
+                .tokens
+                .as_slice()
+                .get(1)
+                .is_some_and(|s| &self.s.text()[s.clone()] == "(")
+        {
+            let span = self.next();
+            Atom::Call(None, span, self.arguments()?)
+        } else if let Some(mode) = self.mode() {
             let base = self.ident()?;
             self.expect(".")?;
             let member = self.ident()?;
@@ -257,8 +260,15 @@ impl Parser<'_> {
                 let receiver = t.len() >= 5
                     && &self.s.text()[t[2].clone()] == "."
                     && &self.s.text()[t[4].clone()] == "(";
+                let read_call = t.len() >= 2
+                    && &self.s.text()[t[0].clone()] == "read"
+                    && &self.s.text()[t[1].clone()] == "(";
                 args.push(Argument {
-                    mode: if receiver { None } else { self.mode() },
+                    mode: if receiver || read_call {
+                        None
+                    } else {
+                        self.mode()
+                    },
                     expr: self.expr()?,
                 });
                 if self.eat(")") {
@@ -325,10 +335,10 @@ impl Parser<'_> {
                 None
             };
             self.expect(",")?;
-            let lo = self.index()?;
+            let lo = Box::new(self.expr()?);
             let atom = if slice {
                 self.expect(",")?;
-                Atom::Slice(base, field, lo, self.index()?)
+                Atom::Slice(base, field, lo, Box::new(self.expr()?))
             } else {
                 Atom::Byte(base, field, lo)
             };
@@ -412,7 +422,21 @@ impl Parser<'_> {
         }
         self.nesting += 1;
         let mut expr = self.sum()?;
-        if matches!(self.peek(), "==" | "!=" | "<") {
+        let extended = matches!(self.peek(), ">" | "<=" | ">=");
+        if cfg!(feature = "comparison-hints") && !cfg!(feature = "comparison-full") && extended {
+            let alternative = match self.peek() {
+                ">" => "b < a",
+                "<=" => "val outside = b < a then test outside == false",
+                _ => "val outside = a < b then test outside == false",
+            };
+            return Err(self.err(&format!(
+                "unsupported comparison {}. Evaluate operands once left-to-right into a and b on each test, including each loop iteration. Use {alternative}",
+                self.peek()
+            )));
+        }
+        if matches!(self.peek(), "==" | "!=" | "<")
+            || (cfg!(feature = "comparison-full") && extended)
+        {
             let op = self.next();
             expr.comparison = Some((op, Box::new(self.sum()?)));
         }
@@ -478,6 +502,9 @@ impl Parser<'_> {
     }
     fn function(&mut self) -> Checked<Function> {
         let public = self.eat("pub");
+        if !public && matches!(self.peek(), "struct" | "enum" | "view") {
+            return Err(self.err("data declarations require pub"));
+        }
         if matches!(
             self.peek(),
             "view" | "struct" | "enum" | "trait" | "impl" | "import" | "use"
@@ -518,11 +545,13 @@ impl Parser<'_> {
                 name: function_name,
                 sources: vec![],
                 result: None,
+                view: None,
                 optional: false,
                 error: None,
                 body: self.block(0)?,
             });
         }
+        let arrow = self.span();
         self.expect("->")?;
         let fallible = self.eat("Result");
         if fallible {
@@ -532,9 +561,10 @@ impl Parser<'_> {
         if option {
             self.expect("<")?;
         }
+        let keyword = self.span();
         let view = self.eat("view");
-        if view && self.peek() != "Bytes" {
-            return Err(self.limit());
+        if view && (option || fallible) {
+            return Err(self.err("view belongs before the return type"));
         }
         if !view && self.peek() == "Bytes" {
             return Err(self.limit());
@@ -570,6 +600,15 @@ impl Parser<'_> {
             params,
             public,
             name: function_name,
+            // Keep comments intact when applying a migration edit.
+            view: view.then(|| {
+                let full = arrow.start..result.end;
+                if self.s.text()[full.clone()].contains("//") {
+                    keyword
+                } else {
+                    full
+                }
+            }),
             result: Some(result),
             optional,
             error,
@@ -619,6 +658,24 @@ impl Parser<'_> {
                 body.push(self.matching(depth, None)?);
                 continue;
             }
+            if self.peek() == "while" {
+                let at = self.next();
+                let cond = self.expr()?;
+                body.push(Statement::While(at, cond, self.block(depth + 1)?));
+                continue;
+            }
+            if name(self.peek())
+                && self
+                    .tokens
+                    .as_slice()
+                    .get(1)
+                    .is_some_and(|t| &self.s.text()[t.clone()] == "=")
+            {
+                let name = self.ident()?;
+                self.next();
+                body.push(Statement::Update(name, self.expr()?));
+                continue;
+            }
             if self.peek() == "if" {
                 let at = self.next();
                 let cond = self.expr()?;
@@ -648,7 +705,7 @@ impl Parser<'_> {
                 self.expect("edit")?;
                 let dst = self.ident()?;
                 self.expect(",")?;
-                let index = self.index()?;
+                let index = Box::new(self.expr()?);
                 self.expect(",")?;
                 let value = self.atom()?;
                 self.expect(")")?;
@@ -703,18 +760,6 @@ impl Parser<'_> {
                 continue;
             }
             let expr = self.expr()?;
-            if mutable
-                && !matches!(
-                    expr.first,
-                    Atom::Literal(_)
-                        | Atom::Move(_)
-                        | Atom::Record(..)
-                        | Atom::Call(..)
-                        | Atom::Method(..)
-                )
-            {
-                return Err(self.limit());
-            }
             body.push(Statement::Local(id, expr, mutable));
         }
         if matches!(
@@ -846,15 +891,18 @@ pub fn parse(s: &Snapshot) -> Checked<Module> {
             loop {
                 let name = p.nominal()?;
                 let payload = p.eat("(");
+                let mut end = name.end;
                 if payload {
                     p.ident()?;
                     p.expect(":")?;
                     if !p.eat("U64") {
                         return Err(p.limit());
                     }
+                    let close = p.span();
                     p.expect(")")?;
+                    end = close.end;
                 }
-                members.push(Variant { name, payload });
+                members.push(Variant { name, payload, end });
                 if !p.eat(",") {
                     break;
                 }
@@ -931,10 +979,64 @@ mod tests {
     fn unsupported_is_distinct() {
         for t in [
             "module a pub struct S { x: String }",
-            "module a fn f<T: Tag>(x: Bool)->Bool{while true {}}",
-            "module a fn f()->U64{var x=1 return x}",
+            "module a fn f()->Bytes{return 1}",
         ] {
             assert_eq!(parse_text(t).err().unwrap().code, "profile")
         }
     }
+    #[test]
+    fn draft_scope_rejects_non_core_forms() {
+        let grammar = [
+            (
+                "module a\nclass Foo { x: U64 }\nfn f() -> U64 { return 1 }",
+                "expected fn",
+            ),
+            ("module a\nprotocol Named { name: U64 }", "expected fn"),
+            (
+                "module a\nfn f<'a>(x: read Bytes) -> U64 { return 1 }",
+                "expected type or variant name",
+            ),
+        ];
+        for (t, message) in grammar {
+            let d = parse_text(t).err().unwrap();
+            assert_eq!(d.code, "grammar", "{t}");
+            assert!(d.message.contains(message), "{t}: {}", d.message);
+        }
+        let t = "module a\nfn f() -> U64 { return try g() }\nfn g() -> U64 { return 1 }";
+        let d = parse_text(t).err().unwrap();
+        assert_eq!(d.code, "profile", "{t}");
+        assert_eq!(d.message, "outside the current compiler subset", "{t}");
+    }
 }
+
+#[cfg(test)]
+#[path = "../bootstrap/differential.rs"]
+mod differential;
+
+#[cfg(test)]
+#[path = "../bootstrap/header/differential.rs"]
+mod headers;
+
+#[cfg(test)]
+#[path = "../bootstrap/activation/differential.rs"]
+mod activation;
+
+#[cfg(test)]
+#[path = "../bootstrap/exports/differential.rs"]
+mod exports;
+
+#[cfg(test)]
+#[path = "../bootstrap/expr/differential.rs"]
+mod expression_nodes;
+
+#[cfg(test)]
+#[path = "../bootstrap/blocks/differential.rs"]
+mod block_nodes;
+
+#[cfg(test)]
+#[path = "../bootstrap/links/differential.rs"]
+mod link_nodes;
+
+#[cfg(test)]
+#[path = "../bootstrap/scalars/differential.rs"]
+mod scalar_nodes;

@@ -1,0 +1,9 @@
+{"n":4,"scan":243,"rust":486,"tenon":672,"wins":0,"rescan":248,"rebuild":511,"editWins":0}
+{"n":8,"scan":838,"rust":1013,"tenon":1605,"wins":0,"rescan":846,"rebuild":1152,"editWins":0}
+{"n":16,"scan":2892,"rust":2430,"tenon":4063,"wins":0,"rescan":2899,"rebuild":2950,"editWins":4}
+{"n":32,"scan":10505,"rust":4429,"tenon":11106,"wins":5,"rescan":10737,"rebuild":7466,"editWins":15}
+{"n":64,"scan":41406,"rust":10442,"tenon":27434,"wins":15,"rescan":40653,"rebuild":19101,"editWins":15}
+{"n":128,"scan":165437,"rust":24822,"tenon":66052,"wins":15,"rescan":166333,"rebuild":44021,"editWins":15}
+{"n":256,"scan":630875,"rust":52500,"tenon":151541,"wins":15,"rescan":633250,"rebuild":96750,"editWins":15}
+{"n":512,"scan":2385625,"rust":122375,"tenon":339292,"wins":15,"rescan":2375666,"rebuild":231500,"editWins":15}
+{"n":1024,"scan":9389000,"rust":256375,"tenon":743792,"wins":15,"rescan":9461250,"rebuild":501750,"editWins":15}

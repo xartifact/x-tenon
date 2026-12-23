@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+usage(){
+  echo 'tenon-contract [--json|--full | --prepare NEW_DIR | --run|--lower auto|all|INPUTS] SOURCE [MODULE ...]' >&2
+  echo 'tenon-contract --repeat DIR [--json|--full]' >&2
+  echo 'tenon-contract --session DIR' >&2
+  echo 'tenon-contract --incremental [--reuse-native] SOURCE [MODULE ...]' >&2
+  exit 2
+}
+if [[ ${1:-} == --incremental ]];then
+  shift
+  [[ $# -ge 1 ]] || usage
+  exec /usr/bin/perl "$root/bootstrap/product/delta.pl" "$root" "$@"
+fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+report(){
+  local options=("$tmp/rows")
+  if [[ $1 == --json ]];then options=(--json "$tmp/rows");fi
+  "$root/compact" "${options[@]}" >"$tmp/summary" || {
+    echo 'invalid full-domain evidence' >&2
+    exit 2
+  }
+  if [[ $1 == --full ]];then cat "$tmp/rows";else cat "$tmp/summary";fi
+}
+mode=summary
+inputs=all
+case ${1:-} in
+  --repeat|--session)
+    if [[ $1 == --session ]];then
+      [[ $# == 2 && -f $2/session-version && $(cat "$2/session-version") == 1 ]] || usage
+    fi
+    [[ $# == 2 || ( $# == 3 && ( $3 == --full || $3 == --json ) ) ]] || usage
+    # An explicit artifact describes its own snapshot, never the current tree.
+    cp "$2/program" "$2/snapshot" "$2/SHA256SUMS" "$tmp/"
+    (cd "$tmp" && shasum -a 256 program snapshot | cmp -s - SHA256SUMS) || {
+      echo 'prepared verification snapshot changed' >&2
+      exit 3
+    }
+    if [[ $1 == --session ]];then
+      snapshot=$(awk '$2=="snapshot"{print $1}' "$tmp/SHA256SUMS")
+      "$tmp/program" --session "$snapshot"
+      exit
+    fi
+    "$tmp/program" >"$tmp/rows"
+    report "${3:-summary}"
+    exit ;;
+  --prepare)
+    [[ $# -ge 3 ]] || usage
+    mode=--prepare
+    dest=$2
+    shift 2 ;;
+  --full|--json) mode=$1;shift ;;
+  --run|--lower)
+    [[ $# -ge 3 && $2 =~ ^(auto|all|[0-9]+(,[0-9]+)*)$ ]] || usage
+    mode=$1
+    inputs=$2
+    shift 2 ;;
+  -*) usage ;;
+esac
+[[ $# -ge 1 ]] || usage
+cat <"$1" >"$tmp/original"
+shift
+"$root/contract" strip "$tmp/original" "$inputs" >"$tmp/business.ten"
+"$root/contract" policy "$tmp/original" "$inputs" >"$tmp/declaration"
+files=("$tmp/declaration" "$tmp/business.ten" "$@")
+case $mode in
+  --prepare) "$root/tenon-explore" --prepare "$dest" "${files[@]}" ;;
+  --lower|--run) "$root/tenon-explore" "$mode" "${files[@]}" ;;
+  *) "$root/tenon-explore" --run "${files[@]}" >"$tmp/rows";report "$mode" ;;
+esac

@@ -2,7 +2,7 @@
 
 PROD-034 · US-612 · TASK-1825 / TASK-1826 · 2026-12-16
 
-[调用方](examples/app.tenon) · [查询实现](examples/catalog.tenon) · [所有权样例](examples/ownership.tenon) · [反例](tests.ts)
+[调用方](examples/app.ten) · [查询实现](examples/catalog.ten) · [所有权样例](examples/ownership.ten) · [反例](tests.ts)
 
 **建议试用单层 `try` 和穷尽式 `match`。** 查询返回 `Result<User?, LookupError>`。调用者可以把权限错误交给上层处理，同时决定遇到空记录是否继续计数。若直接把两类情况压成一个空值，调用者可能把查询失败报告为零条记录。
 
@@ -21,8 +21,8 @@ match found {
 从本目录运行，只需 Bash、Bun 和系统命令。
 
 ```bash
-bun check.ts examples/app.tenon examples/catalog.tenon
-bun check.ts examples/ownership.tenon
+bun check.ts examples/app.ten examples/catalog.ten
+bun check.ts examples/ownership.ten
 bash verify.sh
 ```
 

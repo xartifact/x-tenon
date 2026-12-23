@@ -1,0 +1,206 @@
+module blocks
+import lexer
+import header
+import exports
+import expr
+import tree
+
+fn mark(src: read Bytes, out: edit Bytes, cursor: U64, kind: U64, at: U64) -> U64 {
+    return expr.node(edit out, cursor, kind, 0, at, header.wordEnd(src, at))
+}
+
+fn store(src: read Bytes, at: U64, stack: edit Bytes, out: edit Bytes, cursor: U64) -> U64 {
+    val open = "("
+    val close = ")"
+    val change = "edit"
+    val comma = ","
+    var i = header.next(src, at)
+    if header.matches(src, i, open) == false { return expr.rejected(edit out, i, 1) }
+    i = header.next(src, i)
+    if header.matches(src, i, change) == false { return expr.rejected(edit out, i, 1) }
+    val dst = header.next(src, i)
+    if header.identifier(src, dst) == false { return expr.rejected(edit out, dst, 1) }
+    i = header.next(src, dst)
+    if header.matches(src, i, comma) == false { return expr.rejected(edit out, i, 1) }
+    val nextNode = mark(src, edit out, cursor, 18, dst)
+    val value = expr.append(src, header.next(src, i), edit stack, edit out, nextNode, false)
+    if value == 5 { return 5 }
+    i = tree.get(out, 1)
+    if header.matches(src, i, comma) == false { return expr.rejected(edit out, i, 1) }
+    val end = expr.append(src, header.next(src, i), edit stack, edit out, value, true)
+    if end == 5 { return 5 }
+    i = tree.get(out, 1)
+    if header.matches(src, i, close) == false { return expr.rejected(edit out, i, 1) }
+    tree.put(edit out, 1, header.next(src, i))
+    return end
+}
+
+fn dropCall(src: read Bytes, at: U64, out: edit Bytes, cursor: U64) -> U64 {
+    val open = "("
+    val close = ")"
+    val consume = "take"
+    val first = header.next(src, at)
+    if header.matches(src, first, open) == false { return expr.rejected(edit out, first, 1) }
+    val access = header.next(src, first)
+    if header.matches(src, access, consume) == false { return expr.rejected(edit out, access, 1) }
+    val name = header.next(src, access)
+    if header.identifier(src, name) == false { return expr.rejected(edit out, name, 1) }
+    val last = header.next(src, name)
+    if header.matches(src, last, close) == false { return expr.rejected(edit out, last, 1) }
+    tree.put(edit out, 1, header.next(src, last))
+    return mark(src, edit out, cursor, 19, name)
+}
+
+fn kind(src: read Bytes, i: U64) -> U64 {
+    val constant = "val"
+    val variable = "var"
+    val result = "return"
+    val branch = "if"
+    val loopWord = "while"
+    val assign = "="
+    val write = "setByte"
+    val drop = "release"
+    val unsupported = "match edit take read"
+    if header.matches(src, i, constant) { return 10 }
+    if header.matches(src, i, variable) { return 11 }
+    if header.matches(src, i, result) { return 13 }
+    if header.matches(src, i, branch) { return 14 }
+    if header.matches(src, i, loopWord) { return 15 }
+    if header.identifier(src, i) {
+        if header.matches(src, header.next(src, i), assign) { return 12 }
+        if header.matches(src, i, write) { return 18 }
+        if header.matches(src, i, drop) { return 19 }
+        return 17
+    }
+    if header.contains(unsupported, slice(src, i, header.wordEnd(src, i))) { return 2 }
+    return 1
+}
+
+// First 384 bytes belong to expressions. Each remaining byte records the
+// statement that opened a block, so only a just-closed if can accept else.
+pub fn body(src: read Bytes, start: U64, stack: edit Bytes, out: edit Bytes) -> U64 {
+    val open = "{"
+    val close = "}"
+    val alternative = "else"
+    val assign = "="
+    var i = start
+    var cursor = 13
+    var depth = 0
+    var enter = 20
+    setByte(edit out, 0, 0)
+    while true {
+        if enter != 0 {
+            if depth == 32 { return expr.rejected(edit out, i, 2) }
+            if header.matches(src, i, open) == false { return expr.rejected(edit out, i, 1) }
+            setByte(edit stack, 384 + depth, enter)
+            depth = depth + 1
+            cursor = mark(src, edit out, cursor, 20, i)
+            i = header.next(src, i)
+            enter = 0
+        } else {
+            if header.matches(src, i, close) {
+                depth = depth - 1
+                cursor = mark(src, edit out, cursor, 21, i)
+                i = header.next(src, i)
+                if depth == 0 {
+                    tree.put(edit out, 1, i)
+                    return cursor
+                }
+                if byte(stack, 384 + depth) == 14 {
+                    if header.matches(src, i, alternative) {
+                        enter = 16
+                        cursor = mark(src, edit out, cursor, enter, i)
+                        i = header.next(src, i)
+                    }
+                }
+            } else {
+                val tag = kind(src, i)
+                if tag < 10 { return expr.rejected(edit out, i, tag) }
+                if tag == 18 {
+                    cursor = store(src, i, edit stack, edit out, cursor)
+                } else {
+                    if tag == 19 {
+                        cursor = dropCall(src, i, edit out, cursor)
+                    } else {
+                        var at = i
+                        var value = header.next(src, i)
+                        if tag < 13 {
+                            if tag != 12 {
+                                at = value
+                                if header.identifier(src, at) == false { return expr.rejected(edit out, at, 1) }
+                                value = header.next(src, at)
+                            }
+                            if header.matches(src, value, assign) == false { return expr.rejected(edit out, value, 1) }
+                            value = header.next(src, value)
+                        }
+                        if tag == 17 { value = at }
+                        cursor = mark(src, edit out, cursor, tag, at)
+                        cursor = expr.append(src, value, edit stack, edit out, cursor, tag == 17)
+                    }
+                }
+                if cursor == 5 { return 5 }
+                i = tree.get(out, 1)
+                if tag == 17 {
+                    if byte(out, cursor - 10) != 2 { return expr.rejected(edit out, i, 2) }
+                }
+                if tag == 13 {
+                    if header.matches(src, i, close) == false {
+                        val after = kind(src, i)
+                        if after == 10 { return expr.rejected(edit out, i, 1) }
+                        if after == 13 { return expr.rejected(edit out, i, 1) }
+                        if after == 1 { return expr.rejected(edit out, i, 1) }
+                        return expr.rejected(edit out, i, 2)
+                    }
+                }
+                if tag == 14 { enter = tag }
+                if tag == 15 { enter = tag }
+            }
+        }
+    }
+    return expr.rejected(edit out, i, 2)
+}
+
+fn publish(out: edit Bytes, name: U64, size: U64) {
+    tree.put(edit out, 5, size)
+    tree.put(edit out, 9, name)
+    stdout(slice(out, 0, size))
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if lexer.valid(src) == false { return 8 }
+    if 1048576 < len(src) { return 3 }
+    var i = exports.bodyStart(src)
+    if len(src) < i { return 1 }
+    val visible = "pub"
+    val keyword = "fn"
+    val two = len(src) + len(src)
+    val four = two + two
+    var out = zeros(four + four + two + 13)
+    var stack = zeros(416)
+    var status = 0
+    while i < len(src) {
+        val publicWord = header.matches(src, i, visible)
+        if publicWord { i = header.next(src, i) }
+        if header.matches(src, i, keyword) {
+            val name = header.next(src, i)
+            val start = exports.signature(src, name)
+            if len(src) < start { if status == 0 { return 1 } return status }
+            val end = body(src, start, edit stack, edit out)
+            if end == 5 {
+                if status == 0 { status = byte(out, 0) }
+                publish(edit out, name, 13)
+                i = exports.afterBody(src, start)
+            } else {
+                publish(edit out, name, end)
+                i = tree.get(out, 1)
+            }
+        } else {
+            val brace = exports.dataBody(src, i, publicWord)
+            if len(src) < brace { if status == 0 { return 1 } return status }
+            i = exports.afterBody(src, brace)
+        }
+        if len(src) < i { if status == 0 { return 1 } return status }
+    }
+    return status
+}

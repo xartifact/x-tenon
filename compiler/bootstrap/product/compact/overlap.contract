@@ -1,0 +1,12 @@
+module orders
+pub fn fee(n: U64) -> U64
+    ensures ceiling = result < 7;
+    ensures nonzero = result != 0;
+    ensures fixed = result == 5;
+{
+    if n < 3 { return 0 }
+    if n < 12 { return 5 }
+    if n < 87 { return 8 }
+    if n < 255 { return 5 }
+    return 0
+}

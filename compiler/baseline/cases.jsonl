@@ -11,4 +11,4 @@
 {"id":"type","text":"module demo\npub fn start() -> U64 {\n  return true\n}\n","status":"invalid","reference":"invalid","observed":"type"}
 {"id":"arithmetic","text":"module demo\npub fn start() -> U64 {\n  return true + 1\n}\n","status":"invalid","reference":"invalid","observed":"type"}
 {"id":"grammar","text":"module demo\npub fn start() -> U64 {\n  return (2)\n}\n","status":"invalid","reference":"invalid","observed":"grammar"}
-{"id":"mutable","text":"module demo\npub fn start() -> U64 {\n  var x = 1 return x\n}\n","status":"unsupported","reference":"ok","observed":"1"}
+{"id":"mutable","text":"module demo\npub fn start() -> U64 {\n  var x = 1 return x\n}\n","status":"ok","reference":"ok","observed":"1"}

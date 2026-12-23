@@ -1,0 +1,4 @@
+{"trial":1,"round":1,"failure":null}
+{"trial":2,"round":1,"failure":null}
+{"trial":3,"round":1,"failure":{"mismatch":"assertion `left == right` failed: key=a count=4\n  left: 33\n right: 23"}}
+{"trial":3,"round":2,"failure":{"mismatch":"assertion `left == right` failed: key=b count=1\n  left: 0\n right: 1"}}

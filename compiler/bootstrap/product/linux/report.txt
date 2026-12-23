@@ -1,0 +1,62 @@
+Linux x86_64
+12.15
+binutils	2.40-2
+clang	1:14.0-55.7~deb12u1
+clang-14	1:14.0.6-12
+libc6-dev:amd64	2.36-9+deb12u15
+libdigest-sha-perl	6.04-1
+no rustc, cargo or bun
+Debian clang version 14.0.6
+854046fc3263cc7b7d48d8b880102bf0b125d172da6a498a50163d82c1959c24  source.pack
+c68b0dcf531c4bdf60f096a3658608371fbfb14106538f2576a22e46be6f175b  first/tenon
+54c9a30c443f9781d65a3fcb158fe8b3534a755eab5686a2b6920fe9febfb58f  second/compiler.c
+c68b0dcf531c4bdf60f096a3658608371fbfb14106538f2576a22e46be6f175b  second/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  second/tokens
+e92a25b54558007320f1e4392a2f93c01ed871e87f8455fc5f244a4de90815ac  second/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  second/status
+31913e21a93c2eaf82782c56b60e693986b76b50b1db93fe2c3d37586d10d8d1  second/events
+54c9a30c443f9781d65a3fcb158fe8b3534a755eab5686a2b6920fe9febfb58f  third/compiler.c
+c68b0dcf531c4bdf60f096a3658608371fbfb14106538f2576a22e46be6f175b  third/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  third/tokens
+e92a25b54558007320f1e4392a2f93c01ed871e87f8455fc5f244a4de90815ac  third/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  third/status
+31913e21a93c2eaf82782c56b60e693986b76b50b1db93fe2c3d37586d10d8d1  third/events
+fixed point verified, 6274 type facts
+compiler.c: OK
+events: OK
+facts: OK
+status: OK
+tokens: OK
+conflict.diag: OK
+immutable.diag: OK
+large.diag: OK
+syntax.diag: OK
+unknown.diag: OK
+wrong.diag: OK
+375550 chain/third/compiler.c
+ 79760 chain/third/tenon
+455310 total
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+d3cfb9350a7921fd5c4613028cea6aed8298779072c49732a24f2aaee62f422e  chain/second/cli
+d3cfb9350a7921fd5c4613028cea6aed8298779072c49732a24f2aaee62f422e  chain/third/cli
+CLI: compiler C fixed point, lexer, checker, multi-module entry, exit 42 and 9 protected failures passed
+Debian clang version 14.0.6
+854046fc3263cc7b7d48d8b880102bf0b125d172da6a498a50163d82c1959c24  source.pack
+d3cfb9350a7921fd5c4613028cea6aed8298779072c49732a24f2aaee62f422e  first/tenon
+54c9a30c443f9781d65a3fcb158fe8b3534a755eab5686a2b6920fe9febfb58f  second/compiler.c
+c68b0dcf531c4bdf60f096a3658608371fbfb14106538f2576a22e46be6f175b  second/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  second/tokens
+e92a25b54558007320f1e4392a2f93c01ed871e87f8455fc5f244a4de90815ac  second/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  second/status
+31913e21a93c2eaf82782c56b60e693986b76b50b1db93fe2c3d37586d10d8d1  second/events
+54c9a30c443f9781d65a3fcb158fe8b3534a755eab5686a2b6920fe9febfb58f  third/compiler.c
+c68b0dcf531c4bdf60f096a3658608371fbfb14106538f2576a22e46be6f175b  third/tenon
+304dbe0014729c11db8616c3a0821f6b0981a254942826cd310b1c3fbcf45d40  third/tokens
+e92a25b54558007320f1e4392a2f93c01ed871e87f8455fc5f244a4de90815ac  third/facts
+724d1633f990a9c34d6002b603431355c0a9c00c4941a37dcfeee834c8cd8901  third/status
+31913e21a93c2eaf82782c56b60e693986b76b50b1db93fe2c3d37586d10d8d1  third/events
+fixed point verified, 6274 type facts
+Linux x86_64: repeated self-build, ELF, CLI, diagnostics, resource events and lexer verified

@@ -1,0 +1,6 @@
+old: conform passed the sample but differs from the merged name
+current: asks for name, accepts explicit follow-up, exit 19 unchanged
+delta: 12 revisions including relocation, retarget, prerequisite, removal and rollback matched full TSV
+12 accepted revisions: 11 frontend invocations, 11 journal readers, 7 execution summaries, zero legacy passes; self-read rollback and selective trap passed
+native interval algebra: 720 pairs of domains, 184320 point comparisons passed
+bootstrap/compare02/score.jsonl: OK

@@ -1,0 +1,95 @@
+{
+  "median_ms": {
+    "copy": 4.686958499999999,
+    "checksum": 15.669812499999999,
+    "copied_first": 141.774042,
+    "copied_again": 7.425604,
+    "original": 6.7833955
+  },
+  "samples": [
+    {
+      "copy": 3.242292,
+      "checksum": 10.5845,
+      "copied_first": 114.706583,
+      "copied_again": 5.395,
+      "original": 78.602
+    },
+    {
+      "copy": 5.083458,
+      "checksum": 15.621625,
+      "copied_first": 72.022333,
+      "copied_again": 6.654666,
+      "original": 5.435458
+    },
+    {
+      "copy": 4.645,
+      "checksum": 14.240209,
+      "copied_first": 132.836292,
+      "copied_again": 7.307,
+      "original": 6.522417
+    },
+    {
+      "copy": 4.707875,
+      "checksum": 16.044166,
+      "copied_first": 152.267542,
+      "copied_again": 7.780208,
+      "original": 6.889833
+    },
+    {
+      "copy": 5.930333,
+      "checksum": 15.732792,
+      "copied_first": 85.815625,
+      "copied_again": 7.083416,
+      "original": 7.040542
+    },
+    {
+      "copy": 4.797834,
+      "checksum": 14.484875,
+      "copied_first": 182.516958,
+      "copied_again": 8.890292,
+      "original": 6.902917
+    },
+    {
+      "copy": 4.585292,
+      "checksum": 15.718,
+      "copied_first": 150.711792,
+      "copied_again": 9.566792,
+      "original": 6.889916
+    },
+    {
+      "copy": 5.052167,
+      "checksum": 15.771834,
+      "copied_first": 84.23,
+      "copied_again": 6.942125,
+      "original": 6.133292
+    },
+    {
+      "copy": 4.589375,
+      "checksum": 13.963459,
+      "copied_first": 177.4325,
+      "copied_again": 11.532209,
+      "original": 6.959583
+    },
+    {
+      "copy": 4.485667,
+      "checksum": 14.872292,
+      "copied_first": 156.206917,
+      "copied_again": 7.76725,
+      "original": 5.916792
+    },
+    {
+      "copy": 4.666042,
+      "checksum": 18.538625,
+      "copied_first": 84.369792,
+      "copied_again": 7.523542,
+      "original": 6.547125
+    },
+    {
+      "copy": 5.096792,
+      "checksum": 16.5505,
+      "copied_first": 169.373375,
+      "copied_again": 7.327666,
+      "original": 6.676958
+    }
+  ]
+}

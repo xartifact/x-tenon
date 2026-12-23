@@ -1,0 +1,776 @@
+module emit
+import lexer
+import header
+import links
+import exports
+import scalars
+import tree
+
+// The output header stores the write position and function-local symbol base.
+fn put(out: edit Bytes, text: read Bytes) {
+    val start = tree.get(out, 0)
+    var i = 0
+    while i < len(text) {
+        var b = byte(text, i)
+        if b == 64 { b = 34 }
+        if b == 126 { b = 10 }
+        if b == 124 { b = 92 }
+        setByte(edit out, start + i, b)
+        i = i + 1
+    }
+    tree.put(edit out, 0, start + i)
+}
+
+fn digit(out: edit Bytes, n: U64, place: U64) -> U64 {
+    val at = tree.get(out, 0)
+    var value = n
+    var b = 48
+    while place < value + 1 { value = value - place b = b + 1 }
+    setByte(edit out, at, b)
+    tree.put(edit out, 0, at + 1)
+    return value
+}
+
+fn symbol(out: edit Bytes, site: U64) {
+    val base = tree.get(out, 4)
+    numbered(edit out, site - base)
+}
+
+// Prefixing the module length distinguishes a_b.c from a.b_c.
+fn identity(pack: read Bytes, owner: U64, name: U64, out: edit Bytes) {
+    val end = header.wordEnd(pack, owner)
+    val separator = "_"
+    numbered(edit out, end - owner)
+    put(edit out, separator)
+    put(edit out, slice(pack, owner, end))
+    put(edit out, separator)
+    put(edit out, slice(pack, name, header.wordEnd(pack, name)))
+}
+
+fn numbered(out: edit Bytes, at: U64) {
+    val prefix = "t"
+    put(edit out, prefix)
+    val high = digit(edit out, at, 1000000)
+    val mid = digit(edit out, high, 100000)
+    val a = digit(edit out, mid, 10000)
+    val b = digit(edit out, a, 1000)
+    val c = digit(edit out, b, 100)
+    val d = digit(edit out, c, 10)
+    val e = digit(edit out, d, 1)
+}
+
+fn runtime(out: edit Bytes) {
+    val store = "static void store(B b,U i,U v){if(i>=b.n)bounds();if(v>255){dprintf(2,@tenon: byte value out of range|n@);exit(73);}b.p[i]=(unsigned char)v;}~"
+    val write = "static U sendTo(int fd,B b){while(b.n){ssize_t n=write(fd,b.p,b.n);if(n<=0)exit(75);b.p+=n;b.n-=n;}return 0;}~"
+    val alloc = "static B zeroes(U n){unsigned char*p=n>4294967295ULL?NULL:calloc(n?n:1,1);if(!p){dprintf(2,@tenon: buffer allocation failed|n@);exit(76);}return (B){p,n};}~"
+    val drop = "static void dispose(B*b){free(b->p);}~"
+    val error = "static void closeFile(int fd,int code){int bad=close(fd);if(code)dprintf(2,@%s@,code==5?@truncated file@:@unreadable file@);if(bad)dprintf(2,@%sclose failed@,code?@|n@:@@);if(code)exit(code);if(bad)exit(6);}~"
+    val path = "static B load(B path){char *s=malloc(path.n+1);if(!s){dprintf(2,@unreadable file@);exit(4);}memcpy(s,path.p,path.n);s[path.n]=0;int fd=open(s,O_RDONLY);int err=errno;free(s);if(fd<0){if(err==ENOENT){dprintf(2,@missing file@);exit(3);}dprintf(2,@unreadable file@);exit(4);}~"
+    val allocate = "struct stat st;if(fstat(fd,&st))closeFile(fd,4);if(S_ISDIR(st.st_mode))closeFile(fd,4);size_t cap=st.st_size>0?(size_t)st.st_size:1;unsigned char*p=malloc(cap);if(!p)closeFile(fd,4);size_t n=0;~"
+    val load = "for(;;){if(n==cap){if(cap>SIZE_MAX/2)closeFile(fd,4);cap*=2;unsigned char*q=realloc(p,cap);if(!q)closeFile(fd,4);p=q;}ssize_t got=read(fd,p+n,cap-n);if(got<0)closeFile(fd,4);if(!got)break;n+=got;}if(st.st_size>0&&n<(size_t)st.st_size)closeFile(fd,5);closeFile(fd,0);return (B){p,n};}~"
+    put(edit out, store)
+    put(edit out, write)
+    put(edit out, alloc)
+    put(edit out, drop)
+    put(edit out, error)
+    put(edit out, path)
+    put(edit out, allocate)
+    put(edit out, load)
+}
+
+fn store(out: edit Bytes, dst: U64, index: U64, value: U64) {
+    val start = "store("
+    val comma = ","
+    val close = ");~"
+    put(edit out, start)
+    symbol(edit out, dst)
+    put(edit out, comma)
+    symbol(edit out, index)
+    put(edit out, comma)
+    symbol(edit out, value)
+    put(edit out, close)
+}
+
+// Emit byte values as numbers, including quotes and template characters.
+fn bytesLiteral(out: edit Bytes, src: read Bytes, at: U64) {
+    val start = "B "
+    val open = "={(unsigned char[]){"
+    val comma = ","
+    val middle = "0},"
+    val end = "};~"
+    put(edit out, start)
+    symbol(edit out, at)
+    put(edit out, open)
+    val stop = header.wordEnd(src, at) - 1
+    var i = at + 1
+    while i < stop {
+        decimal(edit out, byte(src, i))
+        put(edit out, comma)
+        i = i + 1
+    }
+    put(edit out, middle)
+    decimal(edit out, stop - at - 1)
+    put(edit out, end)
+}
+
+fn decimal(out: edit Bytes, n: U64) {
+    var rest = n
+    if 9999 < n { rest = digit(edit out, rest, 10000) }
+    if 999 < n { rest = digit(edit out, rest, 1000) }
+    if 99 < n { rest = digit(edit out, rest, 100) }
+    if 9 < n { rest = digit(edit out, rest, 10) }
+    val done = digit(edit out, rest, 1)
+}
+
+fn prelude(out: edit Bytes) {
+    val start = "#define _POSIX_C_SOURCE 200809L~#include <stdio.h>~#include <stdlib.h>~#include <stdint.h>~#include <errno.h>~#include <unistd.h>~#include <string.h>~#include <sys/stat.h>~#include <fcntl.h>~typedef unsigned long long U;~"
+    val storage = "typedef struct{unsigned char *p;U n;} B; static int count; static char **args;~"
+    val arg = "static B argument(U i){if(i>=(U)count){dprintf(2,@missing argument@);exit(2);}unsigned char*p=(unsigned char*)args[i];U n=0;while(p[n])n++;return (B){p,n};}~"
+    val lengths = "static U length(B b){return b.n;}~"
+    val bounds = "static void bounds(void){dprintf(2,@tenon: byte out of range|n@);exit(72);}~"
+    val item = "static U item(B b,U i){if(i>=b.n)bounds();return b.p[i];}~"
+    val viewCode = "static B view(B b,U i,U j){if(i>j)bounds();if(j>b.n)bounds();return (B){b.p+i,j-i};}~"
+    put(edit out, start)
+    put(edit out, storage)
+    put(edit out, arg)
+    put(edit out, lengths)
+    put(edit out, bounds)
+    put(edit out, item)
+    put(edit out, viewCode)
+    runtime(edit out)
+}
+
+fn finish(pack: read Bytes, owner: U64, out: edit Bytes, site: U64) {
+    val a = "int main(int argc,char**argv){count=argc-1;args=argv+1;U result=f"
+    val b = "();~if(result>255){dprintf(2,@tenon: exit out of range: %llu|n@,result);return 71;}~return (int)result;}~"
+    put(edit out, a)
+    identity(pack, owner, site, edit out)
+    put(edit out, b)
+}
+
+fn bind(out: edit Bytes, at: U64, source: U64, bytes: Bool) {
+    val start = "U "
+    val eq = "="
+    val end = ";~"
+    val buffer = "B "
+    if bytes { put(edit out, buffer) } else { put(edit out, start) }
+    symbol(edit out, at)
+    put(edit out, eq)
+    symbol(edit out, source)
+    put(edit out, end)
+}
+
+fn arithmetic(out: edit Bytes, at: U64, add: Bool, left: U64, right: U64) {
+    val start = "U "
+    val plus = ";if(__builtin_add_overflow("
+    val minus = ";if(__builtin_sub_overflow("
+    val comma = ","
+    val addr = ",&"
+    val overflow = ")){dprintf(2,@tenon: U64 overflow|n@);exit(70);}~"
+    val underflow = ")){dprintf(2,@tenon: U64 underflow|n@);exit(70);}~"
+    put(edit out, start)
+    symbol(edit out, at)
+    if add { put(edit out, plus) } else { put(edit out, minus) }
+    symbol(edit out, left)
+    put(edit out, comma)
+    symbol(edit out, right)
+    put(edit out, addr)
+    symbol(edit out, at)
+    if add { put(edit out, overflow) } else { put(edit out, underflow) }
+}
+
+fn atom(src: read Bytes, types: read Bytes, nodes: read Bytes, i: U64, out: edit Bytes) -> U64 {
+    val at = tree.get(nodes, i + 2)
+    if header.identifier(src, at) {
+        bind(edit out, at, tree.get(nodes, i + 6), 3 < byte(types, at))
+        return 0
+    }
+    if byte(src, at) == 34 { bytesLiteral(edit out, src, at) return 0 }
+    val yes = "true"
+    val no = "false"
+    if header.matches(src, at, yes) { return literal(src, at, at, at + 4, edit out) }
+    if header.matches(src, at, no) { return literal(src, at, at, at + 5, edit out) }
+    if byte(src, at) < 48 { return 13 }
+    if 57 < byte(src, at) { return 13 }
+    if scalars.numberFits(src, at) == false { return 16 }
+    val end = header.wordEnd(src, at)
+    var first = at
+    while first + 1 < end {
+        if byte(src, first) != 48 { return literal(src, at, first, end, edit out) }
+        first = first + 1
+    }
+    return literal(src, at, first, end, edit out)
+}
+
+fn literal(src: read Bytes, at: U64, first: U64, end: U64, out: edit Bytes) -> U64 {
+    val start = "U "
+    val eq = "="
+    val suffix = "ULL;~"
+    put(edit out, start)
+    symbol(edit out, at)
+    put(edit out, eq)
+    if 57 < byte(src, first) {
+        val one = "1"
+        val zero = "0"
+        if byte(src, first) == 116 { put(edit out, one) } else { put(edit out, zero) }
+    } else {
+        put(edit out, slice(src, first, end))
+    }
+    put(edit out, suffix)
+    return 0
+}
+
+fn compare(out: edit Bytes, src: read Bytes, at: U64, left: U64, right: U64) {
+    val start = "U "
+    val eq = "="
+    val end = ";~"
+    put(edit out, start)
+    symbol(edit out, at)
+    put(edit out, eq)
+    symbol(edit out, left)
+    put(edit out, slice(src, at, header.wordEnd(src, at)))
+    symbol(edit out, right)
+    put(edit out, end)
+}
+
+fn action(out: edit Bytes, types: read Bytes, tag: U64, target: U64, site: U64, origin: U64) {
+    if tag < 12 { bind(edit out, target, site, 3 < byte(types, site)) }
+    if tag == 12 {
+        val eq = "="
+        val end = ";~"
+        symbol(edit out, origin)
+        put(edit out, eq)
+        symbol(edit out, site)
+        put(edit out, end)
+    }
+    if tag == 13 {
+        val keyword = "return "
+        val semi = ";~"
+        put(edit out, keyword)
+        symbol(edit out, site)
+        put(edit out, semi)
+    }
+    if tag == 14 {
+        val branch = "if("
+        val close = ")"
+        put(edit out, branch)
+        symbol(edit out, site)
+        put(edit out, close)
+    }
+    if tag == 15 {
+        val guard = "if(!"
+        val stop = ")break;~"
+        put(edit out, guard)
+        symbol(edit out, site)
+        put(edit out, stop)
+    }
+}
+
+fn access(out: edit Bytes, src: read Bytes, kind: U64, at: U64, origin: U64, args: read Bytes, base: U64) -> U64 {
+    val scalar = "U "
+    val buffer = "B "
+    val argWord = "arg"
+    val lenWord = "len"
+    val readWord = "read"
+    val getFile = " __attribute__((cleanup(dispose)))=load("
+    val errWord = "stderr"
+    val zerosWord = "zeros"
+    val allocate = " __attribute__((cleanup(dispose)))=zeroes("
+    val send = "=sendTo(1,"
+    val warn = "=sendTo(2,"
+    val getArg = "=argument("
+    val getLen = "=length("
+    val getByte = "=item("
+    val getView = "=view("
+    val comma = ","
+    val close = ");~"
+    var bytes = kind == 4
+    var file = false
+    var zero = false
+    if kind == 2 {
+        file = header.matches(src, at, readWord)
+        bytes = header.matches(src, at, argWord)
+        zero = header.matches(src, at, zerosWord)
+        if zero { bytes = true }
+        if file { bytes = true }
+    }
+    if bytes { put(edit out, buffer) } else { put(edit out, scalar) }
+    symbol(edit out, at)
+    if kind == 2 {
+        if bytes {
+            if file { put(edit out, getFile) } else { if zero { put(edit out, allocate) } else { put(edit out, getArg) } }
+        } else {
+            if header.matches(src, at, lenWord) { put(edit out, getLen) } else { if header.matches(src, at, errWord) { put(edit out, warn) } else { put(edit out, send) } }
+        }
+    } else {
+        if bytes { put(edit out, getView) } else { put(edit out, getByte) }
+        symbol(edit out, origin)
+        put(edit out, comma)
+    }
+    symbol(edit out, tree.get(args, base))
+    if kind == 4 {
+        put(edit out, comma)
+        symbol(edit out, tree.get(args, base + 4))
+    }
+    put(edit out, close)
+    return 0
+}
+
+fn lower(pack: read Bytes, owners: read Bytes, src: read Bytes, types: read Bytes, nodes: read Bytes, end: U64, stack: edit Bytes, out: edit Bytes) -> U64 {
+    var i = 23
+    val open = "{~"
+    val close = "}~"
+    val alternative = "else "
+    val repeat = "while(1){~"
+    while i < end {
+        val tag = byte(nodes, i)
+        val target = tree.get(nodes, i + 2)
+        val origin = tree.get(nodes, i + 6)
+        i = i + 10
+        var structural = tag == 16
+        if 19 < tag { structural = true }
+        if structural {
+            if tag == 16 { put(edit out, alternative) }
+            if tag == 20 { put(edit out, open) }
+            if tag == 21 {
+                if i == end { val fallback = "return 0;~" put(edit out, fallback) }
+                put(edit out, close)
+            }
+        } else {
+            // Emit the test inside the loop so reads and traps repeat.
+            if tag == 15 { put(edit out, repeat) }
+            var top = 0
+            while byte(nodes, i) < 10 {
+                val kind = byte(nodes, i)
+                val at = tree.get(nodes, i + 2)
+                if kind == 1 {
+                    val status = atom(src, types, nodes, i, edit out)
+                    if status != 0 { return status }
+                } else {
+                    if kind < 5 {
+                        val base = top - offset(byte(nodes, i + 1))
+                        val source = tree.get(nodes, i + 6)
+                        var local = false
+                        if kind == 2 { local = source != 0 }
+                        if local { call(pack, tree.get(owners, offset(source)), edit out, at, source, stack, base, top) }
+                        else {
+                            val issue = access(edit out, src, kind, at, source, stack, base)
+                            if issue != 0 { return issue }
+                        }
+                        top = base
+                    } else {
+                        if kind != 5 { if kind != 6 { return 2 } }
+                        if top < 8 { return 1 }
+                        top = top - 8
+                        val left = tree.get(stack, top)
+                        val right = tree.get(stack, top + 4)
+                        if kind == 5 { arithmetic(edit out, at, byte(src, at) == 43, left, right) }
+                        else { compare(edit out, src, at, left, right) }
+                    }
+                }
+                tree.put(edit stack, top, at)
+                top = top + 4
+                i = i + 10
+                // Mode annotations were checked before lowering.
+                if byte(nodes, i) == 7 { i = i + 10 }
+            }
+            if tag == 18 {
+                if top != 8 { return 1 }
+                store(edit out, origin, tree.get(stack, 0), tree.get(stack, 4))
+                top = 4
+            }
+            if top != 4 { return 1 }
+            val site = tree.get(stack, 0)
+            action(edit out, types, tag, target, site, origin)
+            if tag == 15 { i = i + 10 }
+        }
+    }
+    return 0
+}
+
+fn call(pack: read Bytes, owner: U64, out: edit Bytes, at: U64, target: U64, args: read Bytes, base: U64, end: U64) {
+    val start = "U "
+    val eq = "=f"
+    val open = "("
+    val comma = ","
+    val close = ");~"
+    put(edit out, start)
+    symbol(edit out, at)
+    put(edit out, eq)
+    identity(pack, owner, target, edit out)
+    put(edit out, open)
+    var p = base
+    while p < end {
+        if p != base { put(edit out, comma) }
+        symbol(edit out, tree.get(args, p))
+        p = p + 4
+    }
+    put(edit out, close)
+}
+
+fn prototype(src: read Bytes, owner: U64, name: U64, main: Bool, definition: Bool, out: edit Bytes) -> Bool {
+    val start = "static U f"
+    val open = "("
+    val close = ")"
+    val comma = ","
+    val argType = "U "
+    val buffer = "B "
+    val modes = "read edit"
+    val bytes = "Bytes"
+    val types = "U64 Bool"
+    val arrow = "->"
+    val number = "U64"
+    val empty = "void"
+    val semi = ";~"
+    val brace = "{~"
+    put(edit out, start)
+    tree.put(edit out, 4, name)
+    identity(src, owner, name, edit out)
+    put(edit out, open)
+    val first = header.next(src, header.next(src, name))
+    var p = first
+    if header.matches(src, p, close) { put(edit out, empty) }
+    while header.matches(src, p, close) == false {
+        if main { return false }
+        if p != first { put(edit out, comma) }
+        val param = p
+        p = header.next(src, header.next(src, p))
+        if header.contains(modes, slice(src, p, header.wordEnd(src, p))) {
+            p = header.next(src, p)
+            if header.matches(src, p, bytes) == false { return false }
+            put(edit out, buffer)
+        } else {
+            if header.contains(types, slice(src, p, header.wordEnd(src, p))) == false { return false }
+            put(edit out, argType)
+        }
+        symbol(edit out, param)
+        p = header.next(src, p)
+        if header.matches(src, p, comma) { p = header.next(src, p) }
+    }
+    p = header.next(src, p)
+    if byte(src, p) == 123 {
+        if main { return false }
+        put(edit out, close)
+        if definition { put(edit out, brace) } else { put(edit out, semi) }
+        return true
+    }
+    if header.matches(src, p, arrow) == false { return false }
+    p = header.next(src, p)
+    if main { if header.matches(src, p, number) == false { return false } }
+    if header.contains(types, slice(src, p, header.wordEnd(src, p))) == false { return false }
+    put(edit out, close)
+    if definition { put(edit out, brace) } else { put(edit out, semi) }
+    return true
+}
+
+// Kahn elimination on caller -> callee edges, including unused functions.
+fn acyclic(edges: read Bytes, incoming: edit Bytes) -> Bool {
+    val end = tree.get(edges, 0)
+    var pending = end - 4
+    while 0 < pending {
+        var i = 4
+        val before = pending
+        while i < end {
+            val caller = tree.get(edges, i)
+            if tree.get(incoming, caller) == 0 {
+                setByte(edit incoming, caller + 3, 1)
+                var j = i
+                while j < end {
+                    if tree.get(edges, j) != caller { j = end }
+                    else {
+                        val target = tree.get(edges, j + 4)
+                        val count = tree.get(incoming, target)
+                        tree.put(edit incoming, target, count - 1)
+                        pending = pending - 8
+                        j = j + 8
+                    }
+                }
+            }
+            i = i + 8
+        }
+        if before == pending { return false }
+    }
+    return true
+}
+
+fn offset(at: U64) -> U64 {
+    val pair = at + at
+    return pair + pair
+}
+
+fn record(nodes: read Bytes, name: U64, edges: edit Bytes, incoming: edit Bytes) -> U64 {
+    val end = tree.get(nodes, 5)
+    var i = 13
+    var p = tree.get(edges, 0)
+    while i < end {
+        if byte(nodes, i) == 2 {
+            val target = tree.get(nodes, i + 6)
+            if target != 0 {
+                val callee = offset(target)
+                val count = tree.get(incoming, callee)
+                tree.put(edit incoming, callee, count + 1)
+                tree.put(edit edges, p, offset(name))
+                tree.put(edit edges, p + 4, callee)
+                p = p + 8
+            }
+        }
+        i = i + 10
+    }
+    tree.put(edit edges, 0, p)
+    return 0
+}
+
+// Bucket collisions are resolved by comparing both identifiers exactly.
+// A directory slot maps a pack-local position to a journal record and chain.
+fn bucket(pack: read Bytes, name: U64) -> U64 {
+    var i = name
+    val end = header.wordEnd(pack, name)
+    var key = 0
+    while i < end {
+        key = key + key + byte(pack, i)
+        while 4095 < key { key = key - 4096 }
+        i = i + 1
+    }
+    return offset(key)
+}
+
+fn directory(previous: read Bytes, lookup: edit Bytes) {
+    val end = tree.get(previous, 0) + 4
+    val old = slice(previous, 4, end)
+    var at = end
+    while at + 20 < len(previous) {
+        val name = tree.get(previous, at)
+        val key = bucket(old, name)
+        val slot = 16384 + offset(name)
+        val head = tree.get(lookup, key)
+        tree.put(edit lookup, slot, at)
+        tree.put(edit lookup, slot + 4, head)
+        tree.put(edit lookup, key, at)
+        at = at + 20 + tree.get(previous, at + 12) + tree.get(previous, at + 16)
+    }
+}
+
+fn sameWord(left: read Bytes, a: U64, right: read Bytes, b: U64) -> Bool {
+    return header.equal(slice(left, a, header.wordEnd(left, a)), slice(right, b, header.wordEnd(right, b)))
+}
+
+fn findPrevious(pack: read Bytes, owner: U64, name: U64, previous: read Bytes, lookup: read Bytes) -> U64 {
+    if len(previous) == 0 { return 0 }
+    val old = slice(previous, 4, 4 + tree.get(previous, 0))
+    var at = tree.get(lookup, bucket(pack, name))
+    while at != 0 {
+        val prior = tree.get(previous, at)
+        if sameWord(pack, name, old, prior) {
+            if sameWord(pack, owner, old, tree.get(previous, at + 4)) { return at }
+        }
+        at = tree.get(lookup, 16388 + offset(prior))
+    }
+    return 0
+}
+
+// Rebinding has already validated visibility and local uses. A callee's
+// implementation may change independently, but its identity and ABI must match.
+fn unchanged(pack: read Bytes, owners: read Bytes, previous: read Bytes, lookup: read Bytes, at: U64, absolute: U64, end: U64, linkedNodes: read Bytes) -> Bool {
+    val old = slice(previous, 4, 4 + tree.get(previous, 0))
+    if header.equal(slice(pack, absolute, end), slice(old, tree.get(previous, at), tree.get(previous, at + 8))) == false { return false }
+    if tree.get(previous, at + 12) != len(linkedNodes) { return false }
+    var i = 0
+    while i < len(linkedNodes) {
+        if byte(linkedNodes, i) == 2 {
+            val target = tree.get(linkedNodes, i + 6)
+            val prior = tree.get(previous, at + 26 + i)
+            if target == 0 {
+                if prior != 0 { return false }
+            } else {
+                if prior == 0 { return false }
+                val recordAt = tree.get(lookup, 16384 + offset(prior))
+                if recordAt == 0 { return false }
+                if sameWord(pack, tree.get(owners, offset(target)), old, tree.get(previous, recordAt + 4)) == false { return false }
+                val stop = exports.signature(pack, target) + 1
+                val before = exports.signature(old, prior) + 1
+                if header.equal(slice(pack, target, stop), slice(old, prior, before)) == false { return false }
+            }
+        }
+        i = i + 10
+    }
+    return true
+}
+
+fn replay(previous: read Bytes, at: U64, out: edit Bytes) {
+    val begin = at + 20 + tree.get(previous, at + 12)
+    val size = tree.get(previous, at + 16)
+    val pos = tree.get(out, 0)
+    var i = 0
+    while i < size {
+        setByte(edit out, pos + i, byte(previous, begin + i))
+        i = i + 1
+    }
+    tree.put(edit out, 0, pos + size)
+}
+
+fn save(meta: read Bytes, linkedNodes: read Bytes, generated: read Bytes) {
+    stderr(meta)
+    stderr(linkedNodes)
+    stderr(generated)
+}
+
+fn compile(previous: read Bytes, journal: Bool, target: read Bytes, pack: read Bytes, index: read Bytes, row: edit Bytes, out: edit Bytes) -> U64 {
+    val entry = "start"
+    val visible = "pub"
+    val keyword = "fn"
+    var main = 0
+    var pos = 1
+    var cursor = 0
+    var owners = zeros(offset(len(pack)))
+    prelude(edit out)
+    while cursor < len(pack) {
+        val file = cursor + 4
+        cursor = file + tree.get(pack, cursor)
+        val src = slice(pack, file, cursor)
+        val owner = header.next(src, lexer.skip(src, 0))
+        var selected = len(target) == 0
+        if header.matches(src, owner, target) { selected = true }
+        var next = exports.bodyStart(src)
+        while next < len(src) {
+            if pos == len(index) { return 2 }
+            if tree.get(index, pos) != file { return 2 }
+            val absolute = tree.get(index, pos + 4)
+            val name = absolute - file
+            if header.matches(src, next, visible) { next = header.next(src, next) }
+            if header.matches(src, next, keyword) == false { return 2 }
+            if header.next(src, next) != name { return 2 }
+            next = exports.afterBody(src, exports.signature(src, name))
+            if selected {
+                if header.matches(src, name, entry) {
+                    if main != 0 { return 2 }
+                    if byte(index, pos + 12) == 0 { return 2 }
+                    main = absolute
+                }
+            }
+            tree.put(edit owners, offset(absolute), file + owner)
+            if prototype(src, owner, name, absolute == main, false, edit out) == false { return 2 }
+            pos = pos + 13
+        }
+    }
+    if main == 0 { return 2 }
+    val pair = len(pack) + len(pack)
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var stack = zeros(416)
+    var table = zeros(four)
+    var types = zeros(len(pack))
+    var edges = zeros(four + four + 4)
+    var incoming = zeros(four)
+    tree.put(edit edges, 0, 4)
+    var meta = zeros(20)
+    var capacity = 0
+    if 3 < len(previous) { capacity = 16392 + offset(tree.get(previous, 0)) }
+    var lookup = zeros(capacity)
+    var hits = 0
+    var units = 0
+    if journal {
+        tree.put(edit meta, 0, len(pack))
+        stderr(slice(meta, 0, 4))
+        stderr(pack)
+        if capacity != 0 { directory(previous, edit lookup) }
+    }
+    pos = 1
+    while pos < len(index) {
+        val file = tree.get(index, pos)
+        val absolute = tree.get(index, pos + 4)
+        val name = absolute - file
+        val src = slice(pack, file, file + tree.get(pack, file - 4))
+        val code = links.checkBody(pack, index, pos, edit nodes, edit table, edit stack, edit row, true)
+        if code != 0 { return code }
+        val linked = record(nodes, absolute, edit edges, edit incoming)
+        if linked != 0 { return linked }
+        val owner = tree.get(owners, offset(absolute)) - file
+        val before = tree.get(out, 0)
+        var hit = false
+        var end = 0
+        val linkedNodes = slice(nodes, 13, tree.get(nodes, 5))
+        if journal {
+            end = file + tree.get(linkedNodes, len(linkedNodes) - 4)
+            val cursorOld = findPrevious(pack, file + owner, absolute, previous, lookup)
+            if cursorOld != 0 {
+                hit = unchanged(pack, owners, previous, lookup, cursorOld, absolute, end, linkedNodes)
+                if hit {
+                    replay(previous, cursorOld, edit out)
+                    hits = hits + 1
+                }
+            }
+        }
+        if hit == false {
+            val checked = scalars.standalone(pack, src, name, nodes, edit table, edit types)
+            if checked != 0 { return checked }
+            if prototype(src, owner, name, absolute == main, true, edit out) == false { return 2 }
+            val status = lower(pack, owners, src, types, nodes, tree.get(nodes, 5), edit table, edit out)
+            if status != 0 { return status }
+        }
+        if journal {
+            tree.put(edit meta, 0, absolute)
+            tree.put(edit meta, 4, file + owner)
+            tree.put(edit meta, 8, end)
+            tree.put(edit meta, 12, len(linkedNodes))
+            tree.put(edit meta, 16, tree.get(out, 0) - before)
+            save(meta, linkedNodes, slice(out, before, tree.get(out, 0)))
+            units = units + 1
+        }
+        pos = pos + 13
+    }
+    if acyclic(edges, edit incoming) == false { return 2 }
+    if journal {
+        tree.put(edit meta, 0, hits)
+        tree.put(edit meta, 4, units)
+        stderr(slice(meta, 0, 8))
+    }
+    finish(pack, tree.get(owners, offset(main)), edit out, main)
+    return 0
+}
+
+fn generate(previous: read Bytes, journal: Bool, pack: read Bytes, target: read Bytes) -> U64 {
+    if 1048576 < len(pack) { return 3 }
+    var row = zeros(18)
+    setByte(edit row, 17, 1)
+    val pair = len(pack) + len(pack)
+    var index = zeros(pair + 9)
+    val prepared = links.prepare(pack, edit index, edit row)
+    if prepared != 0 { return prepared }
+    val end = tree.get(row, 1)
+    val four = pair + pair
+    val eight = four + four
+    val a = eight + eight
+    val b = a + a
+    val c = b + b
+    var out = zeros(c + c + 4096)
+    tree.put(edit out, 0, 8)
+    val status = compile(previous, journal, target, pack, slice(index, 0, end), edit row, edit out)
+    if status != 0 { return status }
+    stdout(slice(out, 8, tree.get(out, 0)))
+    return 0
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if 3 < len(src) {
+        val magic = "TNP1"
+        if header.equal(slice(src, 0, 4), magic) {
+            val target = arg(1)
+            if len(target) == 0 { return 2 }
+            if byte(target, 0) == 64 {
+                val previous = read(arg(2))
+                return generate(previous, true, slice(src, 4, len(src)), slice(target, 1, len(target)))
+            }
+            return generate(slice(src, 0, 0), false, slice(src, 4, len(src)), target)
+        }
+    }
+    if 65535 < len(src) { return 3 }
+    var pack = zeros(len(src) + 4)
+    tree.put(edit pack, 0, len(src))
+    var i = 0
+    while i < len(src) {
+        setByte(edit pack, i + 4, byte(src, i))
+        i = i + 1
+    }
+    return generate(slice(src, 0, 0), false, pack, slice(src, 0, 0))
+}

@@ -2,7 +2,7 @@ import { build } from "../views/model";
 import { bad } from "./types";
 const paths = Bun.argv.slice(2);
 const files: Record<string, string> = {};
-for (const path of paths.length ? paths : ["optional/lib.tenon", "optional/app.tenon"])
+for (const path of paths.length ? paths : ["optional/lib.ten", "optional/app.ten"])
   files[path] = await Bun.file(path).text();
 const c = build(files, "optional");
 if (!c.accepted) {

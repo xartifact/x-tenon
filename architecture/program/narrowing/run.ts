@@ -1,6 +1,6 @@
 import { compile } from "./model";
-const app = await Bun.file(Bun.argv[2] ?? "narrowing/app.tenon").text();
-const lib = await Bun.file(Bun.argv[3] ?? "narrowing/lib.tenon").text();
+const app = await Bun.file(Bun.argv[2] ?? "narrowing/app.ten").text();
+const lib = await Bun.file(Bun.argv[3] ?? "narrowing/lib.ten").text();
 const c = compile({ app, lib });
 if (!c.accepted) {
   console.error(JSON.stringify(c.error));

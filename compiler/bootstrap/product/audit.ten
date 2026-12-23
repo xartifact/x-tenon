@@ -1,0 +1,101 @@
+module audit
+import links
+import tree
+import header
+
+// Frame one is generated policy.start. Frame two is the bundled writer.
+// Every other call must resolve to a checked declaration, even across modules.
+pub fn inspect(src: read Bytes, name: U64, nodes: read Bytes, begin: U64, end: U64, states: edit Bytes, trusted: Bool, writer: U64, after: U64) -> U64 {
+    val effects = "edit take setByte moveBytes while"
+    val allowed = "len zeros"
+    if trusted == false {
+        val stop = tree.get(nodes, end - 8)
+        var pos = name
+        while pos < stop {
+            if header.contains(effects, slice(src, pos, header.wordEnd(src, pos))) {
+                stderr("mutation or loop in observation: ")
+                stderr(slice(src, name, header.wordEnd(src, name)))
+                return 0
+            }
+            pos = header.next(src, pos)
+        }
+    }
+    var status = 2
+    var i = begin
+    while i < end {
+        val tag = byte(nodes, i)
+        var call = tag == 2
+        if tag == 8 { call = true }
+        if call {
+            val origin = tree.get(nodes, i + 6)
+            if origin == 0 {
+                val at = tree.get(nodes, i + 2)
+                val builtin = slice(src, at, header.wordEnd(src, at))
+                if trusted == false {
+                    if header.contains(allowed, builtin) == false {
+                        stderr("impure observation: ")
+                        stderr(slice(src, name, header.wordEnd(src, name)))
+                        stderr(" calls ")
+                        stderr(builtin)
+                        return 0
+                    }
+                }
+            } else {
+                if origin < after {
+                    if origin < writer { return 0 }
+                    if trusted == false { return 0 }
+                } else {
+                    if byte(states, origin) != 2 {
+                        status = 1
+                        if byte(states, origin) == 0 { setByte(edit states, origin, 1) }
+                    }
+                }
+            }
+        }
+        i = i + 10
+    }
+    return status
+}
+
+pub fn start() -> U64 {
+    val pack = read(arg(0))
+    if 1048576 < len(pack) { return 3 }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = links.prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    var states = zeros(len(pack))
+    val writer = 8 + tree.get(pack, 0)
+    val after = writer + tree.get(pack, writer - 4)
+    if tree.get(index, 1) != 4 { return 3 }
+    val root = tree.get(index, 5)
+    setByte(edit states, root, 1)
+    var round = 0
+    while round < 64 {
+        var slot = 1
+        while slot < end {
+            val id = tree.get(index, slot + 4)
+            if byte(states, id) == 1 {
+                val file = tree.get(index, slot)
+                val src = slice(pack, file, file + tree.get(pack, file - 4))
+                val code = links.checkBody(pack, slice(index, 0, end), slot, edit nodes, edit table, edit stack, edit row, true)
+                if code != 0 { return code }
+                val state = inspect(src, id - file, nodes, 13, tree.get(nodes, 5), edit states, id == root, writer, after)
+                if state == 0 { return 26 }
+                setByte(edit states, id, state)
+            }
+            slot = slot + 13
+        }
+        if byte(states, root) == 2 { return 0 }
+        round = round + 1
+    }
+    stderr("recursive observation or analysis limit")
+    return 26
+}

@@ -1,0 +1,4 @@
+{"calls": 24, "tokens": 38452, "missing": 0, "ms": 72163.59}
+{"policy": "unrestricted", "success": 6, "byCase": [0, 0, 0, 3, 0, 0, 0, 3], "metrics": {"inaccessible": 18, "useful": 6, "best": 6}}
+{"policy": "agent", "success": 19, "byCase": [2, 3, 2, 2, 2, 3, 2, 3], "metrics": {"useful": 13, "best": 12, "unnecessaryStop": 1, "correctStop": 6, "invalid": 4}}
+{"policy": "structured", "success": 24, "byCase": [3, 3, 3, 3, 3, 3, 3, 3], "metrics": {"useful": 18, "best": 18, "correctStop": 6}}

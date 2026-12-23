@@ -77,6 +77,8 @@ pub struct Value {
     pub span: Span,
     pub ty: Type,
     pub op: Op,
+    #[serde(skip)]
+    pub(crate) constant: Option<u64>,
 }
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
@@ -162,6 +164,9 @@ pub enum Op {
         condition: usize,
         otherwise: usize,
     },
+    Repeat {
+        target: usize,
+    },
     Jump {
         target: usize,
     },
@@ -193,6 +198,22 @@ pub enum Op {
         index: usize,
         value: usize,
     },
+    Stdio {
+        channel: Channel,
+        value: usize,
+    },
+    Arg {
+        index: usize,
+    },
+    Length {
+        base: usize,
+    },
+    Zeros {
+        length: usize,
+    },
+    ReadFile {
+        path: usize,
+    },
     Release {
         root: usize,
         implicit: bool,
@@ -223,10 +244,20 @@ pub enum Op {
 }
 
 #[derive(Debug, Copy, Clone, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Channel {
+    Stdout,
+    Stderr,
+}
+
+#[derive(Debug, Copy, Clone, Serialize)]
 pub enum Predicate {
     Equal,
     NotEqual,
     Less,
+    Greater,
+    LessEqual,
+    GreaterEqual,
 }
 
 #[derive(Clone)]
@@ -336,12 +367,41 @@ struct Scope<'a> {
 impl Scope<'_> {
     fn push(&mut self, span: Span, ty: Type, op: Op) -> usize {
         let id = self.values.len();
-        self.values.push(Value { span, ty, op });
+        // Compute once in evaluation order. This fact never replaces a runtime check.
+        let known = |n: usize| self.values[n].constant;
+        let constant = match &op {
+            Op::Integer { decimal } => decimal.parse().ok(),
+            Op::Length { base } => self.known_range(*base).map(|r| r.end - r.start),
+            Op::Bind {
+                mutable: false,
+                value,
+                ..
+            }
+            | Op::Read { binding: value } => known(*value),
+            Op::Add { left, right } => known(*left)
+                .zip(known(*right))
+                .and_then(|(a, b)| a.checked_add(b)),
+            Op::Subtract { left, right } => known(*left)
+                .zip(known(*right))
+                .and_then(|(a, b)| a.checked_sub(b)),
+            _ => None,
+        };
+        self.values.push(Value {
+            span,
+            ty,
+            op,
+            constant,
+        });
         id
     }
     fn lookup(&self, span: Span) -> Checked<usize> {
         let name = &self.s.text()[span.clone()];
-        self.bindings.get(name).copied().ok_or_else(|| {
+        let binding = self.bindings.get(name).copied();
+        #[cfg(test)]
+        if let Some(id) = binding {
+            binding_trace::record(self.s.file(), span.start, self.values[id].span.start);
+        }
+        binding.ok_or_else(|| {
             self.s
                 .diagnostic(span, "unknown", &format!("unknown local {name}"))
         })
@@ -398,36 +458,20 @@ impl Scope<'_> {
         }
         Ok(())
     }
-    fn constant(&self, mut id: usize) -> Option<u64> {
-        loop {
-            match &self.values[id].op {
-                Op::Integer { decimal } => return decimal.parse().ok(),
-                Op::Bind { value, .. } => id = *value,
-                Op::Read { binding } => id = *binding,
-                _ => return None,
-            }
-        }
-    }
-    fn remember_range(&mut self, id: usize, value: usize) {
-        let interval = match &self.values[value].op {
+    fn known_range(&self, value: usize) -> Option<Interval> {
+        match &self.values[value].op {
             Op::Bytes { text } => Some(0..text.len() as u64),
             Op::Read { binding: source } | Op::Move { source } => self.ranges.get(source).cloned(),
             Op::Slice { base, lo, hi, .. } => {
-                let Some(parent) = self.ranges.get(base) else {
-                    return;
-                };
-                let (Some(l), Some(h)) = (self.constant(*lo), self.constant(*hi)) else {
-                    return;
-                };
+                let parent = self.ranges.get(base)?;
+                let l = self.values[*lo].constant?;
+                let h = self.values[*hi].constant?;
                 if l > h || h > parent.end - parent.start {
-                    return;
+                    return None;
                 }
                 Some(parent.start + l..parent.start + h)
             }
             _ => None,
-        };
-        if let Some(r) = interval {
-            self.ranges.insert(id, r);
         }
     }
     fn check_loan(&self, root: usize, exclusive: bool, span: Span) -> Checked<()> {
@@ -456,7 +500,7 @@ impl Scope<'_> {
         self.state.consumed.insert(id, span);
         Ok(id)
     }
-    fn write(&mut self, span: Span, offset: Span, arg: Atom) -> Checked<()> {
+    fn write(&mut self, span: Span, offset: parse::Expression, arg: Atom) -> Checked<()> {
         let (dst, root) = self.access(span.clone())?;
         if dst != root || !matches!(self.values[dst].op, Op::Bind { mutable: true, .. }) {
             return Err(self
@@ -464,31 +508,32 @@ impl Scope<'_> {
                 .diagnostic(span, "immutable", "edit requires a var owner")
                 .related(self.values[dst].span.clone()));
         }
+        let edit = Loan {
+            root,
+            exclusive: true,
+            span: span.clone(),
+        };
+        self.loans.push(edit);
         let index = self.index(offset)?;
-        let position = self.constant(index);
-        if let Atom::Byte(src, None, _) = &arg {
-            let (binding, _) = self.access(src.clone())?;
-            if self.origins[&binding][0].contains(&root)
-                && overlaps(self.ranges.get(&binding), position)
+        let position = self.values[index].constant;
+        let value = if let Atom::Byte(src, None, offset) = arg {
+            // Only the direct source view may use the disjoint-range exception.
+            // Restore the destination loan before evaluating its nested index.
+            let edit = self.loans.pop().unwrap();
+            let (base, source) = self.access(src.clone())?;
+            if self.origins[&base][0].contains(&root) && overlaps(self.ranges.get(&base), position)
             {
                 return Err(self
                     .s
                     .diagnostic(span, "conflict", "read overlaps the active edit argument")
-                    .related(src.clone()));
+                    .related(src));
             }
-        }
-        let guard = !matches!(arg, Atom::Byte(_, None, _));
-        if guard {
-            self.loans.push(Loan {
-                root,
-                exclusive: true,
-                span: span.clone(),
-            });
-        }
-        let value = self.atom(arg)?;
-        if guard {
-            self.loans.pop();
-        }
+            self.loans.push(edit);
+            self.read_byte(src, base, source, *offset)?
+        } else {
+            self.atom(arg)?
+        };
+        self.loans.pop();
         self.require(value, Type::U64)?;
         self.state.writes.entry(root).or_default().push(Write {
             before: self.values.len(),
@@ -498,8 +543,31 @@ impl Scope<'_> {
         self.push(span, Type::Unit, Op::SetByte { root, index, value });
         Ok(())
     }
-    fn index(&mut self, span: Span) -> Checked<usize> {
-        let n = self.scalar(span)?;
+    fn reserve_view(&mut self, base: usize, at: &Span) -> usize {
+        let start = self.loans.len();
+        for &root in &self.origins[&base][0] {
+            self.loans.push(Loan {
+                root,
+                exclusive: false,
+                span: at.clone(),
+            });
+        }
+        start
+    }
+    fn read_byte(
+        &mut self,
+        span: Span,
+        base: usize,
+        root: usize,
+        offset: parse::Expression,
+    ) -> Checked<usize> {
+        let start = self.reserve_view(base, &span);
+        let index = self.index(offset)?;
+        self.loans.truncate(start);
+        Ok(self.push(span, Type::U64, Op::Byte { base, root, index }))
+    }
+    fn index(&mut self, expr: parse::Expression) -> Checked<usize> {
+        let n = self.expr(expr)?;
         self.require(n, Type::U64)?;
         Ok(n)
     }
@@ -676,6 +744,7 @@ impl Scope<'_> {
                 Ok(self.push(span, Type::Bytes, Op::Move { source }))
             }
             Atom::Call(prefix, span, args) => {
+                let local = prefix.is_none();
                 let text = self.s.text();
                 let owner = if let Some(at) = prefix {
                     let name = &text[at.clone()];
@@ -697,6 +766,27 @@ impl Scope<'_> {
                     &self.module.name
                 };
                 let name = &text[span.clone()];
+                if local && !self.signatures.functions[&self.module.name].contains_key(name) {
+                    if matches!(name, "stdout" | "stderr") {
+                        let channel = if name == "stdout" {
+                            Channel::Stdout
+                        } else {
+                            Channel::Stderr
+                        };
+                        return self.stdio(channel, span, args);
+                    }
+                    if matches!(name, "arg" | "zeros") {
+                        return self.argument(span, args, name == "zeros");
+                    }
+                    if name == "read" || name == "len" {
+                        let base = self.read_bytes(&span, args)?;
+                        return if name == "len" {
+                            Ok(self.push(span, Type::U64, Op::Length { base }))
+                        } else {
+                            Ok(self.push(span, Type::Bytes, Op::ReadFile { path: base }))
+                        };
+                    }
+                }
                 let Some(sig) = self.signatures.functions[owner].get(name) else {
                     return Err(self.s.diagnostic(span, "unknown", "unknown function"));
                 };
@@ -848,8 +938,10 @@ impl Scope<'_> {
                 } else {
                     self.access(span.clone())?
                 };
-                let lo = self.index(l)?;
-                let hi = self.index(h)?;
+                let start = self.reserve_view(base, &span);
+                let lo = self.index(*l)?;
+                let hi = self.index(*h)?;
+                self.loans.truncate(start);
                 let id = self.push(span, Type::View, Op::Slice { base, root, lo, hi });
                 self.origins.insert(id, self.origins[&base].clone());
                 Ok(id)
@@ -861,8 +953,7 @@ impl Scope<'_> {
                 } else {
                     self.access(span.clone())?
                 };
-                let index = self.index(i)?;
-                Ok(self.push(span, Type::U64, Op::Byte { base, root, index }))
+                self.read_byte(span, base, root, *i)
             }
             Atom::Scalar(span) => self.scalar(span),
         }
@@ -911,7 +1002,14 @@ impl Scope<'_> {
                         ));
                     }
                 }
-                (self.values[binding].ty, Op::Read { binding })
+                let ty = self.values[binding].ty;
+                if matches!(ty, Type::U64 | Type::Bool)
+                    && matches!(self.values[binding].op, Op::Bind { mutable: true, .. })
+                {
+                    (ty, Op::Load { slot: binding })
+                } else {
+                    (ty, Op::Read { binding })
+                }
             }
         };
         let id = self.push(span, ty, op);
@@ -941,6 +1039,75 @@ impl Scope<'_> {
             _ => format!("{ty:?}"),
         }
     }
+    fn stdio(
+        &mut self,
+        channel: Channel,
+        span: Span,
+        args: Vec<parse::Argument>,
+    ) -> Checked<usize> {
+        let value = self.read_bytes(&span, args)?;
+        Ok(self.push(span, Type::Unit, Op::Stdio { channel, value }))
+    }
+    fn argument(
+        &mut self,
+        span: Span,
+        args: Vec<parse::Argument>,
+        allocate: bool,
+    ) -> Checked<usize> {
+        if args.len() != 1 {
+            return Err(self
+                .s
+                .diagnostic(span, "arity", "wrong number of arguments"));
+        }
+        let arg = args.into_iter().next().unwrap();
+        if let Some(mode) = arg.mode {
+            return Err(self.s.diagnostic(mode, "mode", "expected value argument"));
+        }
+        let index = self.expr(arg.expr)?;
+        self.require(index, Type::U64)?;
+        if allocate {
+            return Ok(self.push(span, Type::Bytes, Op::Zeros { length: index }));
+        }
+        let id = self.push(span, Type::View, Op::Arg { index });
+        self.origins.insert(id, vec![vec![id]]);
+        Ok(id)
+    }
+    fn read_bytes(&mut self, span: &Span, args: Vec<parse::Argument>) -> Checked<usize> {
+        if args.len() != 1 {
+            return Err(self
+                .s
+                .diagnostic(span.clone(), "arity", "wrong number of arguments"));
+        }
+        let arg = args.into_iter().next().unwrap();
+        if let Some(mode) = &arg.mode
+            && &self.s.text()[mode.clone()] != "read"
+        {
+            return Err(self
+                .s
+                .diagnostic(mode.clone(), "mode", "expected Read argument"));
+        }
+        self.bytes_expr(arg.expr)
+    }
+    fn bytes_expr(&mut self, expr: parse::Expression) -> Checked<usize> {
+        if let Atom::Scalar(span) = &expr.first
+            && expr.rest.is_empty()
+            && expr.comparison.is_none()
+            && expr.fallback.is_none()
+            && self.bindings.contains_key(&self.s.text()[span.clone()])
+        {
+            let (base, root) = self.access(span.clone())?;
+            self.passed.insert(root);
+            let id = self.push(span.clone(), Type::View, Op::Read { binding: base });
+            self.origins.insert(id, self.origins[&base].clone());
+            return Ok(id);
+        }
+        let id = self.expr(expr)?;
+        if !matches!(self.values[id].ty, Type::Bytes | Type::View) {
+            let span = self.values[id].span.clone();
+            return Err(self.s.diagnostic(span, "type", "expected Bytes"));
+        }
+        Ok(id)
+    }
     fn require(&self, id: usize, ty: Type) -> Checked<()> {
         let v = &self.values[id];
         if v.ty != ty {
@@ -968,7 +1135,7 @@ impl Scope<'_> {
             && matches!(rhs.first, Atom::Wrap(_, None))
             && rhs.rest.is_empty()
             && e.rest.is_empty()
-            && &self.s.text()[op.clone()] != "<"
+            && matches!(&self.s.text()[op.clone()], "==" | "!=")
         {
             let base = if let Atom::Scalar(span) = e.first {
                 self.lookup(span)?
@@ -994,10 +1161,17 @@ impl Scope<'_> {
             let predicate = match &self.s.text()[at.clone()] {
                 "==" => Predicate::Equal,
                 "!=" => Predicate::NotEqual,
-                _ => Predicate::Less,
+                "<" => Predicate::Less,
+                ">" => Predicate::Greater,
+                "<=" => Predicate::LessEqual,
+                ">=" => Predicate::GreaterEqual,
+                _ => unreachable!("unexpected comparison token"),
             };
             let ty = self.values[left].ty;
-            if ty != Type::U64 && (matches!(predicate, Predicate::Less) || ty != Type::Bool) {
+            if ty != Type::U64
+                && (!matches!(predicate, Predicate::Equal | Predicate::NotEqual)
+                    || ty != Type::Bool)
+            {
                 return Err(self.s.diagnostic(at, "type", "expected scalar comparison"));
             }
             self.require(right, ty)?;
@@ -1052,6 +1226,107 @@ impl Scope<'_> {
                 self.push(self.values[root].span.clone(), Type::Unit, op);
             }
         }
+    }
+    // The false edge includes zero trips. Only paths reaching the latch
+    // must preserve the ownership assumptions made at the header.
+    fn loop_body(
+        &mut self,
+        at: Span,
+        cond: parse::Expression,
+        body: Vec<Statement>,
+        result: Type,
+    ) -> Checked<()> {
+        let header = self.values.len();
+        let initial = self.state.clone();
+        let condition = self.expr(cond)?;
+        self.require(condition, Type::Bool)?;
+        let exit = self.state.clone();
+        let branch = self.push(
+            at.clone(),
+            Type::Unit,
+            Op::Branch {
+                condition,
+                otherwise: 0,
+            },
+        );
+        if let Some(&(base, true)) = self.tests.get(&condition) {
+            self.state.present.insert(base);
+        }
+        if self.block(body, result)? {
+            if let Some((&root, site)) = self
+                .state
+                .consumed
+                .iter()
+                .filter(|(root, _)| **root < header && !initial.consumed.contains_key(root))
+                .min_by_key(|(_, span)| span.start)
+            {
+                return Err(self
+                    .s
+                    .diagnostic(
+                        site.clone(),
+                        "loop_move",
+                        "outer value consumed before the next iteration",
+                    )
+                    .related(self.values[root].span.clone()));
+            }
+            if let Some(write) = self
+                .state
+                .writes
+                .iter()
+                .filter(|(root, _)| **root < header)
+                // Only a binding already visible at the header can carry a
+                // borrowed view across the back edge. Local views die at block
+                // exit. Include record fields and every possible origin.
+                .filter(|(root, _)| {
+                    self.bindings.values().any(|base| {
+                        base != *root
+                            && self.origins.get(base).is_some_and(|origins| {
+                                origins.iter().flatten().any(|origin| origin == *root)
+                            })
+                    })
+                })
+                .filter_map(|(root, writes)| {
+                    writes.get(initial.writes.get(root).map_or(0, Vec::len))
+                })
+                .min_by_key(|w| w.span.start)
+            {
+                return Err(self
+                    .s
+                    .diagnostic(
+                        write.span.clone(),
+                        "profile",
+                        "outer buffer edit with a pre-existing view is not supported",
+                    )
+                    .related(at));
+            }
+            if let Some(v) = self.values[header..]
+                .iter()
+                .find(|v| matches!(v.op, Op::Zeros { .. }))
+            {
+                return Err(self.s.diagnostic(
+                    v.span.clone(),
+                    "profile",
+                    "allocate the buffer outside the repeating loop",
+                ));
+            }
+            if let Some(v) = self.values[header..]
+                .iter()
+                .find(|v| matches!(v.op, Op::ReadFile { .. } | Op::Stdio { .. }))
+            {
+                return Err(self.s.diagnostic(
+                    v.span.clone(),
+                    "profile",
+                    "file and stream operations inside repeating loops are not supported",
+                ));
+            }
+            self.push(at, Type::Unit, Op::Repeat { target: header });
+        }
+        self.state = exit;
+        self.values[branch].op = Op::Branch {
+            condition,
+            otherwise: self.values.len(),
+        };
+        Ok(())
     }
     fn block(&mut self, body: Vec<Statement>, result: Type) -> Checked<bool> {
         let s = self.s;
@@ -1114,6 +1389,30 @@ impl Scope<'_> {
                     live = false;
                     continue;
                 }
+                Statement::While(at, condition, body) => {
+                    self.loop_body(at, condition, body, result)?;
+                    continue;
+                }
+                Statement::Update(name, expr) => {
+                    let slot = self.lookup(name.clone())?;
+                    if !matches!(self.values[slot].op, Op::Bind { mutable: true, .. }) {
+                        return Err(s
+                            .diagnostic(name, "immutable", "assignment requires var")
+                            .related(self.values[slot].span.clone()));
+                    }
+                    let ty = self.values[slot].ty;
+                    if !matches!(ty, Type::U64 | Type::Bool) {
+                        return Err(s.diagnostic(
+                            name,
+                            "profile",
+                            "assignment requires scalar var",
+                        ));
+                    }
+                    let value = self.expr(expr)?;
+                    self.require(value, ty)?;
+                    self.push(name, Type::Unit, Op::Save { slot, value });
+                    continue;
+                }
                 Statement::If(at, condition, yes, no) => {
                     let id = self.expr(condition)?;
                     self.require(id, Type::Bool)?;
@@ -1173,7 +1472,7 @@ impl Scope<'_> {
                 }
                 Statement::Local(span, expr, mutable) => (span, expr, mutable),
                 Statement::SetByte(span, offset, arg) => {
-                    self.write(span, offset, arg)?;
+                    self.write(span, *offset, arg)?;
                     continue;
                 }
                 Statement::Release(span) => {
@@ -1207,16 +1506,20 @@ impl Scope<'_> {
             );
             if matches!(self.values[value].ty, Type::Struct(_)) {
                 self.owned_structs.insert(id);
-            } else if mutable && self.values[value].ty != Type::Bytes {
+            } else if mutable
+                && !matches!(self.values[value].ty, Type::Bytes | Type::Bool | Type::U64)
+            {
                 return Err(s.diagnostic(
                     self.values[id].span.clone(),
                     "profile",
-                    "var requires an owned buffer or value struct",
+                    "var requires a scalar, owned buffer or value struct",
                 ));
             }
-            self.remember_range(id, value);
+            if let Some(range) = self.known_range(value) {
+                self.ranges.insert(id, range);
+            }
             match self.values[value].op {
-                Op::Bytes { .. } | Op::Move { .. } => {
+                Op::Bytes { .. } | Op::Move { .. } | Op::ReadFile { .. } | Op::Zeros { .. } => {
                     self.origins.insert(id, vec![vec![id]]);
                     self.owners.push(id);
                     if matches!(self.values[value].op, Op::Bytes { .. }) {
@@ -1313,6 +1616,7 @@ fn declare_functions(
     module: &SourceModule,
     signatures: &mut Signatures,
     base: usize,
+    warnings: &mut Vec<crate::Migration>,
 ) -> Checked<()> {
     let text = s.text();
     let mut names = HashMap::new();
@@ -1404,6 +1708,31 @@ fn declare_functions(
             "Unit" => Type::Unit,
             _ => signatures.nominal(s, module, f.result.clone().unwrap())?,
         };
+        if let Some(span) = &f.view {
+            match base_ty {
+                Type::View => {}
+                Type::Record(id) if !f.optional && f.error.is_none() => {
+                    warnings.push(crate::Migration {
+                        file: s.file.clone(),
+                        function: format!("{}.{}", module.name, &text[f.name.clone()]),
+                        code: "redundant_view",
+                        span: span.clone(),
+                        replacement: if &text[span.clone()] == "view" {
+                            String::new()
+                        } else {
+                            format!("-> {}", signatures.records[id].name)
+                        },
+                    });
+                }
+                _ => {
+                    return Err(s.diagnostic(
+                        span.clone(),
+                        "view_type",
+                        "view requires a direct Bytes return",
+                    ));
+                }
+            }
+        }
         let ty = if let Some(span) = &f.error {
             let key = &text[span.clone()];
             let mut candidates = signatures.errors.iter().enumerate().filter(|(_, e)| {
@@ -1516,10 +1845,12 @@ fn check_body(
         inferred: vec![],
         state: State::default(),
         output: None,
-        branched: f
-            .body
-            .iter()
-            .any(|s| matches!(s, Statement::If(..) | Statement::Match(..))),
+        branched: f.body.iter().any(|s| {
+            matches!(
+                s,
+                Statement::If(..) | Statement::Match(..) | Statement::While(..)
+            )
+        }),
         literal_owners: vec![],
         owners: vec![],
 
@@ -1616,7 +1947,10 @@ fn check_body(
     })
 }
 
-pub(crate) fn check(files: Vec<&Snapshot>) -> Result<Module, (&Snapshot, crate::Diagnostic)> {
+pub(crate) fn check<'a>(
+    files: Vec<&'a Snapshot>,
+    warnings: &mut Vec<crate::Migration>,
+) -> Result<Module, (&'a Snapshot, crate::Diagnostic)> {
     let mut units = std::collections::BTreeMap::new();
     for s in files {
         let m = parse::parse(s).map_err(|e| (s, e))?;
@@ -1664,11 +1998,13 @@ pub(crate) fn check(files: Vec<&Snapshot>) -> Result<Module, (&Snapshot, crate::
     }
     let mut base = 0;
     for ((s, m), module) in units.values().zip(&modules) {
-        declare_functions(s, m, module, &mut signatures, base).map_err(|e| (*s, e))?;
+        declare_functions(s, m, module, &mut signatures, base, warnings).map_err(|e| (*s, e))?;
         base += m.functions.len();
     }
     for ((s, m), module) in units.values().zip(&mut modules) {
-        signatures.link_methods(s, module, m).map_err(|e| (*s, e))?;
+        signatures
+            .link_methods(s, module, m, &units)
+            .map_err(|e| (*s, e))?;
     }
     let mut functions: Vec<Option<Function>> = (0..base).map(|_| None).collect();
     let mut locations = vec![];
@@ -1781,3 +2117,7 @@ pub(crate) fn check(files: Vec<&Snapshot>) -> Result<Module, (&Snapshot, crate::
         errors: signatures.errors,
     })
 }
+
+#[cfg(test)]
+#[path = "../bootstrap/bindings/differential.rs"]
+mod binding_trace;

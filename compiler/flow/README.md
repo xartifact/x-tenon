@@ -2,7 +2,7 @@
 
 MS-043 · US-649 · TASK-1949 · [SPEC S03、S05](../../SPEC.md) · [控制流研究](../../architecture/types/control-flow.md) · [上一轮原地编辑](../edit/README.md)
 
-[程序](demo.tenon)中有两个独立判断。第一个分支提前消费 input 并返回，后续路径仍可使用来自 input 的 field。第二个分支只在首字节等于 65 时移交 header，另一条路径仍须负责清理它。
+[程序](demo.ten)中有两个独立判断。第一个分支提前消费 input 并返回，后续路径仍可使用来自 input 的 field。第二个分支只在首字节等于 65 时移交 header，另一条路径仍须负责清理它。
 
 ```tenon
 if key < 65 {
@@ -26,7 +26,7 @@ return byte(field, 0)
 
 ```bash
 cargo build --locked --manifest-path compiler/Cargo.toml
-compiler/target/debug/tenon build compiler/flow/demo.tenon --entry packet.start -o compiler/target/flow --trace-cleanup &&
+compiler/target/debug/tenon build compiler/flow/demo.ten --entry packet.start -o compiler/target/flow --trace-cleanup &&
   compiler/target/flow
 echo "$?"
 ```

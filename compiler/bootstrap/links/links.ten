@@ -1,0 +1,285 @@
+module links
+import lexer
+import header
+import exports
+import blocks
+import bindings
+import tree
+
+fn find(pack: read Bytes, index: read Bytes, end: U64, owner: U64, target: read Bytes) -> U64 {
+    var i = 1
+    while i < end {
+        if tree.get(index, i) == owner {
+            if header.matches(pack, tree.get(index, i + 4), target) { return i }
+        }
+        i = i + 13
+    }
+    return 0
+}
+
+pub fn emit(row: edit Bytes, code: U64, file: U64, site: U64, owner: U64, name: U64) -> U64 {
+    setByte(edit row, 0, code)
+    tree.put(edit row, 1, file)
+    tree.put(edit row, 5, site)
+    tree.put(edit row, 9, owner)
+    tree.put(edit row, 13, name)
+    // Pack offsets begin at four. File zero is an in-process check.
+    if file == 0 { return code }
+    // Embedded callers reserve one flag byte to suppress standalone output.
+    if 17 < len(row) { if byte(row, 17) == 1 { return code } }
+    stdout(slice(row, 0, 17))
+    return code
+}
+
+fn moduleName(src: read Bytes) -> U64 {
+    return header.next(src, lexer.skip(src, 0))
+}
+
+// Called only on complete, already validated frames.
+fn locate(pack: read Bytes, stop: U64, target: read Bytes) -> U64 {
+    var i = 0
+    while i < stop {
+        val start = i + 4
+        i = start + tree.get(pack, i)
+        val src = slice(pack, start, i)
+        if header.matches(src, moduleName(src), target) { return start }
+    }
+    return 0
+}
+
+fn validate(pack: read Bytes, row: edit Bytes) -> U64 {
+    var i = 0
+    while i < len(pack) {
+        val start = i + 4
+        if len(pack) < start { return 3 }
+        i = start + tree.get(pack, i)
+        if len(pack) < i { return 3 }
+        val src = slice(pack, start, i)
+        if lexer.valid(src) == false { return 8 }
+        if len(src) < exports.bodyStart(src) { return emit(edit row, 1, start, 0, 0, 0) }
+        val name = moduleName(src)
+        val old = locate(pack, start - 4, slice(src, name, header.wordEnd(src, name)))
+        if old != 0 { return emit(edit row, 12, start, name, old, 0) }
+    }
+    return 0
+}
+
+fn imports(pack: read Bytes, file: U64, src: read Bytes, row: edit Bytes) -> U64 {
+    val keyword = "import"
+    val first = header.next(src, moduleName(src))
+    var i = first
+    while header.matches(src, i, keyword) {
+        val name = header.next(src, i)
+        val target = slice(src, name, header.wordEnd(src, name))
+        val owner = locate(pack, len(pack), target)
+        if owner == 0 { return emit(edit row, 6, file, name, 0, 0) }
+        if owner == file { return emit(edit row, 6, file, name, 0, 0) }
+        if header.contains(slice(src, first, i), target) { return emit(edit row, 6, file, name, 0, 0) }
+        i = header.next(src, name)
+    }
+    return 0
+}
+
+fn arity(src: read Bytes, name: U64) -> U64 {
+    val open = "("
+    val close = ")"
+    var i = header.next(src, name)
+    while header.matches(src, i, open) == false { i = header.next(src, i) }
+    var count = 0
+    while header.matches(src, i, close) == false {
+        if header.identifier(src, i) { count = count + 1 }
+        i = header.next(src, i)
+    }
+    return count
+}
+
+// Return the next free byte, or zero after publishing a diagnostic.
+fn register(pack: read Bytes, file: U64, src: read Bytes, index: edit Bytes, begin: U64, row: edit Bytes) -> U64 {
+    var i = exports.bodyStart(src)
+    val visible = "pub"
+    val keyword = "fn"
+    var cursor = begin
+    while i < len(src) {
+        val publicWord = header.matches(src, i, visible)
+        if publicWord { i = header.next(src, i) }
+        if header.matches(src, i, keyword) {
+            val name = header.next(src, i)
+            val start = exports.signature(src, name)
+            if len(src) < start { val bad = emit(edit row, 1, file, name, 0, 0) return 0 }
+            val old = find(pack, index, cursor, file, slice(src, name, header.wordEnd(src, name)))
+            if old != 0 {
+                val previous = tree.get(index, old + 4) - file
+                val duplicate = emit(edit row, 5, file, name, file, previous)
+                return 0
+            }
+            tree.put(edit index, cursor, file)
+            tree.put(edit index, cursor + 4, file + name)
+            tree.put(edit index, cursor + 8, arity(src, name))
+            if publicWord { setByte(edit index, cursor + 12, 1) }
+            cursor = cursor + 13
+            i = exports.afterBody(src, start)
+        } else {
+            val brace = exports.dataBody(src, i, publicWord)
+            if len(src) < brace { val bad = emit(edit row, 1, file, i, 0, 0) return 0 }
+            i = exports.afterBody(src, brace)
+        }
+        if len(src) < i { val bad = emit(edit row, 1, file, len(src), 0, 0) return 0 }
+    }
+    return cursor
+}
+
+fn imported(src: read Bytes, target: read Bytes) -> Bool {
+    val keyword = "import"
+    var i = header.next(src, moduleName(src))
+    while header.matches(src, i, keyword) {
+        i = header.next(src, i)
+        if header.matches(src, i, target) { return true }
+        i = header.next(src, i)
+    }
+    return false
+}
+
+fn resolved(row: edit Bytes, file: U64, name: U64, owner: U64, decl: U64, annotate: Bool) -> U64 {
+    if annotate {
+        tree.put(edit row, 5, name)
+        tree.put(edit row, 9, owner + decl)
+        return 0
+    }
+    return emit(edit row, 0, file, name, owner, decl)
+}
+
+fn link(pack: read Bytes, index: read Bytes, file: U64, src: read Bytes, nodes: read Bytes, i: U64, row: edit Bytes, annotate: Bool) -> U64 {
+    val at = tree.get(nodes, i + 2)
+    val hi = tree.get(nodes, i + 6)
+    val stop = header.wordEnd(src, at)
+    var name = at
+    var owner = file
+    if stop < hi {
+        val prefix = slice(src, at, stop)
+        val direct = imported(src, prefix)
+        if byte(nodes, i) == 8 {
+            if direct { return emit(edit row, 11, file, at, 0, 0) }
+            return emit(edit row, 2, file, at, 0, 0)
+        }
+        if direct == false { return emit(edit row, 6, file, at, 0, 0) }
+        owner = locate(pack, len(pack), prefix)
+        name = header.next(src, header.next(src, at))
+    }
+    val target = slice(src, name, hi)
+    val slot = find(pack, index, len(index), owner, target)
+    val count = byte(nodes, i + 1)
+    if slot == 0 {
+        if owner == file {
+            val builtin = "stdout stderr arg zeros read len"
+            if header.contains(builtin, target) {
+                if count != 1 { return emit(edit row, 10, file, name, 0, 0) }
+                return resolved(edit row, file, name, 0, 0, annotate)
+            }
+        }
+        return emit(edit row, 7, file, name, 0, 0)
+    }
+    val decl = tree.get(index, slot + 4) - owner
+    if owner != file {
+        if byte(index, slot + 12) == 0 { return emit(edit row, 9, file, name, owner, decl) }
+    }
+    if count != tree.get(index, slot + 8) { return emit(edit row, 10, file, name, owner, decl) }
+    return resolved(edit row, file, name, owner, decl, annotate)
+}
+
+pub fn checkBody(pack: read Bytes, index: read Bytes, slot: U64, nodes: edit Bytes, table: edit Bytes, stack: edit Bytes, row: edit Bytes, annotate: Bool) -> U64 {
+    val file = tree.get(index, slot)
+    val src = slice(pack, file, file + tree.get(pack, file - 4))
+    val name = tree.get(index, slot + 4) - file
+    val start = exports.signature(src, name)
+    val end = blocks.body(src, start, edit stack, edit nodes)
+    if end == 5 { return emit(edit row, byte(nodes, 0), file, tree.get(nodes, 1), 0, 0) }
+    val status = bindings.resolve(src, name, edit nodes, end, edit table, edit stack, true)
+    if status == 4 { return emit(edit row, status, file, tree.get(stack, 1), 0, 0) }
+    if status != 0 { return emit(edit row, status, file, tree.get(stack, 1), file, tree.get(stack, 5)) }
+    // Postfix places nested arguments first. Reuse the dead scope table
+    // to visit calls in lexical order, including outer arity before arguments.
+    var p = start
+    val stop = tree.get(nodes, 1)
+    while p < stop {
+        val twice = p + p
+        tree.put(edit table, twice + twice, 0)
+        p = header.next(src, p)
+    }
+    var i = 13
+    while i < end {
+        val tag = byte(nodes, i)
+        var call = tag == 2
+        if tag == 8 { call = true }
+        if call {
+            val at = tree.get(nodes, i + 2)
+            val twice = at + at
+            tree.put(edit table, twice + twice, i)
+        }
+        i = i + 10
+    }
+    p = start
+    while p < stop {
+        val twice = p + p
+        val entry = tree.get(table, twice + twice)
+        if entry != 0 {
+            val code = link(pack, index, file, src, nodes, entry, edit row, annotate)
+            if code != 0 { return code }
+            if annotate {
+                tree.put(edit nodes, entry + 2, tree.get(row, 5))
+                tree.put(edit nodes, entry + 6, tree.get(row, 9))
+            }
+        }
+        p = header.next(src, p)
+    }
+    tree.put(edit nodes, 5, end)
+    return 0
+}
+
+// Shared index pass. On success row carries the active end and largest file.
+pub fn prepare(pack: read Bytes, index: edit Bytes, row: edit Bytes) -> U64 {
+    if len(pack) == 0 { return 3 }
+    if 1048576 < len(pack) { return 3 }
+    val valid = validate(pack, edit row)
+    if valid != 0 { return valid }
+    // Even the shortest signature and body consume more than six bytes.
+    var end = 1
+    var i = 0
+    var longest = 0
+    while i < len(pack) {
+        val file = i + 4
+        val size = tree.get(pack, i)
+        if longest < size { longest = size }
+        i = file + size
+        val src = slice(pack, file, i)
+        val status = imports(pack, file, src, edit row)
+        if status != 0 { return status }
+        end = register(pack, file, src, edit index, end, edit row)
+        if end == 0 { return byte(row, 0) }
+    }
+    tree.put(edit row, 1, end)
+    tree.put(edit row, 5, longest)
+    return 0
+}
+
+pub fn start() -> U64 {
+    val pack = read(arg(0))
+    if 1048576 < len(pack) { return 3 }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    var slot = 1
+    while slot < end {
+        val code = checkBody(pack, slice(index, 0, end), slot, edit nodes, edit table, edit stack, edit row, false)
+        if code != 0 { return code }
+        slot = slot + 13
+    }
+    return 0
+}

@@ -3,7 +3,7 @@ import { run } from "./run";
 import { compile } from "./check";
 const files: Record<string, string> = {};
 for (const name of ["app", "catalog", "cleanup", "ownership"])
-  files[name] = await Bun.file("examples/" + name + ".tenon").text();
+  files[name] = await Bun.file("examples/" + name + ".ten").text();
 function execute(entry: string, extra = {}) {
   const r = run({ ...files, ...extra }, entry);
   if (!r.ok || !("value" in r)) throw Error(JSON.stringify(r));
@@ -84,7 +84,7 @@ test("exact U64 and checked arithmetic", () => {
     value: "18446744073709551615",
   });
   for (const expr of ["0 - 1", "18446744073709551615 + 1"]) {
-    expect(snippet('fn main() -> U64 {val buffer = "x" return ' + expr + "}")).toMatchObject({
+    expect(snippet("fn main() -> U64 {return " + expr + "}")).toMatchObject({
       ok: false,
       phase: "run",
       error: { code: "overflow", line: 2 },

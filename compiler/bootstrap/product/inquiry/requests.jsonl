@@ -1,0 +1,8 @@
+{"text": "Rename files_dropped function to files_dropped_event.", "original": "files_dropped", "url": "https://github.com/moderngl/moderngl-window/pull/182"}
+{"text": "Rename `clean_current_condition` function to `parse_current_condition`", "original": "clean_current_condition", "url": "https://github.com/bieniu/accuweather/pull/194"}
+{"text": "rename generic function graph to to_networkx", "original": "graph", "url": "https://github.com/pegerto/graphpro/pull/15"}
+{"text": "Rename the function name from \"skip_if_no_key\" to \"skip_if_no_api_key\"", "original": "skip_if_no_key", "url": "https://github.com/microsoft/promptflow/pull/935"}
+{"text": "rename `run` function to `run_shell_cmd`", "original": "run", "url": "https://github.com/easybuilders/easybuild-framework/pull/4335"}
+{"text": "refactor: rename `load_graph` to `create_graph` for clarity", "original": "load_graph", "url": "https://github.com/EDIorg/spinneret/pull/26"}
+{"text": "Rename get_handler to get_handler_type for clarity", "original": "get_handler", "url": "https://github.com/RolandMWebster/swap-store/pull/9"}
+{"text": "Rename function hash to checksum for clarity", "original": "hash", "url": "https://github.com/capeprivacy/pycape/pull/83"}

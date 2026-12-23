@@ -1,0 +1,16 @@
+use strict;
+use warnings;
+use FindBin;
+use lib "$FindBin::Bin/..";
+use Policy;
+my ($dir,$snapshot,$mask)=@ARGV;
+local $/;
+open my $input,'<:raw',"$dir/policy.c" or die;
+my ($key,$source,$values)=Policy::template(scalar <$input>);
+die unless $key;
+open my $tail,'<:raw',"$FindBin::Bin/../invoke.c" or die;
+open my $output,'>:raw',"$dir/native.c" or die;
+print $output $source,"\n",scalar <$tail>;
+open my $params,'>:raw',"$dir/values" or die;
+print $params "$key $snapshot $mask\n",$values;
+print $key;

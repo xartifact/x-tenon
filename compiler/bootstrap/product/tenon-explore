@@ -1,0 +1,68 @@
+#!/bin/bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+if [[ $# -lt 2 || ( $1 != --lower && $1 != --run && $1 != --prepare && $1 != --inspect ) ]];then
+  echo 'usage: tenon-explore --lower|--run POLICY [TRUSTED_MODULE ...]' >&2
+  exit 2
+fi
+mode=$1
+shift
+if [[ $mode == --prepare || $mode == --inspect ]];then
+  [[ $# -ge 2 ]] || exit 2
+  dest=$1
+  shift
+fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+if [[ $mode == --inspect ]];then
+  "$root/decision" --selective "$1" >"$tmp/policy.ten"
+  shift
+  "$root/frames" "$(($# + 2))" "$tmp/policy.ten" "$root/bootstrap/product/evidence.ten" "$@" >"$tmp/pack"
+  { printf TNP1;cat "$tmp/pack"; } >"$tmp/input"
+  : >"$tmp/empty"
+  "$root/frontend" "$tmp/input" @policy "$tmp/empty" >"$tmp/policy.c" 2>"$tmp/journal" || {
+    echo 'contract frontend rejected input' >&2
+    exit 2
+  }
+  "$root/checked" "$tmp/journal" >"$tmp/graph"
+  mkdir -- "$dest"
+  cp "$tmp/pack" "$tmp/graph" "$tmp/policy.c" "$dest/"
+  exit
+else
+  "$root/decision" "$1" >"$tmp/policy.ten"
+fi
+shift
+# Compile the exact snapshots supplied to the Tenon linker audit.
+cp "$root/bootstrap/product/evidence.ten" "$tmp/writer.ten"
+files=("$tmp/policy.ten" "$tmp/writer.ten")
+for path in "$@";do
+  file="$tmp/module${#files[@]}.ten"
+  cat <"$path" >"$file"
+  files+=("$file")
+done
+if [[ $mode == --prepare ]];then
+  "$root/tenon" emit "${files[@]}" --entry policy.start -o "$tmp/policy.c"
+else
+  "$root/tenon" build "${files[@]}" --entry policy.start -o "$tmp/run"
+fi
+{
+  for file in "${files[@]}";do
+    size=$(wc -c <"$file")
+    for shift in 0 8 16 24;do printf "\\$(printf '%03o' "$(( (size >> shift) & 255 ))")";done
+    cat "$file"
+  done
+} >"$tmp/pack"
+"$root/audit" "$tmp/pack" >&2
+if [[ $mode == --lower ]];then cat "$tmp/policy.ten";exit;fi
+if [[ $mode == --prepare ]];then
+  /usr/bin/clang -std=c11 -O1 -I"$tmp" -I"$root" "$root/bootstrap/product/resident.c" "$root/encode.o" -o "$tmp/run"
+  # Publish only after the linked call graph has passed the audit.
+  mkdir -- "$dest"
+  cp "$tmp/run" "$dest/program"
+  cp "$tmp/pack" "$dest/snapshot"
+  (cd "$dest" && shasum -a 256 program snapshot >SHA256SUMS)
+  echo 1 >"$dest/session-version"
+  exit
+fi
+"$tmp/run" >"$tmp/rows"
+cat "$tmp/rows"

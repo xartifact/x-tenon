@@ -1,0 +1,19 @@
+0/overlap/full ok True
+0/overlap/brief ok False
+0/hidden/brief ok False
+0/hidden/full ok False
+0/rates/full ok True
+0/rates/brief ok False
+1/overlap/brief ok True
+1/overlap/full ok False
+1/hidden/full ok True
+1/hidden/brief ok False
+1/rates/brief ok True
+1/rates/full ok True
+2/overlap/full ok False
+2/overlap/brief ok True
+2/hidden/brief ok True
+2/hidden/full ok False
+2/rates/full ok True
+2/rates/brief ok True
+{"brief": {"bytes": 681, "correct": 5, "fenceTolerant": 6, "input": 7556, "measured": 9, "ms": 26873, "output": 5582, "requests": 9, "toolText": 3}, "full": {"bytes": 176367, "correct": 5, "fenceTolerant": 8, "input": 54675, "measured": 9, "ms": 42460, "output": 7578, "requests": 9, "toolText": 0}}

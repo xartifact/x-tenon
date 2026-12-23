@@ -8,7 +8,7 @@ PROD-034 · US-625 · TASK-1887 / TASK-1888 · ADR-044 proposed · [拟议原则
 
 ## 载荷由谁拥有
 
-[完整样例](program/examples/payload.tenon)模拟配置解析，行号 0 表示成功。测试数据没有读取真实文件。
+[完整样例](program/examples/payload.ten)模拟配置解析，行号 0 表示成功。测试数据没有读取真实文件。
 
 ```tenon
 pub error FileError {
@@ -83,10 +83,10 @@ Apple M4 Pro，aarch64-apple-darwin，rustc 1.100.0，优化级别 3，panic=abo
 从 architecture/program 执行，Bun 回归和可选 Rust 探针相互独立。
 
 ```bash
-bun check.ts examples/payload.tenon
-bun run.ts payload.main examples/payload.tenon
-bun run.ts --diagnose payload.main examples/payload.tenon
-bun run.ts payload.recover examples/payload.tenon
+bun check.ts examples/payload.ten
+bun run.ts payload.main examples/payload.ten
+bun run.ts --diagnose payload.main examples/payload.ten
+bun run.ts payload.recover examples/payload.ten
 bash verify.sh
 bash payload-bench.sh
 ```

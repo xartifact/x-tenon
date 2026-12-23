@@ -1,5 +1,5 @@
 //! Checked operations fall through on success and exit on failure.
-use crate::hir::{Mode, Module, Op, Predicate, Type};
+use crate::hir::{Channel, Mode, Module, Op, Predicate, Type};
 
 #[derive(Debug, Copy, Clone)]
 pub enum Operand {
@@ -32,11 +32,18 @@ pub enum Terminator {
     Compare(Predicate, Operand, Operand),
     Branch(Operand, usize),
     Jump(usize),
+    Repeat(usize),
+    Rearm(usize),
     Event(usize),
     Buffer(usize),
     Slice(usize, Operand, Operand),
+    Length(usize),
     Byte(usize, Operand),
     Store(usize, Operand, Operand),
+    Stdio(Channel, usize),
+    Arg(Operand),
+    ReadFile(usize),
+    Zeros(Operand),
     Checked(Arithmetic, Operand, Operand),
     Return(Operand),
 }
@@ -98,8 +105,8 @@ impl Program {
         calls: Vec<Call>,
         returns: Vec<Vec<usize>>,
     ) -> Result<Self, &'static str> {
-        // With forward edges the block order is topological. Intersect incoming
-        // dominator chains before accepting references to a previous block.
+        // Removing structured back edges leaves topological order. A latch
+        // may only repeat a dominating header, so cannot bypass a definition.
         let mut written = vec![false; data.len()];
         let mut parent = vec![usize::MAX; blocks.len()];
         if !blocks.is_empty() {
@@ -132,6 +139,7 @@ impl Program {
                                 Some(
                                     Terminator::Parameter(_, Mode::Value)
                                         | Terminator::Checked(..)
+                                        | Terminator::Length(_)
                                         | Terminator::Byte(..)
                                         | Terminator::Compare(..)
                                         | Terminator::LoadDefault(_)
@@ -150,6 +158,9 @@ impl Program {
                                 | Terminator::EmptyView
                                 | Terminator::LoadView(_)
                                 | Terminator::Buffer(_)
+                                | Terminator::Arg(_)
+                                | Terminator::Zeros(_)
+                                | Terminator::ReadFile(_)
                                 | Terminator::Slice(..)
                         )
                     )
@@ -201,7 +212,10 @@ impl Program {
                                 if *mode != Mode::Read {
                                     match blocks[*base] {
                                         Terminator::Buffer(n) => written[n] = true,
-                                        Terminator::Parameter(_, Mode::Edit | Mode::Take) => {}
+                                        // read(path) owns a private heap allocation, unlike arg(i).
+                                        Terminator::Zeros(_)
+                                        | Terminator::ReadFile(_)
+                                        | Terminator::Parameter(_, Mode::Edit | Mode::Take) => {}
                                         _ => return Err("readonly_argument"),
                                     }
                                 }
@@ -223,15 +237,22 @@ impl Program {
                 Terminator::Compare(_, a, b) if defined(a) && defined(b) => {}
                 Terminator::Branch(c, target) if defined(c) => successors[1] = Some(*target),
                 Terminator::Jump(target) => successors[0] = Some(*target),
+                Terminator::Repeat(target) if dominates(*target) => continue,
+                Terminator::Rearm(_) => {}
                 Terminator::Event(n) if *n < events.len() => {}
                 Terminator::Buffer(n) if *n < data.len() => {}
                 Terminator::Slice(n, l, h) if view(*n) && defined(l) && defined(h) => {}
+                Terminator::Length(base) | Terminator::Stdio(_, base) if view(*base) => {}
+                Terminator::Zeros(index) | Terminator::Arg(index) if defined(index) => {}
+                Terminator::ReadFile(base) if view(*base) => {}
                 Terminator::Store(n, index, value)
                     if dominates(*n)
                         && matches!(
                             blocks[..i].get(*n),
                             Some(
                                 Terminator::Buffer(_)
+                                    | Terminator::Zeros(_)
+                                    | Terminator::ReadFile(_)
                                     | Terminator::Parameter(_, Mode::Edit | Mode::Take)
                             )
                         )
@@ -403,8 +424,22 @@ fn lower_fn(m: &Module, f: &crate::hir::Function, trace: bool) -> Result<Program
     let mut values: Vec<Value> = vec![];
     let mut offsets = vec![];
     let mut events = vec![];
-    for v in &f.values {
+    let guarded: std::collections::HashSet<_> = f
+        .values
+        .iter()
+        .filter_map(|v| {
+            if let Op::DropIfLive { root } = v.op {
+                Some(root)
+            } else {
+                None
+            }
+        })
+        .collect();
+    for (index, v) in f.values.iter().enumerate() {
         offsets.push(blocks.len());
+        if trace && guarded.contains(&index) {
+            blocks.push(Terminator::Rearm(index));
+        }
         if trace {
             let event = match v.op {
                 Op::Move { source } => Some((source, "move", false)),
@@ -734,6 +769,20 @@ fn lower_fn(m: &Module, f: &crate::hir::Function, trace: bool) -> Result<Program
                 blocks.push(Terminator::Branch(scalar(*condition)?, *otherwise));
                 Value::Other
             }
+            Op::Repeat { target } => {
+                blocks.push(Terminator::Repeat(*target));
+                Value::Other
+            }
+            Op::Bind {
+                mutable: true,
+                value,
+                ..
+            } if matches!(v.ty, Type::U64 | Type::Bool) => {
+                let id = blocks.len();
+                blocks.push(Terminator::Slot(false));
+                blocks.push(Terminator::Save(id, scalar(*value)?));
+                Value::Slot(id)
+            }
             Op::Jump { target } => {
                 blocks.push(Terminator::Jump(*target));
                 Value::Other
@@ -754,6 +803,11 @@ fn lower_fn(m: &Module, f: &crate::hir::Function, trace: bool) -> Result<Program
                 blocks.push(Terminator::Slice(view(*base)?, scalar(*lo)?, scalar(*hi)?));
                 Value::View(id)
             }
+            Op::Length { base } => {
+                let id = blocks.len();
+                blocks.push(Terminator::Length(view(*base)?));
+                Value::Scalar(Operand::Result(id))
+            }
             Op::Byte { base, index, .. } => {
                 let id = blocks.len();
                 blocks.push(Terminator::Byte(view(*base)?, scalar(*index)?));
@@ -766,6 +820,26 @@ fn lower_fn(m: &Module, f: &crate::hir::Function, trace: bool) -> Result<Program
                     scalar(*value)?,
                 ));
                 Value::Other
+            }
+            Op::Stdio { channel, value } => {
+                let base = view(*value)?;
+                blocks.push(Terminator::Stdio(*channel, base));
+                Value::Other
+            }
+            Op::Arg { index } => {
+                let id = blocks.len();
+                blocks.push(Terminator::Arg(scalar(*index)?));
+                Value::View(id)
+            }
+            Op::Zeros { length } => {
+                let id = blocks.len();
+                blocks.push(Terminator::Zeros(scalar(*length)?));
+                Value::View(id)
+            }
+            Op::ReadFile { path } => {
+                let id = blocks.len();
+                blocks.push(Terminator::ReadFile(view(*path)?));
+                Value::View(id)
             }
             Op::Move { source: value } | Op::Bind { value, .. } | Op::Read { binding: value } => {
                 get(*value)?
@@ -795,7 +869,10 @@ fn lower_fn(m: &Module, f: &crate::hir::Function, trace: bool) -> Result<Program
         if let Terminator::Fallback(_, _, end) = b {
             *end = offsets.get(*end).ok_or("invalid_target")? + 1;
         }
-        if let Terminator::Branch(_, target) | Terminator::Jump(target) = b {
+        if let Terminator::Branch(_, target)
+        | Terminator::Jump(target)
+        | Terminator::Repeat(target) = b
+        {
             *target = *offsets.get(*target).ok_or("invalid_target")?;
         }
     }
@@ -806,6 +883,19 @@ mod tests {
     use super::*;
     use Operand::*;
     use Terminator::*;
+    #[test]
+    fn latch_requires_a_dominating_header() {
+        let c = Constant(1);
+        assert!(
+            Program::verify(
+                vec![Branch(c, 2), Branch(c, 3), Repeat(1), Return(c)],
+                vec![]
+            )
+            .is_err()
+        );
+        assert!(Program::verify(vec![Branch(c, 2), Repeat(2), Return(c)], vec![]).is_err());
+        assert!(Program::verify(vec![Branch(c, 2), Repeat(0), Return(c)], vec![]).is_ok());
+    }
     #[test]
     fn malformed_blocks() {
         let ret = Return(Constant(1));

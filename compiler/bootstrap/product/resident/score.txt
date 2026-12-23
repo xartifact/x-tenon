@@ -1,0 +1,6 @@
+overlap {"failed":79,"contracts":{"nonzero":[[0,2],[255,255]],"fixed":[[0,2],[12,86],[255,255]],"ceiling":[[12,86]]}}
+hidden {"failed":1,"contracts":{"bounded":[[42,42]]}}
+rates {"failed":0,"contracts":{}}
+native direct: 9/9, 3 distinct programs, 0 model calls
+archived Small full: 5/9, 62253 total tokens
+archived Small brief: 5/9, 13138 total tokens

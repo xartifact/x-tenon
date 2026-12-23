@@ -1,6 +1,6 @@
 # Phase 2F · 普通只读实参、链式调用与临时资源
 
-2026-12-18 · US-636 · TASK-1925 · ADR-048 proposed · [拟议条文](temporary-access.json) · [可执行样例](temporary.tenon) · [上轮接收者实验](default-read.md)
+2026-12-18 · US-636 · TASK-1925 · ADR-048 proposed · [拟议条文](temporary-access.json) · [可执行样例](temporary.ten) · [上轮接收者实验](default-read.md)
 
 **建议普通函数调用允许省略 read，声明继续显式，edit 和 take 永远由调用者写出。** 允许按值返回的记录连续调用只读方法，每一步都要求能独立确定接收者类型和唯一目标。修改临时记录须先绑定 var，消费临时资源必须在转移边界标记 take。默认配置仍沿用 ADR-047 实验，以下新规则仅由 `--concise` 开启。
 
@@ -61,9 +61,9 @@ return ok(archive(take paper(), inspect("label", gate(n)?)))
 
 ```bash
 cd ../program
-bun check.ts --concise ../types/temporary.tenon
-bun run.ts --concise example.success ../types/temporary.tenon
-bun run.ts --concise example.failure ../types/temporary.tenon
+bun check.ts --concise ../types/temporary.ten
+bun run.ts --concise example.success ../types/temporary.ten
+bun run.ts --concise example.failure ../types/temporary.ten
 bun test chains.test.ts
 bash verify.sh
 ```

@@ -1,0 +1,6 @@
+{"trial":1,"probes":46,"round":1,"failure":{"failedProbe":1,"stderr":"","expected":"cursor 6 and ASCII quotient at byte 5; remainder returned"}}
+{"trial":1,"probes":46,"round":2,"failure":{"failedProbe":1,"stderr":"","expected":"cursor 6 and ASCII quotient at byte 5; remainder returned"}}
+{"trial":2,"probes":46,"round":1,"failure":{"failedProbe":1,"stderr":"","expected":"cursor 6 and ASCII quotient at byte 5; remainder returned"}}
+{"trial":2,"probes":46,"round":2,"failure":null}
+{"trial":3,"probes":46,"round":1,"failure":{"code":"immutable","column":2,"line":34,"message":"assignment requires var","related":{"end":612,"start":611},"span":{"end":701,"start":700}}}
+{"trial":3,"probes":46,"round":2,"failure":null}

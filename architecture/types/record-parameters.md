@@ -35,7 +35,7 @@ pub fn forward(p: read Pair) -> view Pair from p {
 
 ## 提前退出与分支汇合
 
-[库源码](../program/projections/lib.tenon)中两个分支只在 head 的来源上有差别。
+[库源码](../program/projections/lib.ten)中两个分支只在 head 的来源上有差别。
 
 ```tenon
 pub fn route(p: read Pair, flag: Bool) -> view Pair
@@ -45,7 +45,7 @@ pub fn route(p: read Pair, flag: Bool) -> view Pair
 }
 ```
 
-[调用方](../program/projections/app.tenon)反转 make 的实参。q.head 可能借用 a 或 b，而 q.tail 只借用 a。下列程序的两个分支都返回 98，即字节 b。
+[调用方](../program/projections/app.ten)反转 make 的实参。q.head 可能借用 a 或 b，而 q.tail 只借用 a。下列程序的两个分支都返回 98，即字节 b。
 
 ```tenon
 val p = lib.make(b, a)

@@ -1,0 +1,51 @@
+module startup
+import services
+
+fn keep(s: read String) {}
+
+pub errors StartupError = ConfigError | DatabaseError | NetworkError
+
+pub enum AppError { Configuration, Storage, Connection }
+map ConfigError -> AppError { Missing => Configuration, Invalid => Configuration }
+map DatabaseError -> AppError { Offline => Storage, Timeout => Storage }
+map NetworkError -> AppError { Unreachable => Connection, Timeout => Connection }
+
+pub fn detailed(mode: U64) -> Result<U64, StartupError> {
+    val guard = "session"
+    keep(read guard)
+    val config = services.config(mode)?
+    val db = services.database(mode)?
+    val network = services.network(mode)?
+    return ok(config + db + network)
+}
+
+pub fn initialize(mode: U64) -> Result<U64, AppError> {
+    val guard = "session"
+    keep(read guard)
+    val config = services.config(mode)?
+    val db = services.database(mode)?
+    val network = services.network(mode)?
+    return ok(config + db + network)
+}
+
+fn manual(mode: U64) -> Result<U64, AppError> {
+    val guard = "session"
+    keep(read guard)
+    var total = 0
+    match services.config(mode) {
+        ok(value) => { total = total + value }
+        err(error) => { return err(AppError.Configuration) }
+    }
+    match services.database(mode) {
+        ok(value) => { total = total + value }
+        err(error) => { return err(AppError.Storage) }
+    }
+    match services.network(mode) {
+        ok(value) => { total = total + value }
+        err(error) => { return err(AppError.Connection) }
+    }
+    return ok(total)
+}
+
+fn main() -> Result<U64, AppError> { return initialize(4) }
+fn detail() -> Result<U64, StartupError> { return detailed(4) }

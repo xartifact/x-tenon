@@ -8,7 +8,7 @@
 
 Apple M4 Pro，24 GiB，macOS 27.2.1 arm64，Bun 1.4.5。Tenon M2 dev 驱动、Apple clang 21.0.0、SDK 27.3、Go 1.26.3、rustc 与 Cargo 1.100.0。驱动二进制 SHA-256 为 `506569f967488f25238ef3270e74dd7c8d699444f690782b2a7cb1f91d74b396`。
 
-同一个无外部依赖的任务，声明 64 位无符号整数 40，加 2 后通过进程退出码返回 42，再把 40 修改为 39，要求返回 41。运行时清空 PATH，核对退出码和空输出。使用[原 Tenon 样例](../../baseline/demo.tenon)、[Go](demo.go) 和 [Rust](demo.rs)。Cargo 与 rustc 共用同一份 Rust 源码。
+同一个无外部依赖的任务，声明 64 位无符号整数 40，加 2 后通过进程退出码返回 42，再把 40 修改为 39，要求返回 41。运行时清空 PATH，核对退出码和空输出。使用[原 Tenon 样例](../../baseline/demo.ten)、[Go](demo.go) 和 [Rust](demo.rs)。Cargo 与 rustc 共用同一份 Rust 源码。
 
 - 使用各自默认开发命令，Go 默认优化，rustc 直接编译，Cargo dev 带调试及增量开销，Tenon 经 clang 默认生成。编译器已安装，排除其自身构建和工具链安装成本。Rust 直接调用工具链二进制，跳过 rustup 代理。
 - 比较给定输入的可观察结果。Tenon 还生成算术和退出范围保护。其他版本使用各语言默认语义，超界时行为不同。程序只包含常量，可能被折叠。内存数字主要反映进程与运行库。不能据此判断循环吞吐、堆分配、GC、并发、I/O 或真实项目的增量表现。

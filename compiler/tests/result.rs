@@ -1,5 +1,5 @@
 use tenon::{Snapshot, Status};
-const SAMPLE: &str = include_str!("../result/demo.tenon");
+const SAMPLE: &str = include_str!("../result/demo.ten");
 fn check(src: &str) -> tenon::Report {
     Snapshot::new("file".into(), src.into()).check()
 }
@@ -49,7 +49,7 @@ fn acyclic_calls_and_tagged_returns() {
 fn native_tag_payload_and_lazy_control() {
     use std::{fs, process::Command};
     let tmp = tempfile::tempdir().unwrap();
-    let file = tmp.path().join("p.tenon");
+    let file = tmp.path().join("p.ten");
     let out = tmp.path().join("test");
     let run = |src: &str, code: i32, stderr: &str| {
         fs::write(&file, src).unwrap();

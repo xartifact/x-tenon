@@ -1,9 +1,10 @@
 use tenon::{Snapshot, check_files, mir, native};
-const MODEL: &str = include_str!("../methods/model.tenon");
-const CLIENT: &str = include_str!("../methods/client.tenon");
-const INC: &str = include_str!("../methods/inc.tenon");
-const PEEK: &str = include_str!("../methods/peek.tenon");
-const SCALE: &str = include_str!("../methods/scale.tenon");
+const MODEL: &str = include_str!("../methods/model.ten");
+const CLIENT: &str = include_str!("../methods/client.ten");
+const INC: &str = include_str!("../methods/inc.ten");
+const PEEK: &str = include_str!("../methods/peek.ten");
+#[cfg(all(target_os = "macos", target_arch = "aarch64"))]
+const SCALE: &str = include_str!("../methods/scale.ten");
 
 fn check(files: &[&str]) -> tenon::Report {
     let inputs: Vec<_> = files
@@ -168,7 +169,7 @@ mod execution {
         let p = mir::lower(&r.hir.unwrap(), entry).unwrap();
         let dir = tempfile::tempdir().unwrap();
         let out = dir.path().join("run");
-        native::build(&p, "methods/scale.tenon".as_ref(), &out).unwrap();
+        native::build(&p, "methods/scale.ten".as_ref(), &out).unwrap();
         let o = std::process::Command::new(out).output().unwrap();
         assert_eq!(o.status.code(), Some(expected), "{o:?}");
         assert!(o.stderr.is_empty());
@@ -224,4 +225,83 @@ mod execution {
     pub fn start()->U64{return diff(Pair(2,9))}";
         run(&[src], "m.start", 7);
     }
+}
+
+#[test]
+fn extension_details_are_file_scoped_and_deterministic() {
+    let dep = "module lib // 🌲\npub fn step(self: read Bytes) {} fn hidden(self: read Bytes) {} pub fn plain(self: U64) {}";
+    let first = "module client import lib use lib.step";
+    for (client, reason, kind, token) in [
+        (
+            "module client use lib.hidden",
+            "not_imported",
+            "function",
+            "hidden",
+        ),
+        (
+            "module client import lib use lib.step // 🌲\nuse lib.step",
+            "duplicate",
+            "first_use",
+            "step",
+        ),
+        (
+            "module client import lib use lib.hidden",
+            "private",
+            "function",
+            "hidden",
+        ),
+        (
+            "module client import lib use lib.plain",
+            "not_method",
+            "function",
+            "plain",
+        ),
+        (
+            "module client import lib use lib.absent",
+            "missing",
+            "module",
+            "lib",
+        ),
+    ] {
+        let mut units = [
+            Snapshot::new("client.ten".into(), client.into()),
+            Snapshot::new("lib.ten".into(), dep.into()),
+        ];
+        let err = check_files(&units).error.unwrap();
+        units.reverse();
+        assert_eq!(
+            serde_json::to_value(&err).unwrap(),
+            serde_json::to_value(check_files(&units).error.unwrap()).unwrap()
+        );
+        assert_eq!(err.code, "extension_import");
+        assert_eq!(err.message, "expected a unique imported public method");
+        let issue = err.extension.unwrap();
+        assert_eq!(issue.reason, reason);
+        assert_eq!(issue.target, format!("lib.{}", &client[err.span.clone()]));
+        assert!(!issue.constraint.is_empty());
+        let site = issue.evidence.unwrap();
+        assert_eq!(site.kind, kind);
+        if kind == "first_use" {
+            assert_eq!(site.file, "client.ten");
+            assert_eq!(site.span.end, first.len());
+            assert!(site.span.end < err.span.start);
+            assert_eq!(&client[site.span], token);
+        } else {
+            assert_eq!(site.file, "lib.ten");
+            assert_eq!(&dep[site.span], token);
+        }
+    }
+    let missing = reject(&["module client use ghost.step"], "extension_import")
+        .extension
+        .unwrap();
+    assert_eq!(missing.reason, "not_imported");
+    assert!(missing.evidence.is_none());
+    let unrelated = reject(&["module client import ghost use ghost.step"], "import");
+    assert!(unrelated.extension.is_none());
+    assert!(
+        serde_json::to_value(unrelated)
+            .unwrap()
+            .get("extension")
+            .is_none()
+    );
 }

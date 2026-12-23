@@ -1,4 +1,4 @@
-import { revision } from "../../architecture/program/frontend/tasks";
+import { replayPrompt } from "../agent/archive";
 import { prompt } from "./trial";
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -16,12 +16,12 @@ assert.deepEqual(
 );
 const cwd = mkdtempSync(join(tmpdir(), "tenon-edit-"));
 const binary = join(cwd, "demo");
-const canonical = readFileSync("edit/demo.tenon", "utf8");
+const canonical = readFileSync("edit/demo.ten", "utf8");
 const tokens = (s: string) => s.match(/"[^"]*"|\w+|->|\S/g);
 function execute(source: string, expected: number) {
   rmSync(binary, { force: true });
-  writeFileSync(join(cwd, "packet.tenon"), source);
-  const cmd = [cli, "build", "packet.tenon", "--entry", "packet.start", "-o", "demo"];
+  writeFileSync(join(cwd, "packet.ten"), source);
+  const cmd = [cli, "build", "packet.ten", "--entry", "packet.start", "-o", "demo"];
   const result = Bun.spawnSync(cmd, { cwd });
   assert.equal(result.exitCode, 0, result.stdout.toString());
   const run = Bun.spawnSync([binary], { cwd, env: { PATH: "" } });
@@ -33,9 +33,9 @@ try {
   const early = canonical
     .replace("    setByte(edit data, 4, 0)\n", "")
     .replace("    val n", "    setByte(edit data, 4, 0)\n    val n");
-  writeFileSync(join(cwd, "packet.tenon"), early);
+  writeFileSync(join(cwd, "packet.ten"), early);
   const failed = Bun.spawnSync(
-    [cli, "build", "packet.tenon", "--entry", "packet.start", "-o", "demo"],
+    [cli, "build", "packet.ten", "--entry", "packet.start", "-o", "demo"],
     { cwd, env: { PATH: "" } },
   );
   assert.equal(failed.exitCode, 1);
@@ -49,19 +49,19 @@ try {
   );
   console.log(JSON.stringify({ early: diag }));
   for (const row of rows) {
-    assert.deepEqual(row.revision, revision);
+    replayPrompt(row.revision);
     assert(
       row.model === "Small" &&
         row.provider === "x-herald" &&
         row.thinking === "high" &&
         row.loaded &&
-        row.prompt === prompt,
+        row.prompt === replayPrompt(row.revision, prompt),
     );
     const { source } = JSON.parse(row.answer);
     const normalized = source.replace(/(val\s+n\s*=\s*byte\s*\(\s*)read\s+field/, "$1field");
     assert.deepEqual(tokens(normalized), tokens(canonical));
-    writeFileSync(join(cwd, "packet.tenon"), source);
-    const r = Bun.spawnSync([cli, "check", "packet.tenon"], { cwd, env: { PATH: "" } });
+    writeFileSync(join(cwd, "packet.ten"), source);
+    const r = Bun.spawnSync([cli, "check", "packet.ten"], { cwd, env: { PATH: "" } });
     assert.equal(r.exitCode, 0);
     const ops = JSON.parse(r.stdout.toString()).hir.functions[0].values.map((v: any) => v.op);
     const bindings = Object.fromEntries(ops.map((op: any, i: number) => [op.name, i]));

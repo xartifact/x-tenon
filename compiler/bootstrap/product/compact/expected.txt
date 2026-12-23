@@ -1,0 +1,4 @@
+checked=256 failed=79
+require.ceiling sample=12 ranges=12..86
+require.nonzero sample=0 ranges=0..2,255
+require.fixed sample=0 ranges=0..2,12..86,255

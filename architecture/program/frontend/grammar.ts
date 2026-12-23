@@ -1,9 +1,11 @@
+import * as comparisons from "../comparisons";
 import { readFileSync } from "node:fs";
 import { Fault } from "../../syntax/parse";
 
 // Independent recognizer for the checked-in EBNF. There is only one AST
 // builder. The recognizer is also used to distinguish missing syntax support.
-const source = readFileSync(new URL("../../../grammar.ebnf", import.meta.url), "utf8");
+const draft = readFileSync(new URL("../../../grammar.ebnf", import.meta.url), "utf8");
+const source = comparisons.full ? comparisons.candidateGrammar(draft) : draft;
 type Node =
   | { kind: "seq" | "alt" | "many" | "maybe"; items: Node[] }
   | { kind: "literal" | "ref" | "lex"; text: string };
@@ -69,7 +71,7 @@ if (seen.size !== rules.size) throw Error("unreachable EBNF rule");
 export const productionCount = rules.size;
 export function recognize(src: string) {
   const ts = [
-    ...src.matchAll(/\/\/[^\n]*|"[^"\n]*"|->|==|!=|=>|\?\.|\?:|[a-zA-Z_]\w*|\d+|\S/g),
+    ...src.matchAll(comparisons.tokens(/\/\/[^\n]*|"[^"\n]*"|->|==|!=|=>|\?\.|\?:|[a-zA-Z_]\w*|\d+|\S/g)),
   ].filter((t) => !t[0].startsWith("//"));
   const memo = new Map<string, Set<number>>();
   let far = 0;

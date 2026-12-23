@@ -1,0 +1,5 @@
+{"trial":1,"round":1,"suiteSize":27,"failure":null}
+{"trial":2,"round":1,"suiteSize":27,"failure":{"case":17,"source":"module lib pub fn f(self: read Bytes) {}","expected":{"code":0,"out":"use lib.f ","error":""},"actual":{"code":0,"out":"","error":""}}}
+{"trial":2,"round":2,"suiteSize":27,"failure":{"case":17,"source":"module lib pub fn f(self: read Bytes) {}","expected":{"code":0,"out":"use lib.f ","error":""},"actual":{"code":0,"out":"","error":""}}}
+{"trial":3,"round":1,"suiteSize":27,"failure":{"case":6,"source":"module lib fn f(self: read Bytes) {}","expected":{"code":0,"out":"","error":""},"actual":{"code":0,"out":"use lib.f ","error":""}}}
+{"trial":3,"round":2,"suiteSize":27,"failure":{"case":17,"source":"module lib pub fn f(self: read Bytes) {}","expected":{"code":0,"out":"use lib.f ","error":""},"actual":{"code":0,"out":"","error":""}}}

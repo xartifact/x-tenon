@@ -1,0 +1,5 @@
+module app
+
+pub fn start() -> U64 {
+    return 42
+}

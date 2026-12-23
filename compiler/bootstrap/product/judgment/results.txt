@@ -1,0 +1,10 @@
+{"calls": 26, "tokens": 40578, "missing": 0, "modelMs": 82120.78, "valid": 25, "bestSplit": 24, "invalid": ["3/0/r"]}
+{"policy": "fixed", "attempts": 63, "correct": 63, "turns": 189, "failedTurns": 0, "average": 3, "maximum": 5, "cases": [[15, 2.8], [12, 2.25], [18, 3.333], [18, 3.333]], "pathCalls": 0, "pathTokens": 0}
+{"policy": "balanced", "attempts": 63, "correct": 63, "turns": 156, "failedTurns": 0, "average": 2.476, "maximum": 3, "cases": [[15, 2.4], [12, 2], [18, 2.667], [18, 2.667]], "pathCalls": 0, "pathTokens": 0}
+{"policy": "optimal", "attempts": 63, "correct": 63, "turns": 156, "failedTurns": 0, "average": 2.476, "maximum": 3, "cases": [[15, 2.4], [12, 2], [18, 2.667], [18, 2.667]], "pathCalls": 0, "pathTokens": 0}
+{"policy": "agent", "attempts": 63, "correct": 57, "turns": 140, "failedTurns": 0, "average": 2.456, "maximum": 3, "cases": [[15, 2.4], [12, 2], [18, 2.667], [12, 2.667]], "pathCalls": 100, "pathTokens": 161605}
+{"policy": "guarded", "attempts": 63, "correct": 63, "turns": 156, "failedTurns": 0, "average": 2.476, "maximum": 3, "cases": [[15, 2.4], [12, 2], [18, 2.667], [18, 2.667]], "pathCalls": 106, "pathTokens": 170284}
+{"request": "会员运费要下调。不同订单金额都可能是免邮起点，普通用户规则保持原样。", "questions": [["会员订单 20 元的运费是否不超过 0？", true, 2], ["会员订单 10 元的运费是否不超过 0？", true, 1]], "calls": ["0/0/r"]}
+{"request": "高峰期把某个处理环节的限额提高到 12，保持其他环节不变。没有指定目标函数。", "questions": [["打包和分拣合计限额是否不超过 7？", false, 2], ["打包限额是否不超过 3？", false, 1]], "calls": ["1/0/r"]}
+{"request": "把顾客支付的服务费在商家和平台间重分，顾客支付总额不变。平台至少留 2 元。", "questions": [["商家分成是否不超过 4？", true, 3], ["商家分成是否不超过 3？", true, 2], ["商家分成是否不超过 2？", true, 1]], "calls": ["2/0/r", "2/0/r1"]}
+{"request": "调整试用期结束后的每日下载次数，老客户额度不变。宽限天数和新上限都需要确定。", "questions": [["第 15 天的下载上限是否不超过 6？", true, 3], ["第 12 天的下载上限是否不超过 6？", true, 2], ["第 10 天的下载上限是否不超过 6？", true, 1]], "calls": ["3/0/r", "3/0/r1"]}

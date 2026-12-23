@@ -1,5 +1,5 @@
 use tenon::{Snapshot, Status, hir::Op};
-const DEMO: &str = include_str!("../edit/demo.tenon");
+const DEMO: &str = include_str!("../edit/demo.ten");
 fn source(body: &str) -> String {
     format!("module a pub fn f()->U64{{var x=\"abcdefgh\" {body}}}")
 }
@@ -140,7 +140,7 @@ fn ownership_changes_without_payload_copy() {
 fn native_writes_are_bounded_and_isolated() {
     use std::{fs, process::Command};
     let temp = tempfile::tempdir().unwrap();
-    let file = temp.path().join("test.tenon");
+    let file = temp.path().join("test.ten");
     let out = temp.path().join("demo");
     for (body, exit, diag) in [
         (

@@ -1,6 +1,6 @@
 use serde_json::Value;
 use tenon::Snapshot;
-const DEMO: &str = include_str!("../views/demo.tenon");
+const DEMO: &str = include_str!("../views/demo.ten");
 fn check(src: &str) -> Value {
     serde_json::to_value(Snapshot::new("a".into(), src.into()).check()).unwrap()
 }
@@ -88,7 +88,7 @@ fn one_literal_and_no_heap_or_payload_copy() {
 fn native_boundaries_and_data_dependent_indices() {
     use std::{fs, process::Command};
     let tmp = tempfile::tempdir().unwrap();
-    let file = tmp.path().join("in.tenon");
+    let file = tmp.path().join("in.ten");
     let out = tmp.path().join("prog");
     for (body, code, bounds) in [
         ("val v=slice(x,3,3) return 9", 9, false),

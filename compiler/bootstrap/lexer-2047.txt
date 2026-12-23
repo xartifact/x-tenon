@@ -1,0 +1,209 @@
+module lexer
+
+// Validate UTF-8 before publishing any token, including inside comments.
+fn valid(src: read Bytes) -> Bool {
+    var i = 0
+    val n = len(src)
+    while i < n {
+        val b = byte(src, i)
+        i = i + 1
+        if 127 < b {
+            if b < 194 { return false }
+            if 244 < b { return false }
+            var count = 1
+            if 223 < b { count = 2 }
+            if 239 < b { count = 3 }
+            if n - i < count { return false }
+            val second = byte(src, i)
+            if b == 224 { if second < 160 { return false } }
+            if b == 237 { if 159 < second { return false } }
+            if b == 240 { if second < 144 { return false } }
+            if b == 244 { if 143 < second { return false } }
+            while 0 < count {
+                val c = byte(src, i)
+                if c < 128 { return false }
+                if 191 < c { return false }
+                i = i + 1
+                count = count - 1
+            }
+        }
+    }
+    return true
+}
+
+fn width(b: U64) -> U64 {
+    if b < 128 { return 1 }
+    if b < 224 { return 2 }
+    if b < 240 { return 3 }
+    return 4
+}
+
+fn space(src: read Bytes, i: U64) -> Bool {
+    val b = byte(src, i)
+    if b == 32 { return true }
+    if b < 9 { return false }
+    if b < 14 { return true }
+    if b < 128 { return false }
+    val j = i + 1
+    val c = byte(src, j)
+    if b == 194 {
+        if c == 133 { return true }
+        return c == 160
+    }
+    if b < 224 { return false }
+    val k = i + 2
+    val d = byte(src, k)
+    if b == 225 { if c == 154 { return d == 128 } }
+    if b == 226 {
+        if c == 128 {
+            if d < 139 { return true }
+            if d == 168 { return true }
+            if d == 169 { return true }
+            return d == 175
+        }
+        if c == 129 { return d == 159 }
+    }
+    if b == 227 { if c == 128 { return d == 128 } }
+    return false
+}
+
+fn letter(b: U64) -> Bool {
+    if b == 95 { return true }
+    if b < 65 { return false }
+    if b < 91 { return true }
+    if b < 97 { return false }
+    return b < 123
+}
+fn digit(b: U64) -> Bool {
+    if b < 48 { return false }
+    return b < 58
+}
+fn pair(a: U64, b: U64) -> Bool {
+    if a == 45 { return b == 62 }
+    if a == 61 {
+        if b == 61 { return true }
+        return b == 62
+    }
+    if a == 33 { return b == 61 }
+    if a == 63 {
+        if b == 46 { return true }
+        return b == 58
+    }
+    return false
+}
+
+fn tokenEnd(src: read Bytes, start: U64) -> U64 {
+    val n = len(src)
+    val b = byte(src, start)
+    var i = start + 1
+    if b == 34 {
+        while i < n {
+            val c = byte(src, i)
+            if c == 34 { return i + 1 }
+            if c == 10 { return i }
+            if c == 13 { return i }
+            i = i + 1
+        }
+        return n
+    }
+    if letter(b) {
+        while i < n {
+            val c = byte(src, i)
+            if letter(c) == false { if digit(c) == false { return i } }
+            i = i + 1
+        }
+        return n
+    }
+    if digit(b) {
+        while i < n {
+            if digit(byte(src, i)) == false { return i }
+            i = i + 1
+        }
+        return n
+    }
+    if i < n { if pair(b, byte(src, i)) { return i + 1 } }
+    return start + width(b)
+}
+
+fn lineEnd(src: read Bytes, start: U64) -> U64 {
+    var i = start
+    val n = len(src)
+    while i < n {
+        if byte(src, i) == 10 { return i }
+        i = i + 1
+    }
+    return n
+}
+
+fn skip(src: read Bytes, start: U64) -> U64 {
+    var i = start
+    val n = len(src)
+    while i < n {
+        if space(src, i) {
+            i = i + width(byte(src, i))
+        } else {
+            if byte(src, i) != 47 { return i }
+            i = i + 1
+            if i == n { return i - 1 }
+            if byte(src, i) != 47 { return i - 1 }
+            i = lineEnd(src, i)
+        }
+    }
+    return n
+}
+
+// Gap bytes, token bytes, line and scalar advances, then the original spelling.
+// 255 continues a length. A zero token length denotes EOF.
+fn part(n: U64) {
+    var buf = "x"
+    setByte(edit buf, 0, n)
+    stdout(buf)
+}
+fn size(n: U64) {
+    var rest = n
+    while 254 < rest {
+        part(255)
+        rest = rest - 255
+    }
+    part(rest)
+}
+fn emit(src: read Bytes, lastStart: U64, previous: U64, start: U64, end: U64) {
+    var lines = 0
+    var columns = 0
+    var i = lastStart
+    while i < start {
+        val b = byte(src, i)
+        if b == 10 {
+            lines = lines + 1
+            columns = 0
+        } else {
+            columns = columns + 1
+        }
+        i = i + width(b)
+    }
+    size(start - previous)
+    size(end - start)
+    size(lines)
+    size(columns)
+    stdout(slice(src, start, end))
+}
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if valid(src) == false { return 8 }
+    val n = len(src)
+    var i = 0
+    var lastStart = 0
+    while i < n {
+        val at = skip(src, i)
+        if at == n {
+            emit(src, lastStart, i, n, n)
+            return 0
+        }
+        val end = tokenEnd(src, at)
+        emit(src, lastStart, i, at, end)
+        lastStart = at
+        i = end
+    }
+    emit(src, lastStart, n, n, n)
+    return 0
+}

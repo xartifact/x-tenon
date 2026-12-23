@@ -1,6 +1,6 @@
 # Phase 2E · 哪些失败需要写进签名
 
-PROD-034 · US-623 · TASK-1883 / TASK-1884 · [ADR-042 提案](adr-042.md) · [执行样例](program/examples/failure.tenon) · [实验断言](program/failure.test.ts)
+PROD-034 · US-623 · TASK-1883 / TASK-1884 · [ADR-042 提案](adr-042.md) · [执行样例](program/examples/failure.ten) · [实验断言](program/failure.test.ts)
 
 后续实验见[错误组合、映射和接口演进](error-composition.md)。
 
@@ -41,7 +41,7 @@ pub fn checked(id: U64) -> Result<U64, IndexError> {
 
 1. **类型变化**。在传播位置把 StorageError 送到只声明 LookupError 的出口，检查器拒绝。局部恢复后可直接返回 U64。不同模块的同名类型仍受当前全局短名称限制。
 2. **枚举扩展**。对照给 catalog 增加 Timeout，并让编号 2 走新分支。原调用者编译通过，返回值从 2 变成 400。显式 E 固定了错误类型，未固定成员集合。[版本对照工具](program/review.ts) 标记 contract 和 wider_catch。后者只提示核查，不证明业务映射错误。仅比较两版都存在的同名函数及相同类型的捕获范围，无法判断某个成员实际可达，也不追踪重命名或只改变错误产生条件的修改。下一步优先验证按成员穷尽匹配。
-3. **终止与清理**。failure.main 返回 2。failure.broken 在 trusted 内违反实验设定的非零不变量，外层 catch 未恢复。调用未进入 accept，模拟参数槽和 buffer 各释放一次。常规离开、提前返回、Optional 缺失和 Result 传播也有回归。尚未验证清理动作自身失败。建议将显式 finish 的失败返回给调用方，同时失败时保留主要错误和清理诊断，避免覆盖原因。
+3. **终止与清理**。failure.main 返回 2。failure.broken 在 trusted 内违反实验设定的非零不变量，外层 catch 未恢复。调用未进入 accept，模拟参数槽和 buffer 各释放一次。常规离开、提前返回、Optional 缺失和 Result 传播也有回归。[US-658 解释器实验](program/safety/README.md)验证了清理动作自身失败时保留主错误、继续逆序释放和限制次级诊断数量，原生策略仍待验证。建议将显式 finish 的失败返回给调用方，同时失败时保留主要错误和清理诊断，避免覆盖原因。
 4. **可见性**。check.ts 的 errorContract 与 catches 列出声明集合。panicSites 是当前函数的显式终止位置，panicSources 沿调用图反向传播，包含递归。即便某次调用参数安全，也可能列出来源。空列表不能排除算术越界、解释器限额或未知外部代码。额外的图遍历成本未基准测试。
 
 ## 复现
@@ -49,12 +49,12 @@ pub fn checked(id: U64) -> Result<U64, IndexError> {
 在 architecture/program 运行。broken 预期返回非零退出码。验证脚本同时重放先前各阶段。下列命令只创建临时副本。
 
 ```bash
-bun run.ts failure.main examples/failure.tenon
-bun run.ts failure.broken examples/failure.tenon
-bun check.ts examples/failure.tenon
+bun run.ts failure.main examples/failure.ten
+bun run.ts failure.broken examples/failure.ten
+bun check.ts examples/failure.ten
 tmp=$(mktemp -d)
-sed 's/Denied, Offline/Denied, Offline, Timeout/' examples/catalog.tenon > "$tmp/catalog.tenon"
-bun review.ts examples/catalog.tenon "$tmp/catalog.tenon" examples/recovery.tenon
+sed 's/Denied, Offline/Denied, Offline, Timeout/' examples/catalog.ten > "$tmp/catalog.ten"
+bun review.ts examples/catalog.ten "$tmp/catalog.ten" examples/recovery.ten
 bash verify.sh
 ```
 

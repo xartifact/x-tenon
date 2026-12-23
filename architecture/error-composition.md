@@ -8,7 +8,7 @@ PROD-034 · US-624 · TASK-1885 / TASK-1886 · ADR-043 proposed · [拟议条文
 
 ## 一次初始化的两种契约
 
-[三个服务](program/examples/services.tenon)按输入选择成功或六种失败。[启动模块](program/examples/startup.tenon)保留三种实现供对照。下方是候选语法摘录。
+[三个服务](program/examples/services.ten)按输入选择成功或六种失败。[启动模块](program/examples/startup.ten)保留三种实现供对照。下方是候选语法摘录。
 
 ```tenon
 pub errors StartupError = ConfigError | DatabaseError | NetworkError
@@ -20,8 +20,10 @@ map NetworkError -> AppError { Unreachable => Connection, Timeout => Connection 
 ```
 
 ```tenon
+fn keep(s: read String) {}
 pub fn initialize(mode: U64) -> Result<U64, AppError> {
     val guard = "session"
+    keep(read guard)
     val config = services.config(mode)?
     val db = services.database(mode)?
     val network = services.network(mode)?
@@ -31,7 +33,7 @@ pub fn initialize(mode: U64) -> Result<U64, AppError> {
 
 同一段函数体，改用 StartupError 作为返回错误，数据库和网络的 Timeout 保持不同身份。返回 AppError 时分别映射为 Storage 和 Connection。若外部还需要区分超时与离线，就应增加目标成员或保留细分来源。错误分类由 API 所有者决定。为跨模块演示，样例公开了详细类型；实际库若要隐藏依赖，应只发布稳定入口。当前实验前端没有私有类型和包导出控制。
 
-[公共门面](program/examples/facade.tenon)展示另一路径。在内部先组合，再从 StartupError 的六个具名成员直接映射到 PublicError。门面不必重新调用三个服务。两种方案可以择一，样例同时保留是为了实验。
+[公共门面](program/examples/facade.ten)展示另一路径。在内部先组合，再从 StartupError 的六个具名成员直接映射到 PublicError。门面不必重新调用三个服务。两种方案可以择一，样例同时保留是为了实验。
 
 ### 解析顺序和限制
 
@@ -46,10 +48,10 @@ pub fn initialize(mode: U64) -> Result<U64, AppError> {
 
 | 方案 | 共享声明 | 每函数 | 1 个 | 3 个 | 10 个 |
 |---|---:|---:|---:|---:|---:|
-| 逐处 match | 10 | 135 | 145 | 415 | 1360 |
-| 三个手写 try/catch 适配函数 | 142 | 54 | 196 | 304 | 682 |
-| 三条穷尽 map | 49 | 60 | 109 | 229 | 649 |
-| 具名组合，暴露六个来源成员 | 9 | 60 | 69 | 189 | 609 |
+| 逐处 match | 20 | 140 | 160 | 440 | 1420 |
+| 三个手写 try/catch 适配函数 | 152 | 59 | 211 | 329 | 742 |
+| 三条穷尽 map | 59 | 65 | 124 | 254 | 709 |
+| 具名组合，暴露六个来源成员 | 19 | 65 | 84 | 214 | 669 |
 
 [原始计数](program/composition-cost.json)。相对逐处匹配，单函数少 36 个词法单元。十函数相对适配函数只少 33 个。适配函数调用没有 services. 前缀，因而每个函数少 6 个词法单元。在这个模板里，从 16 个函数起适配器源码会更短，这是按线性公式推算。手写适配函数和 match 按整个来源兜底，遇到新成员不会强制复核。集中声明的核心收益是显式覆盖与变化可见。词法单元不等同于模型 token、修复耗时、二进制体积或执行开销。
 
@@ -84,9 +86,9 @@ pub fn initialize(mode: U64) -> Result<U64, AppError> {
 从 architecture/program 目录运行。Rust 探针独立于 Tenon 回归。
 
 ```bash
-bun run.ts startup.detail examples/services.tenon examples/startup.tenon
-bun run.ts startup.main examples/services.tenon examples/startup.tenon
-bun run.ts facade.main examples/services.tenon examples/startup.tenon examples/facade.tenon
+bun run.ts startup.detail examples/services.ten examples/startup.ten
+bun run.ts startup.main examples/services.ten examples/startup.ten
+bun run.ts facade.main examples/services.ten examples/startup.ten examples/facade.ten
 bun composition-cost.ts
 bash verify.sh
 tmp=$(mktemp -d)

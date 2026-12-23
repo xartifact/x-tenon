@@ -1,0 +1,1130 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "profile": true,
+  "summary": {
+    "plain": {
+      "total": 1951.3438755,
+      "edits": 1639.3346665,
+      "first": 286.7749585,
+      "hits": 761.6769790000001,
+      "misses": 711.731479,
+      "peak_retained_bytes": 0,
+      "hit_execute": 118.2295,
+      "hit_build": 73.629,
+      "miss_execute": 85.499,
+      "miss_build": 73.60650000000001
+    },
+    "bound": {
+      "total": 1400.9300205,
+      "edits": 1126.9198545,
+      "first": 287.7365205,
+      "hits": 176.707833,
+      "misses": 750.687312,
+      "peak_retained_bytes": 144928,
+      "hit_execute": 4.2235,
+      "hit_build": 0.0,
+      "miss_execute": 82.951,
+      "miss_build": 87.92099999999999
+    }
+  },
+  "trials": [
+    [
+      {
+        "revision": 1,
+        "bound": {
+          "ms": 1647.208417,
+          "retained": 36224,
+          "count": 1,
+          "build": 97.75,
+          "execute": 77.605
+        },
+        "plain": {
+          "ms": 244.111417,
+          "retained": 0,
+          "count": 0,
+          "build": 71.892,
+          "execute": 76.844
+        }
+      },
+      {
+        "revision": 2,
+        "plain": {
+          "ms": 47.549583,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 48.122458,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 3,
+        "bound": {
+          "ms": 46.622417,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 46.811041,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 4,
+        "plain": {
+          "ms": 290.749417,
+          "retained": 0,
+          "count": 0,
+          "build": 77.175,
+          "execute": 159.096
+        },
+        "bound": {
+          "ms": 63.879458,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.305
+        }
+      },
+      {
+        "revision": 5,
+        "bound": {
+          "ms": 54.415958,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.047
+        },
+        "plain": {
+          "ms": 205.595417,
+          "retained": 0,
+          "count": 0,
+          "build": 71.469,
+          "execute": 84.227
+        }
+      },
+      {
+        "revision": 6,
+        "plain": {
+          "ms": 202.906583,
+          "retained": 0,
+          "count": 0,
+          "build": 71.51,
+          "execute": 78.989
+        },
+        "bound": {
+          "ms": 277.381709,
+          "retained": 72448,
+          "count": 2,
+          "build": 88.382,
+          "execute": 135.17
+        }
+      },
+      {
+        "revision": 7,
+        "bound": {
+          "ms": 224.835666,
+          "retained": 108672,
+          "count": 3,
+          "build": 92.605,
+          "execute": 69.222
+        },
+        "plain": {
+          "ms": 291.769333,
+          "retained": 0,
+          "count": 0,
+          "build": 71.749,
+          "execute": 164.8
+        }
+      },
+      {
+        "revision": 8,
+        "plain": {
+          "ms": 53.7105,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 47.454792,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 9,
+        "bound": {
+          "ms": 221.346416,
+          "retained": 144928,
+          "count": 4,
+          "build": 86.203,
+          "execute": 82.283
+        },
+        "plain": {
+          "ms": 251.3795,
+          "retained": 0,
+          "count": 0,
+          "build": 71.81,
+          "execute": 126.684
+        }
+      },
+      {
+        "revision": 10,
+        "plain": {
+          "ms": 48.816,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 47.063875,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 11,
+        "bound": {
+          "ms": 59.39725,
+          "retained": 144928,
+          "count": 4,
+          "execute": 4.666
+        },
+        "plain": {
+          "ms": 323.514959,
+          "retained": 0,
+          "count": 0,
+          "build": 90.211,
+          "execute": 177.573
+        }
+      },
+      {
+        "revision": 12,
+        "plain": {
+          "ms": 0.459625,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 0.35525,
+          "retained": 144928,
+          "count": 4
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "plain": {
+          "ms": 251.350625,
+          "retained": 0,
+          "count": 0,
+          "build": 74.248,
+          "execute": 81.84
+        },
+        "bound": {
+          "ms": 314.400625,
+          "retained": 36224,
+          "count": 1,
+          "build": 88.857,
+          "execute": 134.626
+        }
+      },
+      {
+        "revision": 2,
+        "bound": {
+          "ms": 55.695375,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 50.6545,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 3,
+        "plain": {
+          "ms": 51.335041,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 49.811125,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 4,
+        "bound": {
+          "ms": 55.4235,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.232
+        },
+        "plain": {
+          "ms": 257.126791,
+          "retained": 0,
+          "count": 0,
+          "build": 81.575,
+          "execute": 112.215
+        }
+      },
+      {
+        "revision": 5,
+        "plain": {
+          "ms": 212.242583,
+          "retained": 0,
+          "count": 0,
+          "build": 74.482,
+          "execute": 81.115
+        },
+        "bound": {
+          "ms": 64.60725,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.603
+        }
+      },
+      {
+        "revision": 6,
+        "bound": {
+          "ms": 243.066375,
+          "retained": 72448,
+          "count": 2,
+          "build": 87.715,
+          "execute": 97.243
+        },
+        "plain": {
+          "ms": 217.644833,
+          "retained": 0,
+          "count": 0,
+          "build": 74.671,
+          "execute": 87.121
+        }
+      },
+      {
+        "revision": 7,
+        "plain": {
+          "ms": 258.372667,
+          "retained": 0,
+          "count": 0,
+          "build": 75.326,
+          "execute": 128.288
+        },
+        "bound": {
+          "ms": 240.700584,
+          "retained": 108672,
+          "count": 3,
+          "build": 88.743,
+          "execute": 93.012
+        }
+      },
+      {
+        "revision": 8,
+        "bound": {
+          "ms": 51.773625,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 47.544708,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 9,
+        "plain": {
+          "ms": 242.456333,
+          "retained": 0,
+          "count": 0,
+          "build": 74.569,
+          "execute": 109.556
+        },
+        "bound": {
+          "ms": 220.392291,
+          "retained": 144928,
+          "count": 4,
+          "build": 87.296,
+          "execute": 77.4
+        }
+      },
+      {
+        "revision": 10,
+        "bound": {
+          "ms": 47.847208,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 47.658708,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 11,
+        "plain": {
+          "ms": 204.0765,
+          "retained": 0,
+          "count": 0,
+          "build": 71.744,
+          "execute": 81.331
+        },
+        "bound": {
+          "ms": 60.2075,
+          "retained": 144928,
+          "count": 4,
+          "execute": 4.881
+        }
+      },
+      {
+        "revision": 12,
+        "bound": {
+          "ms": 0.227916,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 0.259709,
+          "retained": 0,
+          "count": 0
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "bound": {
+          "ms": 247.905875,
+          "retained": 36224,
+          "count": 1,
+          "build": 87.354,
+          "execute": 78.71
+        },
+        "plain": {
+          "ms": 239.988875,
+          "retained": 0,
+          "count": 0,
+          "build": 72.636,
+          "execute": 83.324
+        }
+      },
+      {
+        "revision": 2,
+        "plain": {
+          "ms": 49.728916,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 50.537167,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 3,
+        "bound": {
+          "ms": 49.254333,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 47.847292,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 4,
+        "plain": {
+          "ms": 290.436583,
+          "retained": 0,
+          "count": 0,
+          "build": 74.684,
+          "execute": 161.727
+        },
+        "bound": {
+          "ms": 63.325833,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.101
+        }
+      },
+      {
+        "revision": 5,
+        "bound": {
+          "ms": 55.590625,
+          "retained": 36224,
+          "count": 1,
+          "execute": 3.837
+        },
+        "plain": {
+          "ms": 207.237291,
+          "retained": 0,
+          "count": 0,
+          "build": 71.649,
+          "execute": 84.682
+        }
+      },
+      {
+        "revision": 6,
+        "plain": {
+          "ms": 209.646792,
+          "retained": 0,
+          "count": 0,
+          "build": 71.579,
+          "execute": 83.877
+        },
+        "bound": {
+          "ms": 220.707708,
+          "retained": 72448,
+          "count": 2,
+          "build": 85.425,
+          "execute": 79.81
+        }
+      },
+      {
+        "revision": 7,
+        "bound": {
+          "ms": 309.745125,
+          "retained": 108672,
+          "count": 3,
+          "build": 86.657,
+          "execute": 167.705
+        },
+        "plain": {
+          "ms": 222.399625,
+          "retained": 0,
+          "count": 0,
+          "build": 74.885,
+          "execute": 87.621
+        }
+      },
+      {
+        "revision": 8,
+        "plain": {
+          "ms": 51.0005,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 51.267125,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 9,
+        "bound": {
+          "ms": 228.376917,
+          "retained": 144928,
+          "count": 4,
+          "build": 88.848,
+          "execute": 83.619
+        },
+        "plain": {
+          "ms": 203.514541,
+          "retained": 0,
+          "count": 0,
+          "build": 74.267,
+          "execute": 73.863
+        }
+      },
+      {
+        "revision": 10,
+        "plain": {
+          "ms": 49.60925,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 49.888709,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 11,
+        "bound": {
+          "ms": 63.1695,
+          "retained": 144928,
+          "count": 4,
+          "execute": 5.216
+        },
+        "plain": {
+          "ms": 296.290167,
+          "retained": 0,
+          "count": 0,
+          "build": 77.44,
+          "execute": 160.069
+        }
+      },
+      {
+        "revision": 12,
+        "plain": {
+          "ms": 0.300792,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 0.351542,
+          "retained": 144928,
+          "count": 4
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "plain": {
+          "ms": 327.852167,
+          "retained": 0,
+          "count": 0,
+          "build": 74.436,
+          "execute": 161.353
+        },
+        "bound": {
+          "ms": 257.61375,
+          "retained": 36224,
+          "count": 1,
+          "build": 87.941,
+          "execute": 82.169
+        }
+      },
+      {
+        "revision": 2,
+        "bound": {
+          "ms": 50.52525,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 49.033792,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 3,
+        "plain": {
+          "ms": 46.8745,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 48.28175,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 4,
+        "bound": {
+          "ms": 54.732208,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.215
+        },
+        "plain": {
+          "ms": 206.263125,
+          "retained": 0,
+          "count": 0,
+          "build": 71.994,
+          "execute": 80.328
+        }
+      },
+      {
+        "revision": 5,
+        "plain": {
+          "ms": 285.206625,
+          "retained": 0,
+          "count": 0,
+          "build": 74.132,
+          "execute": 154.907
+        },
+        "bound": {
+          "ms": 64.184334,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.009
+        }
+      },
+      {
+        "revision": 6,
+        "bound": {
+          "ms": 218.95325,
+          "retained": 72448,
+          "count": 2,
+          "build": 87.754,
+          "execute": 79.552
+        },
+        "plain": {
+          "ms": 282.767292,
+          "retained": 0,
+          "count": 0,
+          "build": 72.311,
+          "execute": 157.415
+        }
+      },
+      {
+        "revision": 7,
+        "plain": {
+          "ms": 218.811041,
+          "retained": 0,
+          "count": 0,
+          "build": 80.79,
+          "execute": 71.727
+        },
+        "bound": {
+          "ms": 315.641708,
+          "retained": 108672,
+          "count": 3,
+          "build": 86.806,
+          "execute": 169.872
+        }
+      },
+      {
+        "revision": 8,
+        "bound": {
+          "ms": 56.231375,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 51.455,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 9,
+        "plain": {
+          "ms": 203.410792,
+          "retained": 0,
+          "count": 0,
+          "build": 73.882,
+          "execute": 78.144
+        },
+        "bound": {
+          "ms": 224.617125,
+          "retained": 144928,
+          "count": 4,
+          "build": 90.804,
+          "execute": 79.777
+        }
+      },
+      {
+        "revision": 10,
+        "bound": {
+          "ms": 49.568417,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 48.568166,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 11,
+        "plain": {
+          "ms": 203.830625,
+          "retained": 0,
+          "count": 0,
+          "build": 71.346,
+          "execute": 79.079
+        },
+        "bound": {
+          "ms": 55.821833,
+          "retained": 144928,
+          "count": 4,
+          "execute": 4.296
+        }
+      },
+      {
+        "revision": 12,
+        "bound": {
+          "ms": 0.231791,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 0.225541,
+          "retained": 0,
+          "count": 0
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "bound": {
+          "ms": 337.065833,
+          "retained": 36224,
+          "count": 1,
+          "build": 85.811,
+          "execute": 165.914
+        },
+        "plain": {
+          "ms": 327.061209,
+          "retained": 0,
+          "count": 0,
+          "build": 71.884,
+          "execute": 163.943
+        }
+      },
+      {
+        "revision": 2,
+        "plain": {
+          "ms": 51.489792,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 49.3175,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 3,
+        "bound": {
+          "ms": 48.85675,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 47.334083,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 4,
+        "plain": {
+          "ms": 279.705542,
+          "retained": 0,
+          "count": 0,
+          "build": 73.126,
+          "execute": 153.133
+        },
+        "bound": {
+          "ms": 61.867959,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.035
+        }
+      },
+      {
+        "revision": 5,
+        "bound": {
+          "ms": 54.753125,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.013
+        },
+        "plain": {
+          "ms": 202.732292,
+          "retained": 0,
+          "count": 0,
+          "build": 72.324,
+          "execute": 78.272
+        }
+      },
+      {
+        "revision": 6,
+        "plain": {
+          "ms": 247.753333,
+          "retained": 0,
+          "count": 0,
+          "build": 72.477,
+          "execute": 122.812
+        },
+        "bound": {
+          "ms": 219.374291,
+          "retained": 72448,
+          "count": 2,
+          "build": 87.169,
+          "execute": 77.672
+        }
+      },
+      {
+        "revision": 7,
+        "bound": {
+          "ms": 302.967917,
+          "retained": 108672,
+          "count": 3,
+          "build": 88.088,
+          "execute": 158.563
+        },
+        "plain": {
+          "ms": 206.2175,
+          "retained": 0,
+          "count": 0,
+          "build": 72.259,
+          "execute": 77.008
+        }
+      },
+      {
+        "revision": 8,
+        "plain": {
+          "ms": 48.233875,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 48.010167,
+          "retained": 108672,
+          "count": 3
+        }
+      },
+      {
+        "revision": 9,
+        "bound": {
+          "ms": 220.202666,
+          "retained": 144928,
+          "count": 4,
+          "build": 89.874,
+          "execute": 78.088
+        },
+        "plain": {
+          "ms": 211.882542,
+          "retained": 0,
+          "count": 0,
+          "build": 75.522,
+          "execute": 79.679
+        }
+      },
+      {
+        "revision": 10,
+        "plain": {
+          "ms": 54.068917,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 52.977458,
+          "retained": 144928,
+          "count": 4
+        }
+      },
+      {
+        "revision": 11,
+        "bound": {
+          "ms": 59.101916,
+          "retained": 144928,
+          "count": 4,
+          "execute": 5.285
+        },
+        "plain": {
+          "ms": 301.5405,
+          "retained": 0,
+          "count": 0,
+          "build": 74.401,
+          "execute": 170.727
+        }
+      },
+      {
+        "revision": 12,
+        "plain": {
+          "ms": 0.3695,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 0.304292,
+          "retained": 144928,
+          "count": 4
+        }
+      }
+    ],
+    [
+      {
+        "revision": 1,
+        "plain": {
+          "ms": 322.199292,
+          "retained": 0,
+          "count": 0,
+          "build": 74.24,
+          "execute": 153.002
+        },
+        "bound": {
+          "ms": 261.072416,
+          "retained": 36224,
+          "count": 1,
+          "build": 89.164,
+          "execute": 80.105
+        }
+      },
+      {
+        "revision": 2,
+        "bound": {
+          "ms": 47.753959,
+          "retained": 36224,
+          "count": 1
+        },
+        "plain": {
+          "ms": 52.794458,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 3,
+        "plain": {
+          "ms": 46.983917,
+          "retained": 0,
+          "count": 0
+        },
+        "bound": {
+          "ms": 46.533333,
+          "retained": 36224,
+          "count": 1
+        }
+      },
+      {
+        "revision": 4,
+        "bound": {
+          "ms": 54.491834,
+          "retained": 36224,
+          "count": 1,
+          "execute": 4.047
+        },
+        "plain": {
+          "ms": 249.354166,
+          "retained": 0,
+          "count": 0,
+          "build": 72.872,
+          "execute": 124.244
+        }
+      },
+      {
+        "revision": 5,
+        "plain": {
+          "ms": 274.871333,
+          "retained": 0,
+          "count": 0,
+          "build": 74.522,
+          "execute": 144.889
+        },
+        "bound": {
+          "ms": 58.017667,
+          "retained": 36224,
+          "count": 1,
+          "execute": 3.763
+        }
+      },
+      {
+        "revision": 6,
+        "bound": {
+          "ms": 221.628958,
+          "retained": 72448,
+          "count": 2,
+          "build": 86.677,
+          "execute": 81.191
+        },
+        "plain": {
+          "ms": 297.822833,
+          "retained": 0,
+          "count": 0,
+          "build": 73.314,
+          "execute": 167.578
+        }
+      },
+      {
+        "revision": 7,
+        "plain": {
+          "ms": 216.947166,
+          "retained": 0,
+          "count": 0,
+          "build": 73.331,
+          "execute": 83.126
+        },
+        "bound": {
+          "ms": 307.452209,
+          "retained": 108672,
+          "count": 3,
+          "build": 94.804,
+          "execute": 157.757
+        }
+      },
+      {
+        "revision": 8,
+        "bound": {
+          "ms": 54.918083,
+          "retained": 108672,
+          "count": 3
+        },
+        "plain": {
+          "ms": 55.573958,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 9,
+        "plain": {
+          "ms": 212.58025,
+          "retained": 0,
+          "count": 0,
+          "build": 76.373,
+          "execute": 81.48
+        },
+        "bound": {
+          "ms": 233.764917,
+          "retained": 144928,
+          "count": 4,
+          "build": 89.638,
+          "execute": 88.006
+        }
+      },
+      {
+        "revision": 10,
+        "bound": {
+          "ms": 49.881583,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 48.677,
+          "retained": 0,
+          "count": 0
+        }
+      },
+      {
+        "revision": 11,
+        "plain": {
+          "ms": 215.150125,
+          "retained": 0,
+          "count": 0,
+          "build": 70.94,
+          "execute": 87.271
+        },
+        "bound": {
+          "ms": 61.967417,
+          "retained": 144928,
+          "count": 4,
+          "execute": 4.418
+        }
+      },
+      {
+        "revision": 12,
+        "bound": {
+          "ms": 0.224291,
+          "retained": 144928,
+          "count": 4
+        },
+        "plain": {
+          "ms": 0.388042,
+          "retained": 0,
+          "count": 0
+        }
+      }
+    ]
+  ]
+}

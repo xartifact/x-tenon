@@ -80,7 +80,7 @@ bun pi/score.ts "$out/results.jsonl"
 项目开发时也可独立加载技能。以下用法会把选定文件作为上下文交给当前 pi 服务。
 
 ```bash
-pi --skill pi/legacy/tenon/SKILL.md -p @../types/concise.tenon '/skill:tenon Review the supplied module using the default-read profile.'
+pi --skill pi/legacy/tenon/SKILL.md -p @../types/concise.ten '/skill:tenon Review the supplied module using the default-read profile.'
 ```
 
 生成结果还经过独立的升级回归。对每条通过的 read 回答分别把 self 签名替换成 edit、take，保留可变且拥有的原始 String，要求两次检查都报 receiver_mode。upgradesRejected 统计的是检查器拦截的次数，不能当成模型的升级审查得分。

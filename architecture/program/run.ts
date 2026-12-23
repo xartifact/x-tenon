@@ -1,3 +1,4 @@
+import * as comparisons from "./comparisons";
 import { key as witnessKey, select, type Witness } from "./protocol";
 import { describe, withContext, type Diagnostic } from "./diagnostic";
 import { compile } from "./check";
@@ -59,6 +60,11 @@ export function run(
   if (!built.accepted) return { ok: false, phase: "check", error: built.error };
   return execute(built, files, entry, [], fuel, diagnose);
 }
+// Host experiment only. The hook receives no resource value and cannot
+// transfer ownership back to the program.
+export type Finalize = (id: number) => "ok" | "failed";
+type CleanupIssue = { code: "cleanup_failed" | "cleanup_threw"; id: number };
+
 // Keep compiled bindings and witnesses across scalar calls from a branch plan.
 export function execute(
   built: Extract<ReturnType<typeof compile>, { accepted: true }>,
@@ -67,6 +73,7 @@ export function execute(
   inputs: bigint[],
   fuel = 100000,
   diagnose = false,
+  finalize?: Finalize,
 ) {
   const { functions, facts, registry } = built.plan;
   function errorCode(variant: string) {
@@ -109,10 +116,26 @@ export function execute(
     location = { file, at };
     if (++steps > fuel) throw new Fault("fuel", at, "execution step limit");
   };
+  let issues: CleanupIssue[] | undefined;
+  let omitted = 0;
+  function finish(id: number) {
+    let code: CleanupIssue["code"];
+    try {
+      if (finalize!(id) === "ok") return;
+      code = "cleanup_failed";
+    } catch {
+      // Never export host exception text, and keep draining the scope.
+      code = "cleanup_threw";
+    }
+    issues ??= [];
+    if (issues.length < 4) issues.push({ code, id });
+    else omitted++;
+  }
   function release(v: Value, fn: string, place: string) {
     if (v instanceof Resource) {
       if (!live.delete(v)) throw Error("duplicate release");
       events.push({ action: "drop", fn, id: v.id, place });
+      if (finalize) finish(v.id);
     } else if (v instanceof Failure) {
       for (let i = v.values.length - 1; i >= 0; i--) release(v.values[i], fn, place);
     } else if (v && typeof v === "object" && "tag" in v && v.tag === "err" && v.value !== undefined)
@@ -225,6 +248,7 @@ export function execute(
       if (op) {
         const a = evaluate(args[0]) as bigint,
           b = evaluate(args[1]) as bigint;
+        if (comparisons.full && comparisons.operators.includes(op)) return comparisons.compare(op, a, b);
         if (op === "==") return a === b;
         if (op === "<") return a < b;
         const n = op === "+" ? a + b : a - b;
@@ -365,12 +389,17 @@ export function execute(
     const diagnostic = failure?.value instanceof Failure ? failure.value.diagnostic : undefined;
     const value = output(result);
     release(result, entry, "result");
+    if (issues && !failure) {
+      const [error, ...secondary] = issues;
+      return { ok: false, phase: "cleanup", error, cleanup: { secondary, omitted }, events };
+    }
     return {
       ok: true,
       entry,
       type: start.fn.out,
       value,
       ...(diagnose ? { outcome: failure ? "failure" : "value", diagnostic } : {}),
+      ...(issues ? { cleanup: { secondary: issues, omitted } } : {}),
       steps,
       iterations,
       ...(conversions.length ? { conversions } : {}),
@@ -379,7 +408,7 @@ export function execute(
   } catch (e) {
     if (!(e instanceof Fault)) throw e;
     const file = location.file;
-    return { ok: false, phase: "run", error: { file, ...e.report(files[file]) }, events };
+    return { ok: false, phase: "run", error: { file, ...e.report(files[file]) }, ...(issues ? { cleanup: { secondary: issues, omitted } } : {}), events };
   } finally {
     if (live.size) throw Error("unreleased resource");
   }

@@ -1,0 +1,12 @@
+module sum
+fn accumulate(limit: U64, stop: U64) -> U64 {
+    var i = 0
+    var total = 0
+    while i < limit {
+        i = i + 1
+        if i == stop { return total }
+        total = total + i
+    }
+    return total
+}
+pub fn start() -> U64 { return accumulate(10, 0) }

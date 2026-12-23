@@ -46,7 +46,7 @@
 
 | 路径 | 实现 | 主表构建命令 |
 |---|---|---|
-| [Tenon](../demo.tenon) | Result 和可选标量，问号传播与惰性回退 | tenon build demo.tenon --entry packet.start -o demo |
+| [Tenon](../demo.ten) | Result 和可选标量，问号传播与惰性回退 | tenon build demo.ten --entry packet.start -o demo |
 | [Go](../demo.go) | 值、存在标记和失败标记 | go build -o demo demo.go |
 | [Rust 单文件](../demo.rs) | Result、Option 和问号传播 | rustc --edition=2024 demo.rs -o demo |
 | [Rust 项目](../demo.rs) | 同一份源码，最小无依赖包 | cargo build --offline --quiet |

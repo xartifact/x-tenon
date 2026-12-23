@@ -1,0 +1,18 @@
+{"variant":"base","fullPrompt":false,"trial":1,"bytes":232,"failure":null}
+{"variant":"base","fullPrompt":true,"trial":1,"bytes":180,"failure":{"code":"grammar","column":9,"line":7,"message":"expected {","span":{"end":148,"start":147}}}
+{"variant":"base","fullPrompt":true,"trial":2,"bytes":203,"failure":{"code":"grammar","column":11,"line":8,"message":"expected {","span":{"end":138,"start":137}}}
+{"variant":"base","fullPrompt":false,"trial":2,"bytes":220,"failure":null}
+{"variant":"base","fullPrompt":false,"trial":3,"bytes":303,"failure":null}
+{"variant":"base","fullPrompt":true,"trial":3,"bytes":261,"failure":{"code":"grammar","column":10,"line":4,"message":"expected {","span":{"end":88,"start":87}}}
+{"variant":"hints","fullPrompt":false,"trial":1,"bytes":232,"failure":null}
+{"variant":"hints","fullPrompt":true,"trial":1,"bytes":180,"failure":{"code":"grammar","column":9,"line":7,"message":"unsupported comparison >=. Evaluate operands once left-to-right into a and b on each test, including each loop iteration. Use val outside = a < b then test outside == false","span":{"end":149,"start":147}}}
+{"variant":"hints","fullPrompt":true,"trial":2,"bytes":203,"failure":{"code":"grammar","column":11,"line":8,"message":"unsupported comparison >=. Evaluate operands once left-to-right into a and b on each test, including each loop iteration. Use val outside = a < b then test outside == false","span":{"end":139,"start":137}}}
+{"variant":"hints","fullPrompt":false,"trial":2,"bytes":220,"failure":null}
+{"variant":"hints","fullPrompt":false,"trial":3,"bytes":303,"failure":null}
+{"variant":"hints","fullPrompt":true,"trial":3,"bytes":261,"failure":{"code":"grammar","column":10,"line":4,"message":"unsupported comparison >. Evaluate operands once left-to-right into a and b on each test, including each loop iteration. Use b < a","span":{"end":88,"start":87}}}
+{"variant":"full","fullPrompt":false,"trial":1,"bytes":232,"failure":null}
+{"variant":"full","fullPrompt":true,"trial":1,"bytes":180,"failure":null}
+{"variant":"full","fullPrompt":true,"trial":2,"bytes":203,"failure":null}
+{"variant":"full","fullPrompt":false,"trial":2,"bytes":220,"failure":null}
+{"variant":"full","fullPrompt":false,"trial":3,"bytes":303,"failure":null}
+{"variant":"full","fullPrompt":true,"trial":3,"bytes":261,"failure":null}

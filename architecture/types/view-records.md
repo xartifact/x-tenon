@@ -6,7 +6,7 @@
 
 ## 可运行的例子
 
-[库](../program/records/lib.tenon)返回两个借用切片。字段按声明顺序构造，from 按字段名匹配。这里的 Bytes 在 view struct 内只能表示只读借用。
+[库](../program/records/lib.ten)返回两个借用切片。字段按声明顺序构造，from 按字段名匹配。这里的 Bytes 在 view struct 内只能表示只读借用。
 
 ```tenon
 pub view struct Pair { head: Bytes, tail: Bytes }
@@ -17,7 +17,7 @@ pub fn make(x: read Bytes, y: read Bytes) -> view Pair
 }
 ```
 
-[调用方](../program/records/app.tenon)反转实参，故 head 借用 b，tail 借用 a。
+[调用方](../program/records/app.ten)反转实参，故 head 借用 b，tail 借用 a。
 
 ```tenon
 val a = "abcd"

@@ -1,0 +1,135 @@
+{
+  "approvalId": "78a43fbd4be6b8db3286ae9580d3b708b84b6318a23367b58a6f667bebb8554a",
+  "changes": [
+    {
+      "after": "2140387856e1681af4fa0de427a3ce1a0ae4282e04fd6b2ce6fd401c2ce8f982",
+      "before": "26bb60a72d6edc8ae9fb3d57d4f766b8613c937c76c54d72556762e3bd1b1d28",
+      "diff": [
+        "--- main\n",
+        "+++ main\n",
+        "@@ -1 +1 @@\n",
+        "-module app import shop import fees pub fn start()->U64{return shop.price(4) + fees.price(9)}",
+        "+module app import shop import fees pub fn start()->U64{return fees.listedTotal(4) + fees.price(9)}"
+      ],
+      "file": "main"
+    },
+    {
+      "after": "e175e8016131a3e4346fa9ff4214782d11a2f076d415b02e411470853f853896",
+      "before": "0c78f5c2fd4ea7f2b31f7125f416ee3ca84ce3fc08615c0cec004324abd89651",
+      "diff": [
+        "--- store\n",
+        "+++ store\n",
+        "@@ -1 +1 @@\n",
+        "-module shop pub fn price(n: U64)->U64{return n + 6} fn idle()->U64{return 1}",
+        "+module shop  fn idle()->U64{return 1}"
+      ],
+      "file": "store"
+    },
+    {
+      "after": "f5ade9ca159ce5a4c499bf8f75f65e6f3be365001cdaa0d360f41127c5382eaa",
+      "before": "3b6d4cd51c81ec061ab652b0c6e42db62c2bfbec817652d326909ce81e580ea1",
+      "diff": [
+        "--- rates\n",
+        "+++ rates\n",
+        "@@ -1 +1,2 @@\n",
+        "-module fees pub fn other()->U64{return 2} pub fn price(n: U64)->U64{return n + 1}",
+        "+module fees pub fn other()->U64{return 2} pub fn price(n: U64)->U64{return n + 1}\n",
+        "+pub fn listedTotal(n: U64)->U64{return n + 6}\n"
+      ],
+      "file": "rates"
+    }
+  ],
+  "coldC": [
+    "bad063a8dea25a3a5dbc934bfad6635b4c11b580b9b655543897f118d3976843",
+    "c925c4a719d43815eefe35e9c327590508a4fceede8c6c377213bb883ed693b8"
+  ],
+  "coldMatchesOverlay": true,
+  "compiler": "6c111216abf960b287eec0b0d665adecabf209510b676fd74ecd47d77bbef222",
+  "entry": "app.start",
+  "files": [
+    [
+      "main",
+      "26bb60a72d6edc8ae9fb3d57d4f766b8613c937c76c54d72556762e3bd1b1d28"
+    ],
+    [
+      "store",
+      "0c78f5c2fd4ea7f2b31f7125f416ee3ca84ce3fc08615c0cec004324abd89651"
+    ],
+    [
+      "rates",
+      "3b6d4cd51c81ec061ab652b0c6e42db62c2bfbec817652d326909ce81e580ea1"
+    ]
+  ],
+  "intent": {
+    "candidate": {
+      "declaration": 119,
+      "error": null,
+      "result": "954af7c3b9190c9cab7adc61b95518d541846a318fe68ad7f3ab290834d5c2c7",
+      "snapshot": "1326dbd610816c46b87bdc525399dd79c8b723a799e41b529622bf1ed8218407",
+      "steps": [
+        {
+          "op": "rename",
+          "value": "listedTotal"
+        },
+        {
+          "op": "move",
+          "value": "fees"
+        }
+      ],
+      "target": "shop.price"
+    },
+    "destination": "fees.listedTotal",
+    "fields": {
+      "module": [
+        49,
+        53
+      ],
+      "name": [
+        25,
+        36
+      ],
+      "original": [
+        4,
+        14
+      ]
+    },
+    "original": "shop.price"
+  },
+  "nonce": "6672a579735ab8774e09dde26f9a103b",
+  "operations": [
+    {
+      "args": [
+        "listedTotal"
+      ],
+      "op": "rename",
+      "target": "shop.price"
+    },
+    {
+      "args": [
+        "fees"
+      ],
+      "op": "move",
+      "target": "shop.price"
+    }
+  ],
+  "request": "将 shop.price 改名为 listedTotal，再移到 fees。",
+  "requiresApproval": true,
+  "sample": [
+    [
+      20,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      20,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  ],
+  "sampleEqual": true,
+  "schema": "tenon.preview/0.2",
+  "snapshots": [
+    "1326dbd610816c46b87bdc525399dd79c8b723a799e41b529622bf1ed8218407",
+    "954af7c3b9190c9cab7adc61b95518d541846a318fe68ad7f3ab290834d5c2c7"
+  ]
+}

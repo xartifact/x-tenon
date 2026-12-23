@@ -1,0 +1,450 @@
+module certify
+import facts
+import lexer
+import tree
+import header
+import exports
+import links
+
+// Independent recognizer for the actual edits accepted by the host. Never
+// invoke the planner. A replacement must consume its complete payload.
+fn has(src: read Bytes, at: U64, text: read Bytes) -> Bool {
+    if len(src) < at + len(text) { return false }
+    return header.equal(slice(src, at, at + len(text)), text)
+}
+
+fn extracted(src: read Bytes, file: U64, name: U64, stop: U64, helper: read Bytes, edits: read Bytes) -> Bool {
+    if len(edits) < 12 { return false }
+    if tree.get(edits, 8) + 12 != len(edits) { return false }
+    if tree.get(edits, 4) != file + stop { return false }
+    val body = header.next(src, exports.signature(src, name))
+    val ret = "return"
+    var begin = body
+    if header.matches(src, body, ret) { begin = header.next(src, body) }
+    if file + begin != tree.get(edits, 0) { return false }
+    val param = header.next(src, header.next(src, name))
+    val id = slice(src, param, header.wordEnd(src, param))
+    // Normalize the wrapper to a single return of helper(original parameter).
+    var p = 12
+    if begin == body {
+        val prefix = "return "
+        if has(edits, p, prefix) == false { return false }
+        p = p + len(prefix)
+    }
+    if has(edits, p, helper) == false { return false }
+    p = p + len(helper)
+    if len(edits) < p + len(id) + 8 { return false }
+    if byte(edits, p) != 40 { return false }
+    if has(edits, p + 1, id) == false { return false }
+    p = p + 1 + len(id)
+    val end = ") }"
+    if has(edits, p, end) == false { return false }
+    if byte(edits, p + 3) != 10 { return false }
+    val keyword = "fn "
+    if has(edits, p + 4, keyword) == false { return false }
+    p = p + 7
+    if has(edits, p, helper) == false { return false }
+    // The private declaration inherits the original signature AND body.
+    return header.equal(slice(edits, p + len(helper), len(edits)), slice(src, header.wordEnd(src, name), stop))
+}
+
+// Index the accepted stream by original byte. Offsets are one-based in
+// the table so a missing or duplicate range can never match an insertion.
+fn key(at: U64) -> U64 {
+    val pair = at + at
+    return pair + pair
+}
+
+fn inventory(edits: read Bytes, table: edit Bytes) -> U64 {
+    var p = 0
+    var count = 0
+    while p < len(edits) {
+        if len(edits) < p + 12 { return 0 }
+        val k = key(tree.get(edits, p))
+        if len(table) < k + 4 { return 0 }
+        if tree.get(table, k) != 0 { return 0 }
+        tree.put(edit table, k, p + 1)
+        p = p + 12 + tree.get(edits, p + 8)
+        count = count + 1
+    }
+    if p != len(edits) { return 0 }
+    return count
+}
+
+fn payload(table: read Bytes, edits: read Bytes, lo: U64, hi: U64, size: U64) -> U64 {
+    val p = tree.get(table, key(lo))
+    if p == 0 { return 0 }
+    if tree.get(edits, p + 3) != hi { return 0 }
+    if tree.get(edits, p + 7) != size { return 0 }
+    return p + 11
+}
+
+fn relocation(pack: read Bytes, src: read Bytes, file: U64, name: U64, stop: U64, dest: read Bytes, table: read Bytes, edits: read Bytes) -> Bool {
+    // The exact declaration must disappear and reappear intact. No free
+    // function references are allowed in a relocated body (facts.closure).
+    val builtins = "arg read len slice zeros stdout stderr byte setByte moveBytes"
+    if header.contains(builtins, slice(src, name, header.wordEnd(src, name))) { return false }
+    var cursor = exports.bodyStart(src)
+    var previous = cursor
+    var prior = cursor
+    while cursor < name {
+        prior = previous
+        previous = cursor
+        cursor = header.next(src, cursor)
+    }
+    val visible = "pub"
+    if header.matches(src, prior, visible) == false { return false }
+    if header.next(src, header.next(src, prior)) != name { return false }
+    if payload(table, edits, file + prior, file + stop, 0) == 0 { return false }
+    var at = 0
+    while at < len(pack) {
+        val end = at + 4 + tree.get(pack, at)
+        val other = slice(pack, at + 4, end)
+        val mod = header.next(other, lexer.skip(other, 0))
+        if header.matches(other, mod, dest) {
+            if at + 4 == file { return false }
+            val p = payload(table, edits, end, end, stop - prior + 2)
+            if p == 0 { return false }
+            if byte(edits, p) != 10 { return false }
+            if byte(edits, p + 1 + stop - prior) != 10 { return false }
+            return has(edits, p + 1, slice(src, prior, stop))
+        }
+        at = end
+    }
+    return false
+}
+
+fn extension(at: U64, value: read Bytes, table: read Bytes, edits: read Bytes, formal: Bool) -> Bool {
+    val comma = ", "
+    val suffix = ": U64"
+    var size = len(value) + len(comma)
+    if formal { size = size + len(suffix) }
+    val p = payload(table, edits, at, at, size)
+    if p == 0 { return false }
+    if has(edits, p, comma) == false { return false }
+    if has(edits, p + 2, value) == false { return false }
+    if formal { return has(edits, p + 2 + len(value), suffix) }
+    return true
+}
+
+fn caller(pack: read Bytes, file: U64, site: U64, old: read Bytes, value: read Bytes, num: read Bytes, table: read Bytes, edits: read Bytes, moving: Bool) -> Bool {
+    val src = slice(pack, file, file + tree.get(pack, file - 4))
+    if moving {
+        if site < len(old) + 1 { return false }
+        val start = site - len(old) - 1
+        if byte(src, site - 1) != 46 { return false }
+        if has(src, start, old) == false { return false }
+        val p = payload(table, edits, file + start, file + site - 1, len(value))
+        if p == 0 { return false }
+        return has(edits, p, value)
+    }
+    val argAt = header.next(src, header.next(src, site))
+    val close = ")"
+    if header.matches(src, header.next(src, argAt), close) == false { return false }
+    return extension(file + header.wordEnd(src, argAt), num, table, edits, false)
+}
+
+fn migration(pack: read Bytes, src: read Bytes, file: U64, name: U64, stop: U64, ty: U64, moving: Bool, value: read Bytes, num: read Bytes, edits: read Bytes, edges: read Bytes) -> U64 {
+    var table = zeros(key(len(pack)) + 4)
+    val count = inventory(edits, edit table)
+    if count == 0 { return 0 }
+    var required = 1
+    if moving {
+        if relocation(pack, src, file, name, stop, value, table, edits) == false { return 0 }
+        required = 2
+    } else {
+        if len(num) == 0 { return 0 }
+        if 19 < len(num) { return 0 }
+        var digit = 0
+        while digit < len(num) {
+            if byte(num, digit) < 48 { return 0 }
+            if 57 < byte(num, digit) { return 0 }
+            digit = digit + 1
+        }
+        if extension(file + header.wordEnd(src, ty), value, table, edits, true) == false { return 0 }
+    }
+    val mod = header.next(src, lexer.skip(src, 0))
+    val old = slice(src, mod, header.wordEnd(src, mod))
+    var n = 0
+    var i = 0
+    while i < len(edges) {
+        if len(edges) < i + 17 { return 0 }
+        if byte(edges, i) == 0 {
+            if tree.get(edges, i + 9) == file {
+                if tree.get(edges, i + 13) == name {
+                    if caller(pack, tree.get(edges, i + 1), tree.get(edges, i + 5), old, value, num, table, edits, moving) == false { return 0 }
+                    n = n + 1
+                }
+            }
+        }
+        i = i + 17
+    }
+    if n + required != count { return 0 }
+    return n + 1
+}
+
+fn verify(pack: read Bytes, index: read Bytes, slot: U64, op: read Bytes, value: read Bytes, num: read Bytes, edits: read Bytes, edges: read Bytes, row: edit Bytes) -> U64 {
+    val target = tree.get(index, slot + 4)
+    val file = tree.get(index, slot)
+    val src = slice(pack, file, file + tree.get(pack, file - 4))
+    val name = target - file
+    val entry = "start"
+    if header.matches(src, name, entry) { return 26 }
+    val move = "--move"
+    val moving = header.equal(op, move)
+    var stop = tree.get(row, 13)
+    if stop == 0 { stop = facts.closure(pack, index, tree.get(row, 5), target, moving, edit row) }
+    if stop == 0 { return 26 }
+    val checked = tree.get(row, 9)
+    val param = header.next(src, header.next(src, name))
+    val ty = facts.inputEnd(src, param)
+    val buffer = "Bytes"
+    var access = 1
+    if header.matches(src, ty, buffer) { access = 2 }
+    val extraction = "--extract"
+    var sites = 0
+    if header.equal(op, extraction) {
+        if extracted(src, file, name, stop, value, edits) == false { return 26 }
+    } else {
+        if byte(index, slot + 12) == 0 { return 26 }
+        if moving == false {
+            val add = "--add-param"
+            if header.equal(op, add) == false { return 26 }
+        }
+        val result = migration(pack, src, file, name, stop, ty, moving, value, num, edits, edges)
+        if result == 0 { return 26 }
+        sites = result - 1
+    }
+    val sent = links.emit(edit row, 64, checked, access, sites, stop)
+    return 0
+}
+
+// Header: target, raw pack length, edit length, matched stop and count. Edges are the
+// original resolved declaration/call inventory, independent of plan output.
+pub fn check(data: read Bytes, op: read Bytes, value: read Bytes, num: read Bytes) -> U64 {
+    val reserved = "start arg read len slice zeros stdout stderr byte setByte moveBytes"
+    if header.identifier(value, 0) == false { return 26 }
+    if header.wordEnd(value, 0) != len(value) { return 26 }
+    if header.contains(reserved, value) { return 26 }
+    val target = tree.get(data, 0)
+    val split = 20 + tree.get(data, 4)
+    val tail = split + tree.get(data, 8)
+    if len(data) < tail { return 26 }
+    val pack = slice(data, 20, split)
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val code = links.prepare(pack, edit index, edit row)
+    if code != 0 { return 26 }
+    val end = tree.get(row, 1)
+    tree.put(edit row, 13, tree.get(data, 12))
+    tree.put(edit row, 9, tree.get(data, 16))
+    var slot = 1
+    while slot < end {
+        if tree.get(index, slot + 4) == target {
+            return verify(pack, slice(index, 0, end), slot, op, value, num, slice(data, split, tail), slice(data, tail, len(data)), edit row)
+        }
+        slot = slot + 13
+    }
+    return 26
+}
+
+// Independent of query.plan. Only horizontal whitespace is transparent in
+// a permuted slot. Calls, arithmetic, access modes and strings cannot cross.
+fn gap(src: read Bytes, at: U64) -> U64 {
+    var p = at
+    while p < len(src) {
+        if byte(src, p) != 32 { if byte(src, p) != 9 { return p } }
+        p = p + 1
+    }
+    return p
+}
+
+fn atomEnd(src: read Bytes, at: U64) -> U64 {
+    if at == len(src) { return at }
+    val c = byte(src, at)
+    if c < 48 { return at }
+    if 57 < c { if c < 65 { return at } }
+    if 90 < c { if c < 97 { if c != 95 { return at } } }
+    if 122 < c { return at }
+    return header.wordEnd(src, at)
+}
+
+fn simple(part: read Bytes, formal: Bool) -> Bool {
+    val end = atomEnd(part, 0)
+    if end == 0 { return false }
+    if formal == false { if end == len(part) { return true } }
+    val p = gap(part, end)
+    if p == len(part) { return false }
+    if formal {
+        if byte(part, p) != 58 { return false }
+        val ty = slice(part, gap(part, p + 1), len(part))
+        val scalar = "U64 Bool"
+        if len(ty) == 0 { return false }
+        return header.contains(scalar, ty)
+    }
+    val equal = "=="
+    if has(part, p, equal) == false { return false }
+    val rhs = gap(part, p + 2)
+    if rhs == len(part) { return false }
+    return atomEnd(part, rhs) == len(part)
+}
+
+fn exactEdit(table: read Bytes, edits: read Bytes, lo: U64, hi: U64, text: read Bytes) -> Bool {
+    val p = payload(table, edits, lo, hi, len(text))
+    if p == 0 { return false }
+    return has(edits, p, text)
+}
+
+fn trimEnd(src: read Bytes, lo: U64, hi: U64) -> U64 {
+    var i = hi
+    while lo < i {
+        if byte(src, i - 1) != 32 { if byte(src, i - 1) != 9 { return i } }
+        i = i - 1
+    }
+    return i
+}
+
+fn pairProof(src: read Bytes, at: U64, left: U64, right: U64, formal: Bool, table: read Bytes, edits: read Bytes) -> Bool {
+    var p = gap(src, at)
+    if p == len(src) { return false }
+    if byte(src, p) != 40 { return false }
+    var first = 0
+    var last = 0
+    var depth = 0
+    var slot = 1
+    var begin = p + 1
+    p = begin
+    while p < len(src) {
+        val c = byte(src, p)
+        if c == 47 { return false }
+        if c == 34 { return false }
+        if c == 10 { return false }
+        if c == 13 { return false }
+        var split = false
+        if depth == 0 {
+            if c == 44 { split = true }
+            if c == 41 { split = true }
+        }
+        if split {
+            val a = gap(src, begin)
+            val b = trimEnd(src, a, p)
+            if b < a + 1 { return false }
+            if left < slot + 1 {
+                if simple(slice(src, a, b), formal) == false { return false }
+            }
+            if slot == left { first = a last = b }
+            if slot == right {
+                if exactEdit(table, edits, first, last, slice(src, a, b)) == false { return false }
+                return exactEdit(table, edits, a, b, slice(src, first, last))
+            }
+            if c == 41 { return false }
+            slot = slot + 1
+            begin = p + 1
+        } else {
+            if c == 40 { depth = depth + 1 }
+            if c == 41 { depth = depth - 1 }
+        }
+        p = p + 1
+    }
+    return false
+}
+
+fn audit(pack: read Bytes, edits: read Bytes, edges: read Bytes, target: U64, left: U64, right: U64, spelling: read Bytes) -> Bool {
+    var table = zeros(key(len(pack)) + 4)
+    val total = inventory(edits, edit table)
+    var expected = 0
+    var declarations = 0
+    var i = 0
+    while i < len(edges) {
+        val formal = byte(edges, i) == 255
+        var field = i + 9
+        if formal { field = i + 1 }
+        if tree.get(edges, field) + tree.get(edges, field + 4) == target {
+            if formal { declarations = declarations + 1 }
+            val a = tree.get(edges, i + 1) + tree.get(edges, i + 5)
+            val b = header.wordEnd(pack, a)
+            val entry = "start"
+            if header.matches(pack, a, entry) { return false }
+            if left == 0 {
+                if exactEdit(table, edits, a, b, spelling) == false { return false }
+                expected = expected + 1
+            } else {
+                if pairProof(pack, b, left, right, formal, table, edits) == false { return false }
+                expected = expected + 2
+            }
+        }
+        i = i + 17
+    }
+    if declarations != 1 { return false }
+    return total == expected
+}
+
+// Map every surviving original byte and every replacement start. Interior
+// bytes have no image. Zero is reserved for an unmappable position.
+fn graph(size: U64, edits: read Bytes, old: read Bytes, fresh: read Bytes) -> Bool {
+    if len(old) != len(fresh) { return false }
+    var map = zeros(key(size) + 4)
+    var before = 0
+    var after = 1
+    var i = 0
+    while i < len(edits) {
+        val a = tree.get(edits, i)
+        val b = tree.get(edits, i + 4)
+        val n = tree.get(edits, i + 8)
+        if a < before { return false }
+        if b < a + 1 { return false }
+        if size < b { return false }
+        while before < a + 1 {
+            tree.put(edit map, key(before), after)
+            before = before + 1
+            after = after + 1
+        }
+        before = b
+        after = after - 1 + n
+        i = i + 12 + n
+    }
+    while before < size {
+        tree.put(edit map, key(before), after)
+        before = before + 1
+        after = after + 1
+    }
+    i = 0
+    while i < len(old) {
+        if byte(old, i) != byte(fresh, i) { return false }
+        var end = i + 17
+        if byte(old, i) == 255 {
+            end = i + 9
+            if tree.get(old, end) != tree.get(fresh, end) { return false }
+            if tree.get(old, end + 4) != tree.get(fresh, end + 4) { return false }
+        } else { if byte(old, i) != 0 { return false } }
+        var j = i + 1
+        while j < end {
+            val base = tree.get(old, j)
+            val dest = tree.get(fresh, j)
+            if tree.get(map, key(base)) != dest + 1 { return false }
+            if tree.get(map, key(base + tree.get(old, j + 4))) != dest + tree.get(fresh, j + 4) + 1 { return false }
+            j = j + 8
+        }
+        i = i + 17
+    }
+    return true
+}
+
+pub fn review(data: read Bytes, spelling: read Bytes) -> U64 {
+    val a = 24 + tree.get(data, 0)
+    val b = a + tree.get(data, 4)
+    val c = b + tree.get(data, 8)
+    val target = tree.get(data, 12)
+    val edits = slice(data, a, b)
+    val edges = slice(data, b, c)
+    if target != 0 {
+        if audit(slice(data, 24, a), edits, edges, target, tree.get(data, 16), tree.get(data, 20), spelling) == false { return 26 }
+    }
+    if target == 0 {
+        if c == len(data) { return 26 }
+    }
+    if c < len(data) {
+        if graph(a - 24, edits, edges, slice(data, c, len(data))) == false { return 26 }
+    }
+    return 0
+}

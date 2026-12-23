@@ -1,0 +1,208 @@
+module contract
+import lexer
+import header
+import evidence
+
+fn fail(at: U64) -> U64 {
+    stderr("invalid function contract or unsupported signature")
+    return 2
+}
+
+fn word(src: read Bytes, i: U64) {
+    stdout(slice(src, i, header.wordEnd(src, i)))
+}
+
+// Sample the actual implementation, never constants in its specification.
+// Unmodelled control flow falls back to all values in the finite domain.
+fn mark(src: read Bytes, at: U64, points: edit Bytes) -> Bool {
+    val end = header.wordEnd(src, at)
+    if at == end { return false }
+    if 3 < end - at { return false }
+    var i = at
+    var n = 0
+    while i < end {
+        val c = byte(src, i)
+        if c < 48 { return false }
+        if 57 < c { return false }
+        val two = n + n
+        val four = two + two
+        n = four + four + two + c - 48
+        i = i + 1
+    }
+    if 255 < n { return false }
+    if 0 < n { setByte(edit points, n - 1, 1) }
+    setByte(edit points, n, 1)
+    if n < 255 { setByte(edit points, n + 1, 1) }
+    return true
+}
+
+fn sample(src: read Bytes, body: U64, param: U64, all: Bool) -> Bool {
+    val branch = "if"
+    val paren = "("
+    var exhaustive = all
+    val open = "{"
+    val close = "}"
+    val comparisons = "< == !="
+    val key = slice(src, param, header.wordEnd(src, param))
+    var points = zeros(256)
+    setByte(edit points, 0, 1)
+    setByte(edit points, 255, 1)
+    var depth = 1
+    var i = header.next(src, body)
+    while 0 < depth {
+        if i == len(src) { return false }
+        if header.matches(src, i, open) { depth = depth + 1 }
+        if header.matches(src, i, close) { depth = depth - 1 }
+        if header.matches(src, i, paren) { exhaustive = true }
+        if exhaustive == false {
+            if header.matches(src, i, branch) {
+                val a = header.next(src, i)
+                val op = header.next(src, a)
+                val b = header.next(src, op)
+                val block = header.next(src, b)
+                if header.matches(src, block, open) == false { exhaustive = true }
+                if header.contains(comparisons, slice(src, op, header.wordEnd(src, op))) == false { exhaustive = true }
+                var literal = a
+                if header.matches(src, a, key) { literal = b } else {
+                    if header.matches(src, b, key) == false { exhaustive = true }
+                }
+                if mark(src, literal, edit points) == false { exhaustive = true }
+            }
+        }
+        i = header.next(src, i)
+    }
+    i = 0
+    while i < 256 {
+        if exhaustive { setByte(edit points, i, 1) }
+        if byte(points, i) == 1 {
+            if 0 < i { stdout(",") }
+            evidence.number(i)
+        }
+        i = i + 1
+    }
+    return true
+}
+
+// Only a public, unary U64 -> U64 declaration may own the clause.
+// Scan token starts, never strings, comments or byte substrings.
+fn expand(src: read Bytes, mode: read Bytes, inputs: read Bytes) -> U64 {
+    val mod = "module"
+    val public = "pub"
+    val fun = "fn"
+    val left = "("
+    val right = ")"
+    val colon = ":"
+    val scalar = "U64"
+    val arrow = "->"
+    val post = "ensures"
+    val semi = ";"
+    val brace = "{"
+    val strip = "strip"
+    val resultWord = "result"
+    val moduleAt = lexer.skip(src, 0)
+    if header.matches(src, moduleAt, mod) == false { return fail(moduleAt) }
+    val owner = header.next(src, moduleAt)
+    if header.identifier(src, owner) == false { return fail(owner) }
+    var i = header.next(src, owner)
+    var decl = len(src)
+    var found = 0
+    while i < len(src) {
+        if header.matches(src, i, public) { decl = i }
+        if header.matches(src, i, post) { found = i i = len(src) } else {
+            i = header.next(src, i)
+        }
+    }
+    if found == 0 { return fail(found) }
+    i = header.next(src, decl)
+    if header.matches(src, i, fun) == false { return fail(i) }
+    val name = header.next(src, i)
+    if header.identifier(src, name) == false { return fail(name) }
+    i = header.next(src, name)
+    if header.matches(src, i, left) == false { return fail(i) }
+    val param = header.next(src, i)
+    if header.identifier(src, param) == false { return fail(param) }
+    if header.matches(src, param, resultWord) { return fail(param) }
+    i = header.next(src, param)
+    if header.matches(src, i, colon) == false { return fail(i) }
+    i = header.next(src, i)
+    if header.matches(src, i, scalar) == false { return fail(i) }
+    i = header.next(src, i)
+    if header.matches(src, i, right) == false { return fail(i) }
+    i = header.next(src, i)
+    if header.matches(src, i, arrow) == false { return fail(i) }
+    i = header.next(src, i)
+    if header.matches(src, i, scalar) == false { return fail(i) }
+    if header.next(src, i) != found { return fail(i) }
+    i = found
+    while header.matches(src, i, post) {
+        i = header.next(src, i)
+        while header.matches(src, i, semi) == false {
+            if i == len(src) { return fail(i) }
+            if header.matches(src, i, brace) { return fail(i) }
+            i = header.next(src, i)
+        }
+        i = header.next(src, i)
+    }
+    if header.matches(src, i, brace) == false { return fail(i) }
+    val body = i
+    if header.equal(mode, strip) {
+        stdout(slice(src, 0, found))
+        stdout(slice(src, body, len(src)))
+        return 0
+    }
+    stdout("module policy import ")
+    word(src, owner)
+    val importWord = "import"
+    var dep = header.next(src, owner)
+    while header.matches(src, dep, importWord) {
+        dep = header.next(src, dep)
+        stdout(" import ")
+        word(src, dep)
+        dep = header.next(src, dep)
+    }
+    stdout(" decision { choose ")
+    word(src, param)
+    stdout(" = [")
+    val autoWord = "auto"
+    val allWord = "all"
+    val subsetWord = "subset"
+    val subset = header.equal(mode, subsetWord)
+    var all = header.equal(inputs, allWord)
+    if subset { all = true }
+    var generated = header.equal(inputs, autoWord)
+    if all { generated = true }
+    if generated {
+        if sample(src, body, param, all) == false {
+            stderr("incomplete function body")
+            return 2
+        }
+    } else { stdout(inputs) }
+    stdout("]; observe result = ")
+    word(src, owner)
+    stdout(".")
+    word(src, name)
+    stdout("(")
+    word(src, param)
+    stdout("); ")
+    i = found
+    while i < body {
+        val label = header.next(src, i)
+        while header.matches(src, i, semi) == false { i = header.next(src, i) }
+        var include = true
+        if subset { include = header.contains(inputs, slice(src, label, header.wordEnd(src, label))) }
+        if include {
+            stdout("require ")
+            stdout(slice(src, label, header.wordEnd(src, i)))
+            evidence.character(10)
+        }
+        i = header.next(src, i)
+    }
+    stdout("}")
+    return 0
+}
+
+pub fn start() -> U64 {
+    val src = read(arg(1))
+    if lexer.valid(src) == false { return 2 }
+    return expand(src, arg(0), arg(2))
+}

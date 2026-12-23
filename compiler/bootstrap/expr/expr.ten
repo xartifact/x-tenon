@@ -1,0 +1,240 @@
+module expr
+import tree
+import header
+import lexer
+
+// Postfix nodes carry kind, arity and a half-open byte span.
+pub fn node(out: edit Bytes, cursor: U64, kind: U64, arity: U64, start: U64, end: U64) -> U64 {
+    setByte(edit out, cursor, kind)
+    setByte(edit out, cursor + 1, arity)
+    tree.put(edit out, cursor + 2, start)
+    tree.put(edit out, cursor + 6, end)
+    return cursor + 10
+}
+
+// Each frame holds pending sum, comparison, mode (zero or token start + 1),
+// the callee span, kind, and number of arguments already completed.
+fn flush(src: read Bytes, stack: edit Bytes, at: U64, out: edit Bytes, cursor: U64, kind: U64, arity: U64) -> U64 {
+    val saved = tree.get(stack, at)
+    if saved == 0 { return cursor }
+    val start = saved - 1
+    tree.put(edit stack, at, 0)
+    return node(edit out, cursor, kind, arity, start, header.wordEnd(src, start))
+}
+
+fn finish(src: read Bytes, stack: edit Bytes, base: U64, out: edit Bytes, cursor: U64) -> U64 {
+    val sum = flush(src, edit stack, base, edit out, cursor, 5, 2)
+    val cmp = flush(src, edit stack, base + 4, edit out, sum, 6, 2)
+    return flush(src, edit stack, base + 8, edit out, cmp, 7, 1)
+}
+
+pub fn rejected(out: edit Bytes, at: U64, code: U64) -> U64 {
+    setByte(edit out, 0, code)
+    tree.put(edit out, 1, at)
+    return 5
+}
+
+fn scalar(src: read Bytes, at: U64) -> Bool {
+    if header.identifier(src, at) { return true }
+    if at == len(src) { return false }
+    val b = byte(src, at)
+    if b == 34 {
+        val end = header.wordEnd(src, at)
+        if end == at + 1 { return false }
+        return byte(src, end - 1) == 34
+    }
+    if 47 < b { if b < 58 { return true } }
+    val booleans = "true false"
+    return header.contains(booleans, slice(src, at, header.wordEnd(src, at)))
+}
+
+fn mode(src: read Bytes, at: U64) -> Bool {
+    val modes = "read edit take"
+    val open = "("
+    if header.matches(src, header.next(src, at), open) { return false }
+    return header.contains(modes, slice(src, at, header.wordEnd(src, at)))
+}
+
+// A failed expression may leave pending operators in any frame.
+fn reset(stack: edit Bytes, base: U64) {
+    tree.put(edit stack, base, 0)
+    tree.put(edit stack, base + 4, 0)
+    tree.put(edit stack, base + 8, 0)
+}
+
+pub fn append(src: read Bytes, start: U64, stack: edit Bytes, out: edit Bytes, begin: U64, atomOnly: Bool) -> U64 {
+    reset(edit stack, 0)
+    setByte(edit out, 0, 0)
+    var base = 0
+    var i = start
+    var cursor = begin
+    var operand = true
+    var argument = false
+    val open = "("
+    val close = ")"
+    val comma = ","
+    val dot = "."
+    val readName = "read"
+    val transfer = "moveBytes"
+    val byteName = "byte"
+    val sliceName = "slice"
+    val operators = "+ -"
+    val comparisons = "< == !="
+    while true {
+        if operand {
+            if argument {
+                if mode(src, i) {
+                    tree.put(edit stack, base + 8, i + 1)
+                    i = header.next(src, i)
+                }
+                argument = false
+            }
+            val first = i
+            val ident = header.identifier(src, first)
+            var member = i
+            var after = header.next(src, first)
+            if ident {
+                if header.matches(src, after, dot) {
+                    member = header.next(src, after)
+                    if header.identifier(src, member) == false { return rejected(edit out, member, 1) }
+                    after = header.next(src, member)
+                    if header.matches(src, after, open) == false { return rejected(edit out, after, 2) }
+                }
+            }
+            val end = header.wordEnd(src, member)
+            if header.matches(src, after, open) {
+                if ident == false {
+                    if header.matches(src, first, readName) == false { return rejected(edit out, first, 1) }
+                }
+                i = header.next(src, after)
+                var kind = 2
+                var lo = first
+                var hi = end
+                if member == first {
+                    if header.matches(src, first, transfer) { kind = 9 }
+                    if header.matches(src, first, byteName) { kind = 3 }
+                    if header.matches(src, first, sliceName) { kind = 4 }
+                }
+                if kind == 9 {
+                    val consume = "take"
+                    if header.matches(src, i, consume) == false { return rejected(edit out, i, 1) }
+                    i = header.next(src, i)
+                    if header.identifier(src, i) == false { return rejected(edit out, i, 1) }
+                    cursor = node(edit out, cursor, 9, 0, i, header.wordEnd(src, i))
+                    i = header.next(src, i)
+                    if header.matches(src, i, close) == false { return rejected(edit out, i, 1) }
+                    i = header.next(src, i)
+                    operand = false
+                } else {
+                    if kind != 2 {
+                        if header.matches(src, i, readName) { i = header.next(src, i) }
+                        if header.identifier(src, i) == false { return rejected(edit out, i, 1) }
+                        lo = i
+                        hi = header.wordEnd(src, i)
+                        i = header.next(src, i)
+                        if header.matches(src, i, comma) == false { return rejected(edit out, i, 1) }
+                        i = header.next(src, i)
+                    }
+                    if header.matches(src, i, close) {
+                        if kind != 2 { return rejected(edit out, i, 1) }
+                        cursor = node(edit out, cursor, 2, 0, lo, hi)
+                        operand = false
+                        i = header.next(src, i)
+                    } else {
+                        if base == 360 { return rejected(edit out, i, 2) }
+                        base = base + 24
+                        reset(edit stack, base)
+                        tree.put(edit stack, base + 12, lo)
+                        tree.put(edit stack, base + 16, hi)
+                        setByte(edit stack, base + 20, kind)
+                        setByte(edit stack, base + 21, 0)
+                        argument = kind == 2
+                    }
+                }
+            } else {
+                if scalar(src, first) == false { return rejected(edit out, first, 1) }
+                cursor = node(edit out, cursor, 1, 0, first, end)
+                i = after
+                operand = false
+            }
+        } else {
+            if atomOnly {
+                if base == 0 {
+                    tree.put(edit out, 1, i)
+                    return cursor
+                }
+            }
+            val token = slice(src, i, header.wordEnd(src, i))
+            if header.contains(operators, token) {
+                cursor = flush(src, edit stack, base, edit out, cursor, 5, 2)
+                tree.put(edit stack, base, i + 1)
+                operand = true
+                i = header.next(src, i)
+            } else {
+                if header.contains(comparisons, token) {
+                    if tree.get(stack, base + 4) != 0 { return rejected(edit out, i, 1) }
+                    cursor = flush(src, edit stack, base, edit out, cursor, 5, 2)
+                    tree.put(edit stack, base + 4, i + 1)
+                    operand = true
+                    i = header.next(src, i)
+                } else {
+                    cursor = finish(src, edit stack, base, edit out, cursor)
+                    if base == 0 {
+                        val unsupported = "? ?: . ?."
+                        if header.contains(unsupported, token) { return rejected(edit out, i, 2) }
+                        tree.put(edit out, 1, i)
+                        return cursor
+                    }
+                    val kind = byte(stack, base + 20)
+                    val count = byte(stack, base + 21) + 1
+                    if header.matches(src, i, comma) {
+                        if kind == 3 { return rejected(edit out, i, 1) }
+                        if kind == 4 { if count == 2 { return rejected(edit out, i, 1) } }
+                        if count == 255 { return rejected(edit out, i, 2) }
+                        setByte(edit stack, base + 21, count)
+                        argument = kind == 2
+                        operand = true
+                    } else {
+                        if header.matches(src, i, close) == false { return rejected(edit out, i, 1) }
+                        if kind == 4 { if count != 2 { return rejected(edit out, i, 1) } }
+                        cursor = node(edit out, cursor, kind, count, tree.get(stack, base + 12), tree.get(stack, base + 16))
+                        base = base - 24
+                    }
+                    i = header.next(src, i)
+                }
+            }
+        }
+    }
+    return rejected(edit out, i, 2)
+}
+
+// Start at the caller's byte cursor in the original file. Require a token boundary.
+pub fn start() -> U64 {
+    val src = read(arg(0))
+    if lexer.valid(src) == false { return 8 }
+    if 1048576 < len(src) { return 3 }
+    val offset = arg(1)
+    if len(offset) == 0 { return 3 }
+    var pos = 0
+    var j = 0
+    while j < len(offset) {
+        val b = byte(offset, j)
+        if b < 48 { return 3 }
+        if 57 < b { return 3 }
+        val twice = pos + pos
+        val four = twice + twice
+        pos = four + four + twice + b - 48
+        if len(src) < pos { return 3 }
+        j = j + 1
+    }
+    var at = lexer.skip(src, 0)
+    while at < pos { at = header.next(src, at) }
+    if at != pos { return 3 }
+    val two = len(src) + len(src)
+    val four = two + two
+    var out = zeros(four + four + two + 5)
+    var stack = zeros(384)
+    val size = append(src, at, edit stack, edit out, 5, false)
+    stdout(slice(out, 0, size))
+    return byte(out, 0)
+}

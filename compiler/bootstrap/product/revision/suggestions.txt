@@ -1,0 +1,7 @@
+tree 14 1
+expr 18 1
+header 10 0
+exports 7 0
+lexer 13 0
+bindings 4 0
+byte offsets, stale revisions, guarded outputs and second error passed

@@ -1,0 +1,6 @@
+compiler json 80 [["node","rename","append"],["node","swap",3,4],["append","rename","parseExpr"]]
+compiler pick 32 237 append;236 3 4;272 parseExpr
+move json 50 [["calc","move","dest"],["calc","rename","quote"]]
+move pick 15 10 dest;7 quote
+evolve json 90 [["calc","add-param","mode",7],["calc","rename","compute"],["calc","extract","plusThree"]]
+evolve pick 30 9 mode 7;7 compute;8 plusThree

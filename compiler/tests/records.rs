@@ -1,7 +1,7 @@
 use tenon::{Snapshot, check_files, hir::Source, mir, native};
-const STREAM: &str = include_str!("../records/stream.tenon");
-const RELAY: &str = include_str!("../records/relay.tenon");
-const READER: &str = include_str!("../records/reader.tenon");
+const STREAM: &str = include_str!("../records/stream.ten");
+const RELAY: &str = include_str!("../records/relay.ten");
+const READER: &str = include_str!("../records/reader.ten");
 fn program(stream: &str, relay: &str, reader: &str) -> tenon::Report {
     let files = [("reader", reader), ("relay", relay), ("stream", stream)]
         .map(|(name, s)| Snapshot::new(name.into(), s.into()));
@@ -180,7 +180,7 @@ fn native_projection_bounds_and_forwarding() {
         let report = program(s, r, c);
         assert!(report.hir.is_some(), "{report:?}");
         let p = mir::lower(&report.hir.unwrap(), "reader.start").unwrap();
-        native::build(&p, "records/reader.tenon".as_ref(), &out).unwrap();
+        native::build(&p, "records/reader.ten".as_ref(), &out).unwrap();
         let o = std::process::Command::new(&out).output().unwrap();
         assert_eq!(o.status.code(), Some(exit), "{o:?}");
     };
@@ -215,4 +215,19 @@ fn joint_borrow_protects_secondary_roots_and_rejects_recursion() {
     assert_eq!(check(src).error.unwrap().code, "conflict");
     let recursive = "module demo fn f(x:read Bytes,y:read Bytes)->view Bytes{return g(x,y)} fn g(x:read Bytes,y:read Bytes)->view Bytes{return f(x,y)}";
     assert_eq!(check(recursive).error.unwrap().code, "profile");
+}
+
+#[test]
+fn migration_keeps_comments_and_foreign_record_identity() {
+    let legacy = RELAY.replace("-> Frame", "-> // keep view note\n view Frame");
+    let r = program(STREAM, &legacy, READER);
+    assert!(r.hir.is_some(), "{r:?}");
+    assert_eq!(r.warnings.len(), 1);
+    let w = &r.warnings[0];
+    assert_eq!(w.function, "relay.forward");
+    let mut fixed = legacy;
+    fixed.replace_range(w.span.clone(), &w.replacement);
+    assert!(fixed.contains("// keep view note"));
+    let r = program(STREAM, &fixed, READER);
+    assert!(r.hir.is_some() && r.warnings.is_empty());
 }

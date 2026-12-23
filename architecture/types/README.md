@@ -2,7 +2,7 @@
 
 [Phase 2G 按声明链接 ADR-058](linking.md)
 
-PROD-034 · US-626 · TASK-1889 / TASK-1890 · ADR-045 proposed · [拟议条文](principles.json) · [执行样例](../program/examples/model.tenon) · [三语言实测](probes/observed.txt)
+PROD-034 · US-626 · TASK-1889 / TASK-1890 · ADR-045 proposed · [拟议条文](principles.json) · [执行样例](../program/examples/model.ten) · [三语言实测](probes/observed.txt)
 
 **首版建议保留 struct 和带载荷的 enum，暂缓 class。** 先判断一个值由哪些字段组成，再判断它有几种互斥状态。共享身份、访问权限和行为约束分别表达。延续[阶段二 A 的访问规则](../core/README.md)，不能从 struct 推出允许复制或所有字段都不含别名。
 
@@ -126,10 +126,10 @@ pub fn identify<T: Error>(x: read T) -> Code {
 ```bash
 bash probes/run.sh
 cd ../program
-bun check.ts examples/model.tenon
-bun run.ts model.main examples/model.tenon
-bun run.ts model.issue_code examples/model.tenon
-bun run.ts --diagnose model.unavailable examples/model.tenon
+bun check.ts examples/model.ten
+bun run.ts model.main examples/model.ten
+bun run.ts model.issue_code examples/model.ten
+bun run.ts --diagnose model.unavailable examples/model.ten
 bash verify.sh
 ```
 

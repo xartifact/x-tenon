@@ -1,0 +1,36 @@
+{"mode": "fine", "round": 0, "wall": 42.238833, "link": [12037000, 167], "scalar": [3546000, 166], "type": [710000, 11400], "range": [706000, 31172], "ownership": [644000, 22728], "lower": [18700000, 166]}
+{"mode": "coarse", "round": 0, "wall": 39.271792, "link": [11744000, 167], "scalar": [4122000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18358000, 166]}
+{"mode": "plain", "round": 0, "wall": 40.344167}
+{"mode": "coarse", "round": 1, "wall": 38.540125, "link": [11664000, 167], "scalar": [4051000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [17745000, 166]}
+{"mode": "fine", "round": 1, "wall": 40.682625, "link": [11442000, 167], "scalar": [3409000, 166], "type": [688000, 11400], "range": [738000, 31172], "ownership": [665000, 22728], "lower": [18500000, 166]}
+{"mode": "plain", "round": 1, "wall": 37.615083}
+{"mode": "coarse", "round": 2, "wall": 39.050667, "link": [11288000, 167], "scalar": [4045000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18459000, 166]}
+{"mode": "plain", "round": 2, "wall": 39.008917}
+{"mode": "fine", "round": 2, "wall": 39.88175, "link": [11546000, 167], "scalar": [3422000, 166], "type": [698000, 11400], "range": [638000, 31172], "ownership": [672000, 22728], "lower": [17458000, 166]}
+{"mode": "plain", "round": 3, "wall": 37.106834}
+{"mode": "coarse", "round": 3, "wall": 39.098167, "link": [11506000, 167], "scalar": [4079000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18403000, 166]}
+{"mode": "fine", "round": 3, "wall": 40.573834, "link": [11665000, 167], "scalar": [3481000, 166], "type": [693000, 11400], "range": [685000, 31172], "ownership": [650000, 22728], "lower": [18085000, 166]}
+{"mode": "plain", "round": 4, "wall": 39.265}
+{"mode": "fine", "round": 4, "wall": 39.272417, "link": [11603000, 167], "scalar": [3325000, 166], "type": [719000, 11400], "range": [740000, 31172], "ownership": [630000, 22728], "lower": [16846000, 166]}
+{"mode": "coarse", "round": 4, "wall": 39.014417, "link": [11494000, 167], "scalar": [4079000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18108000, 166]}
+{"mode": "fine", "round": 5, "wall": 38.081666, "link": [11246000, 167], "scalar": [3343000, 166], "type": [713000, 11400], "range": [724000, 31172], "ownership": [616000, 22728], "lower": [16172000, 166]}
+{"mode": "plain", "round": 5, "wall": 40.181333}
+{"mode": "coarse", "round": 5, "wall": 39.280166, "link": [11744000, 167], "scalar": [4129000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18266000, 166]}
+{"mode": "fine", "round": 6, "wall": 37.890625, "link": [11221000, 167], "scalar": [3305000, 166], "type": [649000, 11400], "range": [722000, 31172], "ownership": [671000, 22728], "lower": [16300000, 166]}
+{"mode": "coarse", "round": 6, "wall": 38.5255, "link": [11461000, 167], "scalar": [4098000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [17719000, 166]}
+{"mode": "plain", "round": 6, "wall": 39.54475}
+{"mode": "coarse", "round": 7, "wall": 39.343625, "link": [11611000, 167], "scalar": [4065000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18453000, 166]}
+{"mode": "fine", "round": 7, "wall": 40.349959, "link": [11416000, 167], "scalar": [3323000, 166], "type": [684000, 11400], "range": [699000, 31172], "ownership": [672000, 22728], "lower": [18277000, 166]}
+{"mode": "plain", "round": 7, "wall": 37.2285}
+{"mode": "coarse", "round": 8, "wall": 39.015208, "link": [11309000, 167], "scalar": [4021000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [18435000, 166]}
+{"mode": "plain", "round": 8, "wall": 39.383542}
+{"mode": "fine", "round": 8, "wall": 38.914792, "link": [11250000, 167], "scalar": [3355000, 166], "type": [669000, 11400], "range": [701000, 31172], "ownership": [601000, 22728], "lower": [17203000, 166]}
+{"mode": "plain", "round": 9, "wall": 36.749375}
+{"mode": "coarse", "round": 9, "wall": 36.084333, "link": [11075000, 167], "scalar": [3960000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [16059000, 166]}
+{"mode": "fine", "round": 9, "wall": 40.422833, "link": [11345000, 167], "scalar": [3362000, 166], "type": [705000, 11400], "range": [692000, 31172], "ownership": [638000, 22728], "lower": [18493000, 166]}
+{"mode": "plain", "round": 10, "wall": 40.380917}
+{"mode": "fine", "round": 10, "wall": 41.9105, "link": [12356000, 167], "scalar": [3995000, 166], "type": [703000, 11400], "range": [694000, 31172], "ownership": [668000, 22728], "lower": [18126000, 166]}
+{"mode": "coarse", "round": 10, "wall": 37.172708, "link": [11343000, 167], "scalar": [4011000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [16646000, 166]}
+{"mode": "fine", "round": 11, "wall": 39.412375, "link": [11614000, 167], "scalar": [3406000, 166], "type": [679000, 11400], "range": [656000, 31172], "ownership": [648000, 22728], "lower": [17048000, 166]}
+{"mode": "plain", "round": 11, "wall": 40.841583}
+{"mode": "coarse", "round": 11, "wall": 36.502417, "link": [11308000, 167], "scalar": [3915000, 166], "type": [0, 0], "range": [0, 0], "ownership": [0, 0], "lower": [16146000, 166]}

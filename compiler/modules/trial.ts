@@ -4,7 +4,7 @@ import { root, spec } from "../../architecture/program/conformance/tasks";
 import { readFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 export const source = (name: string) =>
-  readFileSync(join(import.meta.dir, name + ".tenon"), "utf8");
+  readFileSync(join(import.meta.dir, name + ".ten"), "utf8");
 export const prompt =
   spec +
   "\n" +

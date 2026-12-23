@@ -1,0 +1,418 @@
+module plan
+import tree
+import header
+import evidence
+
+// Shared private wire format: R/F name start end or E site origin.
+// Local offsets serve only as handles. Compare identities and bytes across edits.
+fn end(s: read Bytes, at: U64) -> U64 {
+    var i = at
+    while i < len(s) {
+        if byte(s, i) < 33 { return i }
+        i = i + 1
+    }
+    return i
+}
+
+fn number(s: read Bytes, a: U64) -> U64 {
+    val stop = end(s, a)
+    var n = 0
+    var i = a
+    while i < stop {
+        val two = n + n
+        val four = two + two
+        n = four + four + two + byte(s, i) - 48
+        i = i + 1
+    }
+    return n
+}
+
+// 12-byte records: spelling offset, source start and exclusive end.
+fn declarations(s: read Bytes, tab: edit Bytes) -> U64 {
+    var p = 0
+    var id = 1
+    while p < len(s) {
+        val a = p + 2
+        val b = end(s, a) + 1
+        var last = b
+        if byte(s, p) != 69 {
+            last = end(s, b) + 1
+            tree.put(edit tab, id, a)
+            tree.put(edit tab, id + 4, number(s, b))
+            tree.put(edit tab, id + 8, number(s, last))
+            id = id + 12
+        }
+        p = end(s, last) + 1
+    }
+    return id
+}
+
+fn locate(tab: read Bytes, at: U64, exact: Bool) -> U64 {
+    var i = 1
+    while i < len(tab) {
+        val low = tree.get(tab, i + 4)
+        if at < low { return 0 }
+        if at == low { return i }
+        if exact == false { if at < tree.get(tab, i + 8) { return i } }
+        i = i + 12
+    }
+    return 0
+}
+
+fn edges(s: read Bytes, tab: read Bytes, out: edit Bytes) -> U64 {
+    var p = 0
+    var i = 0
+    while p < len(s) {
+        val a = p + 2
+        val b = end(s, a) + 1
+        if byte(s, p) == 69 {
+            val caller = locate(tab, number(s, a), false)
+            if caller != 0 {
+                val target = locate(tab, number(s, b), true)
+                if target != 0 {
+                    // A guarded predicate has storage before its expression.
+                    // Enforce the same no-self-read rule as an ordinary val.
+                    if target == caller {
+                        if byte(s, tree.get(tab, caller) - 2) == 82 {
+                            stderr("self-referential contract")
+                            return 1
+                        }
+                    }
+                    tree.put(edit out, i, caller)
+                    tree.put(edit out, i + 4, target)
+                    i = i + 8
+                }
+            }
+            p = end(s, b) + 1
+        } else { p = end(s, end(s, b) + 1) + 1 }
+    }
+    // Each predicate is evaluated with the observed business result.
+    var id = 13
+    while id < len(tab) {
+        if byte(s, tree.get(tab, id) - 2) == 82 {
+            tree.put(edit out, i, id)
+            tree.put(edit out, i + 4, 1)
+            i = i + 8
+        }
+        id = id + 12
+    }
+    return i
+}
+
+fn same(s: read Bytes, i: U64, t: read Bytes, j: U64) -> Bool {
+    return header.equal(slice(s, i, end(s, i)), slice(t, j, end(t, j)))
+}
+
+fn find(s: read Bytes, tab: read Bytes, t: read Bytes, key: U64) -> U64 {
+    var i = 1
+    while i < len(tab) {
+        if same(s, tree.get(tab, i), t, key) { return i }
+        i = i + 12
+    }
+    return 0
+}
+
+fn matches(s: read Bytes, tab: read Bytes, calls: read Bytes, pack: read Bytes, id: U64, t: read Bytes, prior: read Bytes, links: read Bytes, old: read Bytes) -> Bool {
+    val prev = find(t, prior, s, tree.get(tab, id))
+    if prev == 0 { return false }
+    val lo = tree.get(tab, id + 4)
+    val hi = tree.get(tab, id + 8)
+    val a = tree.get(prior, prev + 4)
+    val b = tree.get(prior, prev + 8)
+    if header.equal(slice(pack, lo, hi), slice(old, a, b)) == false { return false }
+    var i = 0
+    var j = 0
+    while i < len(calls) {
+        if tree.get(calls, i) == id {
+            var seek = true
+            while seek {
+                if j == len(links) { return false }
+                if tree.get(links, j) == prev { seek = false } else { j = j + 8 }
+            }
+            val x = tree.get(tab, tree.get(calls, i + 4))
+            val y = tree.get(prior, tree.get(links, j + 4))
+            if same(s, x, t, y) == false { return false }
+            j = j + 8
+        }
+        i = i + 8
+    }
+    while j < len(links) {
+        if tree.get(links, j) == prev { return false }
+        j = j + 8
+    }
+    return true
+}
+
+fn publish(kind: read Bytes, s: read Bytes, start: U64) {
+    stdout(kind)
+    stdout(" ")
+    stdout(slice(s, start, end(s, start)))
+    evidence.character(10)
+}
+
+fn propagate(calls: read Bytes, flags: edit Bytes, forward: Bool, rules: U64) {
+    var again = true
+    while again {
+        again = false
+        var i = 0
+        while i < len(calls) {
+            var fromId = tree.get(calls, i + 4)
+            var toId = tree.get(calls, i)
+            if forward {
+                val swap = fromId
+                fromId = toId
+                toId = swap
+            }
+            if byte(flags, fromId) == 1 {
+                if byte(flags, toId) == 0 {
+                    if toId < rules {
+                        setByte(edit flags, toId, 1)
+                        again = true
+                    }
+                }
+            }
+            i = i + 8
+        }
+    }
+}
+
+fn compare(s: read Bytes, tab: read Bytes, calls: read Bytes, pack: read Bytes, t: read Bytes, prior: read Bytes, links: read Bytes, old: read Bytes) -> U64 {
+    val changed = "changed"
+    val retired = "retired"
+    val affected = "affected"
+    val invalidated = "invalidated"
+    val evaluated = "evaluated"
+    val reused = "reused"
+    var dirty = zeros(len(tab))
+    var run = zeros(len(tab))
+    var firstFunction = len(tab)
+    var i = 1
+    while i < len(prior) {
+        val name = tree.get(prior, i)
+        if find(s, tab, t, name) == 0 {
+            if byte(t, name - 2) == 82 { publish(retired, t, name) } else { publish(changed, t, name) }
+        }
+        i = i + 12
+    }
+    i = 1
+    while i < len(tab) {
+        val key = tree.get(tab, i)
+        if byte(s, key - 2) == 70 { if firstFunction == len(tab) { firstFunction = i } }
+        if matches(s, tab, calls, pack, i, t, prior, links, old) == false {
+            setByte(edit dirty, i, 1)
+            if byte(s, key - 2) == 70 { publish(changed, s, key) }
+        }
+        i = i + 12
+    }
+    propagate(calls, edit dirty, false, len(tab))
+    i = 13
+    while i < len(tab) {
+        if byte(dirty, i) == 1 {
+            if i < firstFunction {
+                publish(invalidated, s, tree.get(tab, i))
+                setByte(edit run, i, 1)
+            } else { publish(affected, s, tree.get(tab, i)) }
+        }
+        i = i + 12
+    }
+    propagate(calls, edit run, true, firstFunction)
+    i = 13
+    while i < firstFunction {
+        val name = tree.get(tab, i)
+        if byte(run, i) == 1 { publish(evaluated, s, name) } else { publish(reused, s, name) }
+        i = i + 12
+    }
+    stdout("mask ")
+    i = 13
+    while i < firstFunction {
+        evidence.character(48 + byte(run, i))
+        i = i + 12
+    }
+    evidence.character(10)
+    return 0
+}
+
+fn capacity(n: U64) -> U64 {
+    return n + n + n + 1
+}
+
+fn plan() -> U64 {
+    val s = read(arg(1))
+    val pack = read(arg(2))
+    val t = read(arg(3))
+    val old = read(arg(4))
+    var tab = zeros(capacity(len(s)))
+    var prior = zeros(capacity(len(t)))
+    val n = declarations(s, edit tab)
+    val m = declarations(t, edit prior)
+    var calls = zeros(capacity(len(s)))
+    var links = zeros(capacity(len(t)))
+    val a = edges(s, slice(tab, 0, n), edit calls)
+    val b = edges(t, slice(prior, 0, m), edit links)
+    if a == 1 { return 2 }
+    if b == 1 { return 2 }
+    return compare(s, slice(tab, 0, n), slice(calls, 0, a), pack, t, slice(prior, 0, m), slice(links, 0, b), old)
+}
+
+// One row per name. A count of 257 denotes an absent declaration.
+// Store old and new membership in bits 0 and 1. Value 4 coalesces current failures.
+fn fill(s: read Bytes, start: U64, flags: edit Bytes, bit: U64) -> U64 {
+    val count = number(s, start)
+    var p = end(s, start) + 1
+    if count == 257 { return p }
+    var i = 0
+    while i < count {
+        var n = number(s, p)
+        p = end(s, p) + 1
+        val high = number(s, p)
+        p = end(s, p) + 1
+        while n < high + 1 {
+            val value = byte(flags, n) + bit
+            setByte(edit flags, n, value)
+            n = n + 1
+        }
+        i = i + 1
+    }
+    return p
+}
+
+fn intervals(name: read Bytes, flags: read Bytes, code: U64, label: read Bytes) {
+    var i = 0
+    while i < 256 {
+        if byte(flags, i) == code {
+            stdout(label)
+            stdout(" ")
+            stdout(name)
+            stdout(" ")
+            evidence.number(i)
+            var more = true
+            while more {
+                i = i + 1
+                if i == 256 { more = false } else {
+                    if byte(flags, i) != code { more = false }
+                }
+            }
+            stdout(" ")
+            evidence.number(i - 1)
+            evidence.character(10)
+        } else { i = i + 1 }
+    }
+}
+
+fn difference(s: read Bytes) -> U64 {
+    val added = "added"
+    val persisting = "persisting"
+    val retired = "retired"
+    val resolved = "resolved"
+    val facts = "facts"
+    var union = zeros(256)
+    var p = 0
+    while p < len(s) {
+        val stop = end(s, p)
+        val name = slice(s, p, stop)
+        var flags = zeros(256)
+        val next = fill(s, stop + 1, edit flags, 1)
+        val deleted = number(s, next) == 257
+        p = fill(s, next, edit flags, 2)
+        if deleted { intervals(name, flags, 1, retired) } else {
+            intervals(name, flags, 1, resolved)
+            intervals(name, flags, 2, added)
+            intervals(name, flags, 3, persisting)
+            var n = 0
+            while n < 256 {
+                if 1 < byte(flags, n) {
+                    setByte(edit flags, n, 4)
+                    setByte(edit union, n, 1)
+                }
+                n = n + 1
+            }
+            intervals(name, flags, 4, facts)
+        }
+    }
+    var n = 0
+    var total = 0
+    while n < 256 {
+        total = total + byte(union, n)
+        n = n + 1
+    }
+    stdout("failed ")
+    evidence.number(total)
+    evidence.character(10)
+    return 0
+}
+
+pub fn start() -> U64 {
+    val diff = "diff"
+    if header.equal(arg(0), diff) {
+        val data = read(arg(1))
+        return difference(data)
+    }
+    return plan()
+}
+
+// Private resident protocol. Bytes 0..4 hold the committed revision,
+// byte 4 the phase, byte 5 the active slot, 6..70 and 70..134 the digests.
+// Idle -> reserved -> changed -> planned -> diffed, or reserved -> identical.
+pub fn begin(state: edit Bytes, base: U64) -> U64 {
+    if byte(state, 4) != 0 { return 0 }
+    if tree.get(state, 0) != base { return 0 }
+    if base == 4294967295 { return 0 }
+    setByte(edit state, 4, 1)
+    return base + 1
+}
+
+pub fn snapshot(state: edit Bytes, digest: read Bytes) -> U64 {
+    if byte(state, 4) != 1 { return 0 }
+    if len(digest) != 64 { return 0 }
+    if tree.get(state, 0) != 0 {
+        if header.equal(slice(state, 6, 70), digest) {
+            setByte(edit state, 4, 5)
+            return 5
+        }
+    }
+    var i = 0
+    while i < 64 {
+        setByte(edit state, 70 + i, byte(digest, i))
+        i = i + 1
+    }
+    setByte(edit state, 4, 2)
+    return 2
+}
+
+pub fn progress(state: edit Bytes, phase: U64) -> U64 {
+    if byte(state, 4) != phase { return 1 }
+    if phase < 2 { return 1 }
+    if 3 < phase { return 1 }
+    val step = phase + 1
+    setByte(edit state, 4, step)
+    return 0
+}
+
+pub fn active(state: read Bytes) -> U64 {
+    return byte(state, 5)
+}
+
+pub fn abort(state: edit Bytes) {
+    setByte(edit state, 4, 0)
+}
+
+pub fn commit(state: edit Bytes) -> U64 {
+    val phase = byte(state, 4)
+    if phase == 4 {
+        val slot = active(state)
+        val next = 1 - slot
+        setByte(edit state, 5, next)
+        var i = 0
+        while i < 64 {
+            val octet = byte(state, 70 + i)
+            setByte(edit state, 6 + i, octet)
+            i = i + 1
+        }
+    } else {
+        if phase != 5 { return 1 }
+    }
+    val revision = tree.get(state, 0) + 1
+    tree.put(edit state, 0, revision)
+    setByte(edit state, 4, 0)
+    return 0
+}

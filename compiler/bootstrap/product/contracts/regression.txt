@@ -1,0 +1,7 @@
+old: conform passed the sample but differs from the merged name
+current: asks for name, accepts explicit follow-up, exit 19 unchanged
+decision: 94 complete rows, 21 prior behaviors, tamper rejected
+inline: two named postconditions, isolated n=60 counterexample, six invalid programs suppressed
+purity: unrelated logging accepted, direct, transitive and predicate effects blocked
+hidden samples=256 failures=1/1 (auto/all)
+bootstrap/compare02/score.jsonl: OK

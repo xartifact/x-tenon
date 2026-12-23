@@ -1,0 +1,4 @@
+3/0 column 5 threshold 11 yes 2 no 2 same partition at [7]
+2/1 column 3 threshold 3 yes 0 no 4 same partition at []
+4/1 column 2 threshold 5 yes 3 no 3 same partition at [4]
+6/2 truncated

@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
-const demo = readFileSync(join(import.meta.dir, "demo.tenon"), "utf8");
+const demo = readFileSync(join(import.meta.dir, "demo.ten"), "utf8");
 const source = (body: string, type = "U64") =>
   "module demo\npub fn start() -> " + type + " {\n  " + body + "\n}\n";
 const cases = [
@@ -21,7 +21,7 @@ const cases = [
   ["type", source("return true"), "invalid", "type"],
   ["arithmetic", source("return true + 1"), "invalid", "type"],
   ["grammar", source("return (2)"), "invalid", "grammar"],
-  ["mutable", source("var x = 1 return x"), "unsupported", "1"],
+  ["mutable", source("var x = 1 return x"), "ok", "1"],
 ] as const;
 const cli = Bun.argv[2] && resolve(Bun.argv[2]);
 const tmp = mkdtempSync(join(tmpdir(), "tenon-compare-"));
@@ -29,13 +29,13 @@ try {
   for (const [id, text, status, expected] of cases) {
     const files = { demo: text };
     const ref = checkFiles(files);
-    assert.equal(ref.status, status === "unsupported" ? "ok" : status, id);
+    assert.equal(ref.status, status, id);
     const r = ref.status === "ok" ? run(files, "demo.start") : undefined;
     const observed = r ? (r.ok ? r.value : r.error?.code) : ref.error?.code;
     assert.equal(observed, expected, id);
     if (expected === "overflow") assert.equal(r?.phase, "run");
     if (cli) {
-      const file = join(tmp, id + ".tenon");
+      const file = join(tmp, id + ".ten");
       writeFileSync(file, text);
       const p = Bun.spawnSync([cli, "check", file, "--format", "json"], {
         cwd: tmp,

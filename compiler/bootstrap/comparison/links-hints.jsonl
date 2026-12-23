@@ -1,0 +1,5 @@
+{"trial":1,"round":1,"suiteSize":18,"failure":{"error":{"code":"grammar","column":14,"line":11,"message":"unsupported comparison <=. Evaluate operands once left-to-right into a and b on each test, including each loop iteration. Use val outside = b < a then test outside == false","span":{"end":219,"start":217}},"bodyLine":2}}
+{"trial":1,"round":2,"suiteSize":18,"failure":{"error":{"code":"immutable","column":5,"line":23,"message":"assignment requires var","related":{"end":199,"start":198},"span":{"end":505,"start":504}},"bodyLine":14}}
+{"trial":2,"round":1,"suiteSize":18,"failure":{"error":{"code":"grammar","column":13,"line":13,"message":"unsupported comparison <=. Evaluate operands once left-to-right into a and b on each test, including each loop iteration. Use val outside = b < a then test outside == false","span":{"end":241,"start":239}},"bodyLine":4}}
+{"trial":2,"round":2,"suiteSize":18,"failure":null}
+{"trial":3,"round":1,"suiteSize":18,"failure":null}

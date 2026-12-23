@@ -20,13 +20,13 @@ function build(...cmd: string[]) {
   assert.equal(p.exitCode, 0, p.stderr.toString());
 }
 try {
-  for (const name of ["demo.go", "demo.rs", "../../baseline/demo.tenon"])
+  for (const name of ["demo.go", "demo.rs", "../../baseline/demo.ten"])
     copyFileSync(join(import.meta.dir, name), join(cwd, name.split("/").pop()!));
   writeFileSync(
     join(cwd, "Cargo.toml"),
     '[package]\nname="demo"\nversion="0.1.0"\nedition="2024"\n[[bin]]\nname="demo"\npath="demo.rs"\n',
   );
-  build(cli, "build", "demo.tenon", "--entry", "demo.start", "-o", "tenon");
+  build(cli, "build", "demo.ten", "--entry", "demo.start", "-o", "tenon");
   build("go", "build", "-o", "goprog", "demo.go");
   build("rustc", "--edition=2024", "demo.rs", "-o", "rsprog");
   build("cargo", "build", "--offline", "--quiet");

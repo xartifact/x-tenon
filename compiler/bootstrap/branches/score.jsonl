@@ -1,0 +1,4 @@
+{"trial":1,"probes":32,"modules":10,"round":1,"failure":null}
+{"trial":2,"probes":32,"modules":10,"round":1,"failure":null}
+{"trial":3,"probes":32,"modules":10,"round":1,"failure":{"failedProbe":13,"decision":{"kind":1,"outside":true,"repeats":false,"borrowed":false,"expected":0},"stderr":""}}
+{"trial":3,"probes":32,"modules":10,"round":2,"failure":null}

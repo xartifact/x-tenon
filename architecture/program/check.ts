@@ -1,4 +1,5 @@
-import { linkProtocols, requirements, key, type Registry, type Witness } from "./protocol";
+import * as comparisons from "./comparisons";
+import { linkProtocols, requirements, key as witnessKey, type Registry, type Witness } from "./protocol";
 import { linkGroups, linkMaps, type Conversion } from "./composition";
 import { check as verifyInterface } from "../syntax/check";
 import { printFn } from "../syntax/parse";
@@ -61,12 +62,30 @@ function procedure(
   m: Module,
   f: Procedure,
   modules: Map<string, Module>,
+  scopes: ReadonlyMap<Module, Module["data"]>,
+  owners: ReadonlyMap<object, string>,
+  duplicates: ReadonlySet<string>,
   facts: Plan["facts"],
   rules: Map<string, Conversion>,
   registry: Registry,
   policy: ReceiverPolicy,
 ) {
-  const data = visible(m, modules);
+  const data = scopes.get(m)!;
+  // Hidden names are for inferred values only. They are not source imports.
+  function localType(unit: Module, name: string) {
+    const d = scopes.get(unit)!.get(name);
+    if (d?.kind !== "struct" || data.get(name) === d) return name;
+    const identity = owners.get(d)! + "." + name;
+    data.set(identity, d);
+    return identity;
+  }
+  function key(protocol: string, type: string, member: string) {
+    const d = data.get(type);
+    const target = d?.kind === "struct"
+      ? duplicates.has(d.name) ? owners.get(d)! + "." + d.name : d.name
+      : type;
+    return witnessKey(protocol, target, member);
+  }
   const defs = requirements(m, modules);
   const uses = new Set<string>();
   let env = new Map<string, Local>(),
@@ -93,6 +112,7 @@ function procedure(
   const calls = new Set<string>();
   const panicSites: number[] = [];
   const handlers: { at: number; type: string; paths: Trace[] }[] = [];
+  const literalSlots: { slot: string; at: number }[] = [];
   const fresh = () => "v" + ++serial;
   let active: Trace[] = [{ starts: [], ops: [], sites: [], path: [] }],
     finished: Trace[] = [];
@@ -205,7 +225,7 @@ function procedure(
     function method(unit: Module) {
       const g = unit.functions.get(member),
         p = g?.params[0];
-      if (!g || g.generic || !p || p.name !== "self" || p.type !== type || p.mode === "copy")
+      if (!g || g.generic || !p || p.name !== "self" || localType(unit, p.type) !== type || p.mode === "copy")
         return;
       const target = unit.name + "." + member;
       if (unit !== m && !m.extensions.has(target)) return;
@@ -336,6 +356,13 @@ function procedure(
     }
     if (op) {
       if (args.length !== 2) fail("mode", at, op);
+      if (comparisons.full && comparisons.operators.includes(op)) {
+        const left = infer(args[0]);
+        if (left !== "U64" && !(left === "Bool" && !comparisons.order.includes(op)))
+          fail("type", at, "invalid comparison operand");
+        expect(args[1], left);
+        return "Bool";
+      }
       expect(args[0], "U64");
       expect(args[1], "U64");
       return op === "==" || op === "<" ? "Bool" : "U64";
@@ -458,7 +485,12 @@ function procedure(
     fact.target = dep + "." + g.name;
     calls.add(fact.target);
     if (m.name !== dep && !g.pub) fail("private", at, name);
+    const unit = modules.get(dep)!;
+    const resultType = localType(unit, g.out);
     for (const t of g.out.match(/[A-Z]\w*/g) ?? []) {
+      if (resultType !== g.out) continue;
+      // Wrapped results still require their constituents to resolve by name.
+      if (t !== g.out && localType(unit, t) !== t) fail("import", at, t);
       if (
         !(policy === "concise" && g.out === "String") &&
         !["Result", "Bool", "U64", "Code", "Unit", "T"].includes(t) &&
@@ -531,13 +563,13 @@ function procedure(
         if (policy === "concise" && (place.args || place.op || place.name.startsWith('"'))) {
           if (p.mode === "edit") fail("temporary_edit", a.at, "bind a var first");
           const type = tempType(place);
-          if (type !== p.type) fail("type", place.at, p.type);
+          if (type !== localType(unit, p.type)) fail("type", place.at, p.type);
           facts.set(a, { type, temporary: type === "String" ? "resource" : "record" });
           continue;
         }
         if (place.args || place.op) fail("place", place.at, place.name);
         const x = local(place.name, place.at);
-        if (x.type !== p.type) fail("type", a.at, p.type);
+        if (x.type !== localType(unit, p.type)) fail("type", a.at, p.type);
         facts.set(a, { type: x.type, borrow: x.type !== "String" });
         facts.set(place, { type: x.type });
         if (p.mode === "take") emit("take " + consume(place) + " " + fresh(), a.at);
@@ -549,7 +581,7 @@ function procedure(
       }
     }
     for (const l of loans) emit("use " + l, at);
-    return g.out === g.generic ? generic : g.out;
+    return g.out === g.generic ? generic : resultType;
   }
   function block(stmts: Stmt[]) {
     for (const s of stmts) {
@@ -566,7 +598,10 @@ function procedure(
           if (kind === "var") fail("move_target", at, name);
           facts.set(e, { type: "String" });
           bind(name, "String", at, false, true, consume(e.args![0]));
-        } else bind(name, infer(e), at, kind === "var");
+        } else {
+          bind(name, infer(e), at, kind === "var");
+          if (e.name?.startsWith('"')) literalSlots.push({ slot: env.get(name)!.slot, at: e.at });
+        }
       } else if (kind === "field_write") {
         const [base, field] = name.split("."),
           x = local(base, at),
@@ -652,6 +687,15 @@ function procedure(
       fail(t.code, sites[t.at! - 1], t.operation + " via " + path.join("/"));
     return { path, ...t };
   });
+  for (const lit of literalSlots) {
+    const used = finished.some((t) =>
+      t.ops.some(
+        (op) =>
+          !op.startsWith("let ") && !op.startsWith("var ") && op.split(" ").includes(lit.slot),
+      ),
+    );
+    if (!used) fail("profile", lit.at, "literal requires a target type");
+  }
   const error = variants(f.out).err;
   return {
     traces,
@@ -682,6 +726,7 @@ export function compile(
       modules.set(m.name, m);
     }
     const units = [...modules.values()];
+    const scopes = new Map<Module, Module["data"]>();
     const codes = new Set<string>();
     const protocolNames = new Set([
       "Copy",
@@ -701,26 +746,33 @@ export function compile(
         protocolNames.add(name);
       }
     }
-    const names = new Set<string>();
+    const owners = new Map<object, string>();
+    const duplicates = new Set<string>();
+    const names = new Map<string, string>();
     const links = new Map<Module, Map<string, Conversion>>();
     for (const [i, m] of units.entries()) {
       file = Object.keys(files)[i];
       for (const d of m.data.values()) {
-        if (names.has(d.name)) fail("ambiguous", d.at, d.name);
-        names.add(d.name);
+        const previous = names.get(d.name);
+        if (previous && (previous !== "struct" || d.kind !== "struct"))
+          fail("ambiguous", d.at, d.name);
+        if (previous) duplicates.add(d.name);
+        owners.set(d, m.name);
+        names.set(d.name, d.kind);
         if (protocolNames.has(d.name)) fail("reserved_type", d.at, d.name);
       }
     }
     for (const [i, m] of units.entries()) {
       file = Object.keys(files)[i];
       const data = visible(m, modules);
+      scopes.set(m, data);
       for (const [target, at] of m.extensions) {
         const [dep, name] = target.split("."),
           g = modules.get(dep)!.functions.get(name);
         if (!g?.pub || g.generic || g.params[0]?.name !== "self" || g.params[0].mode === "copy")
           fail("extension_import", at, target);
       }
-      linkProtocols(m, requirements(m, modules), plan.registry, codes);
+      linkProtocols(m, requirements(m, modules), plan.registry, codes, duplicates);
       links.set(m, linkGroups(m, data));
       const header = [...data.values()].map((d) => d.source).join("\n") + "\n";
       for (const d of m.data.values()) {
@@ -777,14 +829,14 @@ export function compile(
     }
     for (const [i, m] of units.entries()) {
       file = Object.keys(files)[i];
-      linkMaps(m, visible(m, modules), links.get(m)!);
+      linkMaps(m, scopes.get(m)!, links.get(m)!);
       for (const f of m.functions.values()) {
         const fn = m.name + "." + f.name;
         plan.functions.set(fn, { file, fn: f });
         reports.push({
           fn,
           file,
-          ...procedure(m, f, modules, plan.facts, links.get(m)!, plan.registry, policy),
+          ...procedure(m, f, modules, scopes, owners, duplicates, plan.facts, links.get(m)!, plan.registry, policy),
         });
       }
     }

@@ -1,0 +1,414 @@
+module query
+import certify
+import facts
+import transform
+import tree
+import links
+import lexer
+import header
+import exports
+
+// The old journal supplies the exclusive end of the closing brace.
+// A replacement must leave exactly that brace as the matching token.
+pub fn bodyChange(old: read Bytes, fresh: read Bytes, name: U64, a: U64, stop: U64) -> Bool {
+    if lexer.valid(fresh) == false { return false }
+    val start = exports.signature(old, name)
+    if start < a {
+        var i = header.next(fresh, start)
+        var depth = 1
+        while i < stop {
+            if byte(fresh, i) == 123 { depth = depth + 1 }
+            if byte(fresh, i) == 125 {
+                depth = depth - 1
+                if depth == 0 { return i + 1 == stop }
+            }
+            i = header.next(fresh, i)
+        }
+    }
+    return false
+}
+
+
+// Declaration rows precede their resolved call rows. Offsets are frame-relative.
+fn lookup(pack: read Bytes, inventory: Bool) -> U64 {
+    if 1048576 < len(pack) { return 3 }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = links.prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    var slot = 1
+    while slot < end {
+        val file = tree.get(index, slot)
+        val name = tree.get(index, slot + 4) - file
+        val arity = tree.get(index, slot + 8)
+        val marker = links.emit(edit row, 255, file, name, arity, byte(index, slot + 12))
+        if marker != 255 { return 3 }
+        val code = links.checkBody(pack, slice(index, 0, end), slot, edit nodes, edit table, edit stack, edit row, false)
+        if code != 0 { return code }
+        if inventory {
+            val src = slice(pack, file, file + tree.get(pack, file - 4))
+            val moduleAt = header.next(src, lexer.skip(src, 0))
+            val stop = tree.get(nodes, tree.get(nodes, 5) - 8) + 1
+            val endRow = links.emit(edit row, 254, file, moduleAt, header.wordEnd(src, moduleAt), stop)
+        }
+        slot = slot + 13
+    }
+    return 0
+}
+
+// The host supplies a resolved absolute declaration offset and two 1-based
+// parameter positions. Ranges refer to the original snapshot throughout.
+fn swapRanges(src: read Bytes, file: U64, site: U64, left: U64, right: U64, formal: Bool, row: edit Bytes) -> U64 {
+    val open = header.next(src, site)
+    if open == len(src) { return 25 }
+    if byte(src, open) != 40 { return 25 }
+    var i = header.next(src, open)
+    val editing = "edit"
+    val consuming = "take"
+    var pos = 1
+    var depth = 0
+    var start = i
+    var end = i
+    var a = 0
+    var b = 0
+    while i < len(src) {
+        val c = byte(src, i)
+        var separator = false
+        if depth == 0 {
+            if c == 44 { separator = true }
+            if c == 41 { separator = true }
+        }
+        if separator {
+            if pos == left {
+                a = start
+                b = end
+            }
+            if pos == right {
+                val first = links.emit(edit row, 3, file + a, file + b, end - start, 0)
+                stdout(slice(src, start, end))
+                val second = links.emit(edit row, 3, file + start, file + end, b - a, 0)
+                stdout(slice(src, a, b))
+                return 0
+            }
+            if c == 41 { return 25 }
+            pos = pos + 1
+            start = header.next(src, i)
+        } else {
+            if formal == false {
+                if left < pos + 1 {
+                    // Only simple reads, literals and comparisons may cross.
+                    if c == 40 { return 25 }
+                    if c == 43 { return 25 }
+                    if c == 45 { return 25 }
+                    if c == 34 { return 25 }
+                    if header.matches(src, i, editing) { return 25 }
+                    if header.matches(src, i, consuming) { return 25 }
+                }
+            }
+            if c == 40 { depth = depth + 1 }
+            if c == 41 { depth = depth - 1 }
+            end = header.wordEnd(src, i)
+        }
+        i = header.next(src, i)
+    }
+    return 25
+}
+
+fn change(src: read Bytes, file: U64, site: U64, left: U64, right: U64, formal: Bool, row: edit Bytes, spelling: read Bytes) -> U64 {
+    if left == 0 {
+        val entry = "start"
+        if header.matches(src, site, entry) { return 25 }
+        val sent = links.emit(edit row, 3, file + site, file + header.wordEnd(src, site), len(spelling), 0)
+        stdout(spelling)
+        return 0
+    }
+    return swapRanges(src, file, site, left, right, formal, edit row)
+}
+
+fn plan(pack: read Bytes, target: U64, left: U64, right: U64, spelling: read Bytes) -> U64 {
+    if left == 0 {
+        if 255 < len(spelling) { return 25 }
+        if lexer.valid(spelling) == false { return 25 }
+        if header.identifier(spelling, 0) == false { return 25 }
+        if header.wordEnd(spelling, 0) != len(spelling) { return 25 }
+        val reserved = "start arg read len slice zeros stdout stderr byte setByte"
+        if header.contains(reserved, spelling) { return 25 }
+    }
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = links.prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    val pair = longest + longest
+    val four = pair + pair
+    var nodes = zeros(four + four + pair + 13)
+    var table = zeros(four)
+    var stack = zeros(416)
+    var slot = 1
+    while slot < end {
+        val file = tree.get(index, slot)
+        val src = slice(pack, file, file + tree.get(pack, file - 4))
+        if tree.get(index, slot + 4) == target {
+            val decl = change(src, file, target - file, left, right, true, edit row, spelling)
+            if decl != 0 { return decl }
+        }
+        val code = links.checkBody(pack, slice(index, 0, end), slot, edit nodes, edit table, edit stack, edit row, true)
+        if code != 0 { return code }
+        var i = 13
+        while i < tree.get(nodes, 5) {
+            val tag = byte(nodes, i)
+            var call = tag == 2
+            if tag == 8 { call = true }
+            if call {
+                if tree.get(nodes, i + 6) == target {
+                    val useSite = change(src, file, tree.get(nodes, i + 2), left, right, false, edit row, spelling)
+                    if useSite != 0 { return useSite }
+                }
+            }
+            i = i + 10
+        }
+        slot = slot + 13
+    }
+    return 0
+}
+
+pub fn start() -> U64 {
+    val data = read(arg(0))
+    val mode = arg(1)
+    if byte(mode, 0) == 111 { return options(data, arg(2)) }
+    if byte(mode, 0) == 115 { return schedule(data) }
+    if byte(mode, 0) == 114 { return certify.review(data, arg(2)) }
+    if byte(mode, 0) == 99 { return certify.check(data, arg(2), arg(3), arg(4)) }
+    if byte(mode, 0) == 116 { return transform.plan(slice(data, 12, len(data)), tree.get(data, 0), arg(2), arg(3), arg(4), tree.get(data, 4)) }
+    if byte(mode, 0) == 105 { return lookup(data, true) }
+    if byte(mode, 0) == 108 { return lookup(data, false) }
+    if len(data) < 12 { return 3 }
+    return plan(slice(data, 12, len(data)), tree.get(data, 0), tree.get(data, 4), tree.get(data, 8), arg(2))
+}
+
+// Private planner input: count, pack size, fixed action records, pack, links.
+// Each action contains kind, absolute declaration, file base and optional name.
+fn recordAt(i: U64) -> U64 {
+    var at = 8
+    var j = 0
+    while j < i {
+        at = at + 268
+        j = j + 1
+    }
+    return at
+}
+
+// Swap and rename share original coordinates. Extraction must precede
+// signature growth. Relocations occur only after local rewrites.
+fn introduces(kind: U64) -> Bool {
+    if kind == 2 { return true }
+    return kind == 3
+}
+
+fn dependencies(data: read Bytes, pack: read Bytes, rows: read Bytes, i: U64, deps: edit Bytes) -> Bool {
+    val n = tree.get(data, 0)
+    val at = recordAt(i)
+    val kind = byte(data, at)
+    val id = tree.get(data, at + 4)
+    val file = tree.get(data, at + 8)
+    val name = slice(data, at + 13, at + 13 + byte(data, at + 12))
+    var j = 0
+    while j < n {
+        val other = recordAt(j)
+        val op = byte(data, other)
+        if j != i {
+            if tree.get(data, other + 4) == id {
+                if op == kind { return false }
+                // A move requires an independent unary body. Extraction
+                // introduces a call, and appending a parameter changes arity.
+                if kind == 5 { if 2 < op { return false } }
+                if op < kind { setByte(edit deps, j, 1) }
+            }
+            if file == tree.get(data, other + 8) {
+                if introduces(kind) {
+                    if introduces(op) {
+                        val otherName = slice(data, other + 13, other + 13 + byte(data, other + 12))
+                        if header.equal(name, otherName) { return false }
+                    }
+                }
+            }
+        }
+        j = j + 1
+    }
+    if introduces(kind) == false { return true }
+    val src = slice(pack, file, file + tree.get(pack, file - 4))
+    var p = 0
+    while p < len(rows) {
+        if byte(rows, p) == 255 {
+            if tree.get(rows, p + 1) == file {
+                val site = tree.get(rows, p + 5)
+                if header.matches(src, site, name) {
+                    if kind == 2 { if file + site == id { return false } }
+                    j = 0
+                    while j < n {
+                        val other = recordAt(j)
+                        if byte(data, other) == 2 {
+                            if tree.get(data, other + 4) == file + site {
+                                setByte(edit deps, j, 1)
+                                return true
+                            }
+                        }
+                        j = j + 1
+                    }
+                    return false
+                }
+            }
+        }
+        p = p + 17
+    }
+    return true
+}
+
+fn ready(deps: read Bytes, done: read Bytes) -> Bool {
+    var j = 0
+    while j < len(done) {
+        if byte(deps, j) == 1 { if byte(done, j) == 0 { return false } }
+        j = j + 1
+    }
+    return true
+}
+
+fn schedule(data: read Bytes) -> U64 {
+    val n = tree.get(data, 0)
+    if 32 < n { return 24 }
+    val base = recordAt(n)
+    val end = base + tree.get(data, 4)
+    val pack = slice(data, base, end)
+    val rows = slice(data, end, len(data))
+    var edges = zeros(1024)
+    var done = zeros(n)
+    var order = zeros(n)
+    var i = 0
+    var pos = 0
+    while i < n {
+        var deps = zeros(n)
+        if dependencies(data, pack, rows, i, edit deps) == false { return 28 }
+        var j = 0
+        while j < n {
+            setByte(edit edges, pos, byte(deps, j))
+            pos = pos + 1
+            j = j + 1
+        }
+        i = i + 1
+    }
+    var k = 0
+    while k < n {
+        var best = n
+        var rank = 256
+        var target = 0
+        i = 0
+        pos = 0
+        while i < n {
+            if byte(done, i) == 0 {
+                if ready(slice(edges, pos, pos + n), done) {
+                    val at = recordAt(i)
+                    val kind = byte(data, at)
+                    val id = tree.get(data, at + 4)
+                    var choose = kind < rank
+                    if kind == rank { choose = id < target }
+                    if choose { best = i rank = kind target = id }
+                }
+            }
+            pos = pos + n
+            i = i + 1
+        }
+        if best == n { return 28 }
+        setByte(edit order, k, best)
+        setByte(edit done, best, 1)
+        k = k + 1
+    }
+    stdout(order)
+    return 0
+}
+
+// Match an exact function or module.function without exposing source offsets.
+fn selected(src: read Bytes, at: U64, key: read Bytes) -> Bool {
+    val name = slice(src, at, header.wordEnd(src, at))
+    if header.equal(name, key) { return true }
+    val mod = header.next(src, lexer.skip(src, 0))
+    val moduleName = slice(src, mod, header.wordEnd(src, mod))
+    val n = len(moduleName)
+    if len(key) != n + 1 + len(name) { return false }
+    if byte(key, n) != 46 { return false }
+    if header.equal(moduleName, slice(key, 0, n)) == false { return false }
+    return header.equal(name, slice(key, n + 1, len(key)))
+}
+
+// Numbering uses declaration order, independent of lookup order. The last
+// column identifies the requested key. Argument checks still run at commit.
+fn offer(pack: read Bytes, index: read Bytes, longest: U64, key: read Bytes, ordinal: U64) -> U64 {
+    var slot = 1
+    var found = 0
+    var base = 0
+    var number = 0
+    while slot < len(index) {
+        val file = tree.get(index, slot)
+        val src = slice(pack, file, file + tree.get(pack, file - 4))
+        if selected(src, tree.get(index, slot + 4) - file, key) {
+            if found != 0 { return 24 }
+            found = slot
+            number = base
+        }
+        base = base + 5
+        slot = slot + 13
+    }
+    if found == 0 { return 24 }
+    val file = tree.get(index, found)
+    val id = tree.get(index, found + 4)
+    val at = id - file
+    val src = slice(pack, file, file + tree.get(pack, file - 4))
+    val entry = "start"
+    if header.matches(src, at, entry) { return 25 }
+    val arity = tree.get(index, found + 8)
+    var row = zeros(17)
+    val rename = links.emit(edit row, 2, file, at, number + 2, ordinal)
+    if 1 < arity {
+        val swap = links.emit(edit row, 1, file, at, number + 1, ordinal)
+    }
+    if arity != 1 { return 0 }
+    var scratch = zeros(17)
+    if facts.closure(pack, index, longest, id, false, edit scratch) == 0 { return 0 }
+    val helper = links.emit(edit row, 3, file, at, number + 3, ordinal)
+    if byte(index, found + 12) == 0 { return 0 }
+    val extra = links.emit(edit row, 4, file, at, number + 4, ordinal)
+    if tree.get(pack, 0) + 4 == len(pack) { return 0 }
+    if facts.closure(pack, index, longest, id, true, edit scratch) != 0 {
+        val moving = links.emit(edit row, 5, file, at, number + 5, ordinal)
+    }
+    return 0
+}
+
+fn options(pack: read Bytes, keys: read Bytes) -> U64 {
+    var row = zeros(17)
+    var index = zeros(len(pack) + len(pack) + 1)
+    val status = links.prepare(pack, edit index, edit row)
+    if status != 0 { return status }
+    val end = tree.get(row, 1)
+    val longest = tree.get(row, 5)
+    var i = 0
+    var start = 0
+    var count = 0
+    while i < len(keys) {
+        if byte(keys, i) == 32 {
+            val code = offer(pack, slice(index, 0, end), longest, slice(keys, start, i), count)
+            if code != 0 { return code }
+            count = count + 1
+            start = i + 1
+        }
+        i = i + 1
+    }
+    return offer(pack, slice(index, 0, end), longest, slice(keys, start, i), count)
+}

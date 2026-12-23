@@ -4,7 +4,7 @@ PROD-034 · US-611 · TASK-1823 / TASK-1824 · 2026-12-16
 
 **下一轮默认试用 `fn rename(user: edit User, name: take String)`。** 函数保留声明标记 fn，参数沿用字段的“名称在前”结构，访问模式紧邻类型。调用时把模式放在值前，写作 `rename(edit account, take new_name)`。这是可撤回的设计选择。没有冻结 v0.1，也没有修改 ADR-041 的状态。
 
-[完整样例](examples/typed.tenon) · [语法与检查范围](grammar.md) · [生成和修复对照](comparison.md) · [阶段二 A 值语义](../core/README.md)
+[完整样例](examples/typed.ten) · [语法与检查范围](grammar.md) · [生成和修复对照](comparison.md) · [阶段二 A 值语义](../core/README.md)
 
 ## 第一份可以检查的 Tenon 源文件
 
@@ -44,9 +44,9 @@ fn identity<T: Copy>(x: T) -> T { x }
 
 | 写法 | 生成通过 | 纠正预置错误通过 | 12 个参考签名 Token |
 |---|---:|---:|---:|
-| [前置模式](examples/prefix.tenon) `fn length(read bytes: Bytes)` | 7/12 | 9/12 | 159 |
-| [名称在前](examples/typed.tenon) `fn length(bytes: read Bytes)` | 8/12 | 8/12 | 158 |
-| [省略 fn](examples/bare.tenon) `length(bytes: read Bytes)` | 8/12 | 7/12 | 147 |
+| [前置模式](examples/prefix.ten) `fn length(read bytes: Bytes)` | 7/12 | 9/12 | 159 |
+| [名称在前](examples/typed.ten) `fn length(bytes: read Bytes)` | 8/12 | 8/12 | 158 |
+| [省略 fn](examples/bare.ten) `length(bytes: read Bytes)` | 8/12 | 7/12 | 147 |
 
 前两种都通过 16/24。选名称在前是为了让结构体和参数列表有一致的前缀，便于审查字段与签名对照。保留 fn 让声明起点可直接识别，便于未来给不完整文件划分错误恢复范围。人类评审时间与恢复性能均未测量。省略 fn 在本组签名上节省 11 个 Token，仍保留为候选。三种写法分别解析，不允许在同一个文件中自由混用。
 
@@ -55,8 +55,8 @@ fn identity<T: Copy>(x: T) -> T { x }
 从本目录执行，只需要 Bun。最后一条命令可将第二个路径换成编辑后的副本。
 
 ```bash
-bun check.ts typed examples/typed.tenon
-bun check.ts typed examples/typed.tenon examples/typed.tenon
+bun check.ts typed examples/typed.ten
+bun check.ts typed examples/typed.ten examples/typed.ten
 bash verify.sh
 ```
 

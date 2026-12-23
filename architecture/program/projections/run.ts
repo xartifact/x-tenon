@@ -1,7 +1,7 @@
 import { build } from "../views/model";
 const files: Record<string, string> = {};
 const paths = Bun.argv.slice(2);
-for (const file of paths.length ? paths : ["projections/lib.tenon", "projections/app.tenon"])
+for (const file of paths.length ? paths : ["projections/lib.ten", "projections/app.ten"])
   files[file] = await Bun.file(file).text();
 const c = build(files, "paths");
 if (!c.accepted) {

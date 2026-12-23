@@ -1,0 +1,500 @@
+{
+  "median": {
+    "plain": {
+      "build": 82.11095800000001,
+      "first": 392.912479,
+      "warm": 5.482687,
+      "total": 472.523687,
+      "size": 34904.0
+    },
+    "module": {
+      "build": 76.63612499999999,
+      "first": 405.221854,
+      "warm": 6.7975835,
+      "total": 499.23689549999995,
+      "size": 35768.0
+    }
+  },
+  "samples": [
+    {
+      "revision": 4,
+      "trial": 0,
+      "mode": "plain",
+      "build": 73.99,
+      "first": 324.628625,
+      "warm": 4.954458,
+      "total": 398.618625,
+      "size": 34904
+    },
+    {
+      "revision": 4,
+      "trial": 0,
+      "mode": "module",
+      "build": 74.247958,
+      "first": 595.882875,
+      "warm": 3.913459,
+      "total": 670.130833,
+      "size": 35768
+    },
+    {
+      "revision": 4,
+      "trial": 1,
+      "mode": "module",
+      "build": 74.282625,
+      "first": 367.175709,
+      "warm": 4.76175,
+      "total": 441.458334,
+      "size": 35768
+    },
+    {
+      "revision": 4,
+      "trial": 1,
+      "mode": "plain",
+      "build": 71.845958,
+      "first": 373.888542,
+      "warm": 3.872709,
+      "total": 445.73449999999997,
+      "size": 34904
+    },
+    {
+      "revision": 4,
+      "trial": 2,
+      "mode": "plain",
+      "build": 71.642458,
+      "first": 296.952167,
+      "warm": 4.953583,
+      "total": 368.59462499999995,
+      "size": 34904
+    },
+    {
+      "revision": 4,
+      "trial": 2,
+      "mode": "module",
+      "build": 74.614375,
+      "first": 406.406708,
+      "warm": 15.922,
+      "total": 481.021083,
+      "size": 35768
+    },
+    {
+      "revision": 4,
+      "trial": 3,
+      "mode": "module",
+      "build": 98.489208,
+      "first": 414.752958,
+      "warm": 9.994,
+      "total": 513.242166,
+      "size": 35768
+    },
+    {
+      "revision": 4,
+      "trial": 3,
+      "mode": "plain",
+      "build": 92.44175,
+      "first": 423.65275,
+      "warm": 11.198708,
+      "total": 516.0945,
+      "size": 34904
+    },
+    {
+      "revision": 5,
+      "trial": 0,
+      "mode": "plain",
+      "build": 72.04375,
+      "first": 378.5835,
+      "warm": 6.028958,
+      "total": 450.62725,
+      "size": 34904
+    },
+    {
+      "revision": 5,
+      "trial": 0,
+      "mode": "module",
+      "build": 98.615333,
+      "first": 408.011875,
+      "warm": 10.032708,
+      "total": 506.627208,
+      "size": 35768
+    },
+    {
+      "revision": 5,
+      "trial": 1,
+      "mode": "module",
+      "build": 84.463334,
+      "first": 435.206917,
+      "warm": 12.828334,
+      "total": 519.670251,
+      "size": 35768
+    },
+    {
+      "revision": 5,
+      "trial": 1,
+      "mode": "plain",
+      "build": 114.742125,
+      "first": 407.241458,
+      "warm": 6.509084,
+      "total": 521.9835830000001,
+      "size": 34904
+    },
+    {
+      "revision": 5,
+      "trial": 2,
+      "mode": "plain",
+      "build": 97.476042,
+      "first": 425.975167,
+      "warm": 5.672208,
+      "total": 523.4512090000001,
+      "size": 34904
+    },
+    {
+      "revision": 5,
+      "trial": 2,
+      "mode": "module",
+      "build": 83.327916,
+      "first": 421.497084,
+      "warm": 3.798959,
+      "total": 504.825,
+      "size": 35768
+    },
+    {
+      "revision": 5,
+      "trial": 3,
+      "mode": "module",
+      "build": 76.3625,
+      "first": 430.558125,
+      "warm": 3.773375,
+      "total": 506.92062500000003,
+      "size": 35768
+    },
+    {
+      "revision": 5,
+      "trial": 3,
+      "mode": "plain",
+      "build": 71.548666,
+      "first": 301.997459,
+      "warm": 3.802625,
+      "total": 373.54612499999996,
+      "size": 34904
+    },
+    {
+      "revision": 6,
+      "trial": 0,
+      "mode": "plain",
+      "build": 73.397583,
+      "first": 1378.081041,
+      "warm": 3.658958,
+      "total": 1451.4786239999999,
+      "size": 34904
+    },
+    {
+      "revision": 6,
+      "trial": 0,
+      "mode": "module",
+      "build": 70.061375,
+      "first": 334.164333,
+      "warm": 4.144708,
+      "total": 404.225708,
+      "size": 35768
+    },
+    {
+      "revision": 6,
+      "trial": 1,
+      "mode": "module",
+      "build": 70.982583,
+      "first": 290.974458,
+      "warm": 6.192,
+      "total": 361.957041,
+      "size": 35768
+    },
+    {
+      "revision": 6,
+      "trial": 1,
+      "mode": "plain",
+      "build": 84.251208,
+      "first": 410.168916,
+      "warm": 11.451292,
+      "total": 494.42012400000004,
+      "size": 34904
+    },
+    {
+      "revision": 6,
+      "trial": 2,
+      "mode": "plain",
+      "build": 97.314333,
+      "first": 413.625583,
+      "warm": 6.212333,
+      "total": 510.93991600000004,
+      "size": 34904
+    },
+    {
+      "revision": 6,
+      "trial": 2,
+      "mode": "module",
+      "build": 83.9775,
+      "first": 433.825792,
+      "warm": 13.720959,
+      "total": 517.8032919999999,
+      "size": 35768
+    },
+    {
+      "revision": 6,
+      "trial": 3,
+      "mode": "module",
+      "build": 88.448375,
+      "first": 418.8455,
+      "warm": 8.674875,
+      "total": 507.293875,
+      "size": 35768
+    },
+    {
+      "revision": 6,
+      "trial": 3,
+      "mode": "plain",
+      "build": 86.400208,
+      "first": 443.623875,
+      "warm": 11.761541,
+      "total": 530.024083,
+      "size": 34904
+    },
+    {
+      "revision": 7,
+      "trial": 0,
+      "mode": "plain",
+      "build": 71.677458,
+      "first": 81.02675,
+      "warm": 4.09525,
+      "total": 152.704208,
+      "size": 34904
+    },
+    {
+      "revision": 7,
+      "trial": 0,
+      "mode": "module",
+      "build": 73.580083,
+      "first": 297.950834,
+      "warm": 4.004708,
+      "total": 371.530917,
+      "size": 35768
+    },
+    {
+      "revision": 7,
+      "trial": 1,
+      "mode": "module",
+      "build": 70.226,
+      "first": 359.310958,
+      "warm": 13.82125,
+      "total": 429.536958,
+      "size": 35768
+    },
+    {
+      "revision": 7,
+      "trial": 1,
+      "mode": "plain",
+      "build": 89.188292,
+      "first": 134.338375,
+      "warm": 5.018583,
+      "total": 223.52666700000003,
+      "size": 34904
+    },
+    {
+      "revision": 7,
+      "trial": 2,
+      "mode": "plain",
+      "build": 76.195542,
+      "first": 80.531666,
+      "warm": 4.395333,
+      "total": 156.72720800000002,
+      "size": 34904
+    },
+    {
+      "revision": 7,
+      "trial": 2,
+      "mode": "module",
+      "build": 71.653875,
+      "first": 313.063125,
+      "warm": 6.731209,
+      "total": 384.717,
+      "size": 35768
+    },
+    {
+      "revision": 7,
+      "trial": 3,
+      "mode": "module",
+      "build": 85.087042,
+      "first": 358.481542,
+      "warm": 13.36325,
+      "total": 443.568584,
+      "size": 35768
+    },
+    {
+      "revision": 7,
+      "trial": 3,
+      "mode": "plain",
+      "build": 95.315541,
+      "first": 76.86275,
+      "warm": 3.74425,
+      "total": 172.178291,
+      "size": 34904
+    },
+    {
+      "revision": 9,
+      "trial": 0,
+      "mode": "plain",
+      "build": 71.423125,
+      "first": 280.843709,
+      "warm": 3.984584,
+      "total": 352.266834,
+      "size": 34904
+    },
+    {
+      "revision": 9,
+      "trial": 0,
+      "mode": "module",
+      "build": 72.020875,
+      "first": 728.065875,
+      "warm": 4.756,
+      "total": 800.08675,
+      "size": 35768
+    },
+    {
+      "revision": 9,
+      "trial": 1,
+      "mode": "module",
+      "build": 77.072125,
+      "first": 428.528,
+      "warm": 9.80775,
+      "total": 505.60012500000005,
+      "size": 35768
+    },
+    {
+      "revision": 9,
+      "trial": 1,
+      "mode": "plain",
+      "build": 90.912958,
+      "first": 428.942708,
+      "warm": 11.512042,
+      "total": 519.8556659999999,
+      "size": 34904
+    },
+    {
+      "revision": 9,
+      "trial": 2,
+      "mode": "plain",
+      "build": 91.474,
+      "first": 415.814792,
+      "warm": 5.831209,
+      "total": 507.288792,
+      "size": 34904
+    },
+    {
+      "revision": 9,
+      "trial": 2,
+      "mode": "module",
+      "build": 222.964042,
+      "first": 295.467916,
+      "warm": 4.857375,
+      "total": 518.431958,
+      "size": 35768
+    },
+    {
+      "revision": 9,
+      "trial": 3,
+      "mode": "module",
+      "build": 72.231042,
+      "first": 290.059666,
+      "warm": 4.318292,
+      "total": 362.290708,
+      "size": 35768
+    },
+    {
+      "revision": 9,
+      "trial": 3,
+      "mode": "plain",
+      "build": 71.350208,
+      "first": 350.276917,
+      "warm": 5.293166,
+      "total": 421.62712500000004,
+      "size": 34904
+    },
+    {
+      "revision": 11,
+      "trial": 0,
+      "mode": "plain",
+      "build": 71.216666,
+      "first": 322.120959,
+      "warm": 5.21275,
+      "total": 393.337625,
+      "size": 34904
+    },
+    {
+      "revision": 11,
+      "trial": 0,
+      "mode": "module",
+      "build": 74.959166,
+      "first": 297.071083,
+      "warm": 5.762459,
+      "total": 372.03024899999997,
+      "size": 35768
+    },
+    {
+      "revision": 11,
+      "trial": 1,
+      "mode": "module",
+      "build": 76.90975,
+      "first": 388.423709,
+      "warm": 6.863958,
+      "total": 465.33345899999995,
+      "size": 35768
+    },
+    {
+      "revision": 11,
+      "trial": 1,
+      "mode": "plain",
+      "build": 79.970708,
+      "first": 445.6825,
+      "warm": 9.786333,
+      "total": 525.653208,
+      "size": 34904
+    },
+    {
+      "revision": 11,
+      "trial": 2,
+      "mode": "plain",
+      "build": 89.455416,
+      "first": 433.966625,
+      "warm": 18.079,
+      "total": 523.422041,
+      "size": 34904
+    },
+    {
+      "revision": 11,
+      "trial": 2,
+      "mode": "module",
+      "build": 89.611791,
+      "first": 404.037,
+      "warm": 12.847333,
+      "total": 493.64879099999996,
+      "size": 35768
+    },
+    {
+      "revision": 11,
+      "trial": 3,
+      "mode": "module",
+      "build": 96.523334,
+      "first": 416.119875,
+      "warm": 7.646875,
+      "total": 512.643209,
+      "size": 35768
+    },
+    {
+      "revision": 11,
+      "trial": 3,
+      "mode": "plain",
+      "build": 91.938917,
+      "first": 432.403083,
+      "warm": 13.106959,
+      "total": 524.342,
+      "size": 34904
+    }
+  ]
+}

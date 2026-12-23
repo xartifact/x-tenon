@@ -6,9 +6,9 @@ Phase 3D · MS-044 · US-650 · TASK-1952 · [路线图](../../ROADMAP.md) · [S
 
 ```bash
 cargo build --offline --locked
-target/debug/tenon check calls/*.tenon
+target/debug/tenon check calls/*.ten
 out=$(mktemp -d)
-target/debug/tenon build calls/*.tenon --entry reader.start -o "$out/demo" --trace-cleanup
+target/debug/tenon build calls/*.ten --entry reader.start -o "$out/demo" --trace-cleanup
 "$out/demo" || echo "exit $?"
 cargo test --offline --locked --test calls
 bun calls/replay.ts | diff -u calls/score.jsonl -
@@ -16,7 +16,7 @@ bun calls/replay.ts | diff -u calls/score.jsonl -
 
 ## 如何观察调用隔离
 
-[reader](reader.tenon) 两次调用 [worker.step](worker.tenon)。每次进入 step 时，scratch 都从字节 A（65）开始。第一次把它改为输入字节，第二次由 change 决定是否改写。step 通过 [buffer.put](buffer.tenon) 把当前字节写入调用方的 output，返回本次改写前的字节。最后 reader 把 output 移交给 buffer.finish。
+[reader](reader.ten) 两次调用 [worker.step](worker.ten)。每次进入 step 时，scratch 都从字节 A（65）开始。第一次把它改为输入字节，第二次由 change 决定是否改写。step 通过 [buffer.put](buffer.ten) 把当前字节写入调用方的 output，返回本次改写前的字节。最后 reader 把 output 移交给 buffer.finish。
 
 | 输入 | 第二次 change | 原生退出码 | 计算 |
 |---|---|---:|---|

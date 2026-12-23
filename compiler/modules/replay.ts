@@ -1,8 +1,8 @@
+import { replayPrompt } from "../agent/archive";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { revision } from "../../architecture/program/frontend/tasks";
 import { checkFiles } from "../../architecture/program/frontend/check";
 import { bad } from "../../architecture/program/optional/types";
 import { prompt, source } from "./trial";
@@ -18,13 +18,13 @@ assert.deepEqual(
   [1, 2, 3],
 );
 const tokens = (s: string) => s.match(/"[^"]*"|\w+|->|==|\?:|\S/g);
-const merged = await Bun.file("result/demo.tenon").text();
+const merged = await Bun.file("result/demo.ten").text();
 const cwd = mkdtempSync(join(tmpdir(), "tenon-modules-"));
 try {
   writeFileSync(join(cwd, "a"), source("faults"));
   for (const row of rows) {
-    assert.deepEqual(row.revision, revision);
-    assert.equal(row.prompt, prompt);
+    replayPrompt(row.revision);
+    assert.equal(row.prompt, replayPrompt(row.revision, prompt));
     assert(
       row.loaded &&
         row.provider === "x-herald" &&

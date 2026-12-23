@@ -1,0 +1,5 @@
+{"trial":1,"round":1,"suiteSize":16,"failure":{"error":{"code":"grammar","column":26,"line":155,"message":"expected )","span":{"end":3814,"start":3813}},"bodyLine":17}}
+{"trial":1,"round":2,"suiteSize":16,"failure":{"format":"expected JSON"},"firstLineFailure":{"error":{"code":"immutable","column":5,"line":148,"message":"assignment requires var","related":{"end":3499,"start":3498},"span":{"end":3638,"start":3637}},"bodyLine":10}}
+{"trial":2,"round":1,"suiteSize":16,"failure":null}
+{"trial":3,"round":1,"suiteSize":16,"failure":{"error":{"code":"grammar","column":33,"line":146,"message":"expected )","span":{"end":3650,"start":3649}},"bodyLine":8}}
+{"trial":3,"round":2,"suiteSize":16,"failure":{"format":"expected JSON"},"firstLineFailure":null}

@@ -27,7 +27,7 @@ function run(cmd: string[], exit = 0) {
   assert.equal(p.exitCode, exit, p.stderr.toString());
 }
 try {
-  for (const file of ["demo.go", "demo.rs", "../../baseline/demo.tenon"])
+  for (const file of ["demo.go", "demo.rs", "../../baseline/demo.ten"])
     copyFileSync(join(import.meta.dir, file), join(cwd, file.split("/").pop()!));
   writeFileSync(
     join(cwd, "measure.js"),
@@ -62,7 +62,7 @@ esac
   );
   for (const tool of ["clang", "cc", "gotool"]) symlinkSync("proxy", join(cwd, tool));
   const plans = [
-    ["tenon", cli, "build", "demo.tenon", "--entry", "demo.start", "-o", "demo"],
+    ["tenon", cli, "build", "demo.ten", "--entry", "demo.start", "-o", "demo"],
     ["go", "go", "build", "-toolexec=" + join(cwd, "gotool"), "-o", "demo", "demo.go"],
     [
       "rustc",

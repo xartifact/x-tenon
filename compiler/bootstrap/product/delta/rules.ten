@@ -1,0 +1,4 @@
+module rules
+import limits
+pub fn price(n: U64) -> U64 { return n }
+pub fn accept(n: U64) -> Bool { return limits.accept(n) }

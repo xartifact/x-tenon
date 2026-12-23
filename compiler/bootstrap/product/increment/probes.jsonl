@@ -1,0 +1,2 @@
+{"limit":32,"deadline":12000,"ms":1127,"loaded":true,"limits":[32],"exit":0,"result":"truncated","usage":{"input":381,"cacheRead":361,"cacheWrite":0,"output":32},"answer":null,"stop":"length","provider":"x-herald","model":"Small"}
+{"limit":1024,"deadline":50,"ms":53,"loaded":false,"limits":[],"exit":137,"result":"timeout","usage":null,"answer":null,"stop":null}

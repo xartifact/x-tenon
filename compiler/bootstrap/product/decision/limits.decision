@@ -1,0 +1,14 @@
+module policy
+import business
+decision {
+    choose packing = [3,12];
+    choose sorting = [4,12];
+    choose sending = [5,12];
+    choose scanning = [6,12];
+    observe pack = packing;
+    observe sort = sorting;
+    observe send = sending;
+    observe scan = scanning;
+    observe total = pack + sort;
+    require single = business.changed(pack,3) + business.changed(sort,4) + business.changed(send,5) + business.changed(scan,6) == 1;
+}

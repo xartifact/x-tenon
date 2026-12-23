@@ -1,0 +1,11 @@
+decision parser: 2 valid, 16 rejected
+decision execution: 56 combinations, 6 accepted, stable import order, type/name failures and unsatisfiable domain checked
+decision execution: inclusive 256 candidate boundary
+decision execution: stronger floor changes 6 to 4, observations and conservation unchanged
+decision execution: late underflow suppressed partial evidence
+10 candidates, 5 matched, 5 rejected
+16 candidates, 4 matched, 12 rejected
+56 candidates, 6 matched, 50 rejected
+12 candidates, 6 matched, 6 rejected
+balanced questions: 52 across 21 goals, mean 2.48
+decision: 94 complete rows, 21 prior behaviors, tamper rejected

@@ -8,12 +8,12 @@ Phase 3B · MS-042 · US-648 · TASK-1941–1944 · [开发路线](../../ROADMAP
 
 ```bash
 cargo build --locked --manifest-path compiler/Cargo.toml
-compiler/target/debug/tenon build compiler/baseline/demo.tenon --entry demo.start -o compiler/target/demo &&
+compiler/target/debug/tenon build compiler/baseline/demo.ten --entry demo.start -o compiler/target/demo &&
   compiler/target/demo
 echo "$?"
 ```
 
-[示例](../baseline/demo.tenon)返回 42，修改常量 40 为 39 后返回 41。build 成功退出 0，JSON 包含快照、入口、输出路径、目标、SDK 和 Clang 版本。执行示例本身的非零退出码是预期结果。成功构建会替换指定输出，调用方应先核对构建结果。
+[示例](../baseline/demo.ten)返回 42，修改常量 40 为 39 后返回 41。build 成功退出 0，JSON 包含快照、入口、输出路径、目标、SDK 和 Clang 版本。执行示例本身的非零退出码是预期结果。成功构建会替换指定输出，调用方应先核对构建结果。
 
 ## 当前约定
 

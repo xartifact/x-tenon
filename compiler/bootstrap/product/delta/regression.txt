@@ -1,0 +1,6 @@
+old: conform passed the sample but differs from the merged name
+current: asks for name, accepts explicit follow-up, exit 19 unchanged
+decision: 94 complete rows, 21 prior behaviors, tamper rejected
+resident: independent TSV oracle, isolated workers and direct fact replay passed
+delta: 12 revisions including relocation, retarget, prerequisite, removal and rollback matched full TSV
+bootstrap/compare02/score.jsonl: OK

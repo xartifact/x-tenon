@@ -1,0 +1,7 @@
+old: conform passed the sample but differs from the merged name
+current: asks for name, accepts explicit follow-up, exit 19 unchanged
+decision: 94 complete rows, 21 prior behaviors, tamper rejected
+5 domain shapes reconstructed, 11 invalid streams rejected atomically
+79 distinct failed inputs, 158 violations; default, full, three compiler-free repeats, stale bytes, underflow and audit verified
+compact: strict and fence-tolerant Small scores replayed
+bootstrap/compare02/score.jsonl: OK

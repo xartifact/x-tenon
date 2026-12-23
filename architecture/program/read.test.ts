@@ -3,8 +3,8 @@ import { expect, test } from "bun:test";
 import { compile } from "./check";
 import { run } from "./run";
 import { reviewFailures } from "./review";
-const explicit = await Bun.file("examples/methods.tenon").text();
-const bare = (await Bun.file("../types/concise.tenon").text()).replace(
+const explicit = await Bun.file("examples/methods.ten").text();
+const bare = (await Bun.file("../types/concise.ten").text()).replace(
   "module concise",
   "module methods",
 );
@@ -110,10 +110,10 @@ test("a new import cannot steal the receiver, a module remains callable without 
   expect(
     compile({ ...files, app: files.app.replace("s.inspect()", "read s.inspect()") }).accepted,
   ).toBe(true);
-  expect(compile({ ...files, app: files.app.replace("var s", "var x") }).accepted).toBe(true);
+  expect(compile({ ...files, app: files.app.replace('var s = "x" ', "") }).accepted).toBe(true);
 });
 test("Error and postfix propagation use the same lowering", async () => {
-  const model = await Bun.file("examples/model.tenon").text();
+  const model = await Bun.file("examples/model.ten").text();
   for (const src of [
     model.replace("Error.code(read x)", "x.code()"),
     model.replace("identify(read e)", "e.code()"),
